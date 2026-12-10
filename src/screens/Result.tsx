@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
+import { MiniResult } from '@/components/MiniResult'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -40,6 +41,8 @@ export default function Result() {
   if (!attempt) return null
   const profile = profiles.find((p) => p.id === attempt.profile_id)
   if (!profile) return <Navigate to="/" replace />
+
+  if (attempt.mode !== 'full') return <MiniResult attempt={attempt} profile={profile} />
 
   const result = attempt.result as FullScore
   const approved = result.status === 'approved'

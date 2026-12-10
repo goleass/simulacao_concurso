@@ -203,10 +203,10 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `src/components/MiniResult.test.tsx` asserts the percentages of a seeded mini attempt and the absence of "Aprovada", "Eliminada" and "de 80,00"
-- [ ] Playwright MCP: open a finished mini attempt's result at 390×844, check the snapshot, no console errors, pt-BR text
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 2 tests pass in `src/components/MiniResult.test.tsx`
+- [x] `src/components/MiniResult.test.tsx` asserts the percentages of a seeded mini attempt and the absence of "Aprovada", "Eliminada" and "de 80,00"
+- [x] Playwright MCP: open a finished mini attempt's result at 390×844, check the snapshot, no console errors, pt-BR text
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 2 tests pass in `src/components/MiniResult.test.tsx`
 
 **Tests**: component
 **Gate**: quick
