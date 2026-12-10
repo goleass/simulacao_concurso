@@ -4,3 +4,4 @@ dist-e2e/
 exams/**/*.pdf
 test-results/
 playwright-report/
+!tests/dist/
