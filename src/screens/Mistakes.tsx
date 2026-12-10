@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { profiles, questions } from '@/data/bank'
 import { getInProgress } from '@/db/attempts'
+import { getAssemblyOptions } from '@/db/assemblyOptions'
 import { db, type AttemptMode } from '@/db/db'
 import { getNotebook, type Notebook } from '@/db/mistakes'
 import { startAttempt } from '@/services/startAttempt'
@@ -22,7 +23,7 @@ export default function Mistakes() {
     let cancelled = false
     ;(async () => {
       const settings = await db.settings.get('app')
-      const loaded = await getNotebook(questions, { officialOnly: settings?.official_only ?? false })
+      const loaded = await getNotebook(questions, await getAssemblyOptions())
       if (cancelled) return
       setProfileId(settings?.active_profile_id ?? profiles[0].id)
       setNotebook(loaded)

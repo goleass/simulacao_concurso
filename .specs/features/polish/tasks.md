@@ -184,10 +184,10 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/db/assemblyOptions.test.ts` has the test named in C5: with the flag on, a bank holding one `reviewed` and one `official` question per slot yields an attempt with no `reviewed` question
-- [ ] `grep -rn "assemble(" src --include=*.ts --include=*.tsx | grep -v test | grep -v assemblyOptions` shows every caller passing options from `getAssemblyOptions()`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: at least 2 tests in `src/db/assemblyOptions.test.ts` pass
+- [x] `src/db/assemblyOptions.test.ts` has the test named in C5: with the flag on, a bank holding one `reviewed` and one `official` question per slot yields an attempt with no `reviewed` question
+- [x] `grep -rn "assemble(" src --include=*.ts --include=*.tsx | grep -v test | grep -v assemblyOptions` shows every caller passing options from `getAssemblyOptions()`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: at least 2 tests in `src/db/assemblyOptions.test.ts` pass
 
 **Tests**: unit
 **Gate**: quick

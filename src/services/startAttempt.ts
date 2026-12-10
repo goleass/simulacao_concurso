@@ -1,3 +1,4 @@
+import { getAssemblyOptions } from '../db/assemblyOptions'
 import { createAttempt, discardInProgress } from '../db/attempts'
 import { db, type Attempt } from '../db/db'
 import { assembleFull, assembleMini, assembleMistakes, formatShortage } from '../engine/assemble'
@@ -33,7 +34,7 @@ export const startAttempt = async (
   const questions = deps.questions ?? bankQuestions
   const rng = deps.rng ?? defaultRng()
   const stats: StatsMap = Object.fromEntries((await db.stats.toArray()).map((s) => [s.question_id, s]))
-  const engineSettings = { officialOnly: settings?.official_only ?? false }
+  const engineSettings = await getAssemblyOptions()
 
   const { items, shortages } =
     mode === 'full'

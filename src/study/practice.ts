@@ -1,3 +1,4 @@
+import { getAssemblyOptions } from '../db/assemblyOptions'
 import { createAttempt, getAttempt } from '../db/attempts'
 import { db, type Attempt } from '../db/db'
 import { finishAttempt } from '../db/finishAttempt'
@@ -37,7 +38,7 @@ export const startPractice = async (
     topic,
     deps.questions ?? bankQuestions,
     stats,
-    { officialOnly: settings?.official_only ?? false },
+    await getAssemblyOptions(),
     deps.rng ?? defaultRng(),
   )
   if (items.length === 0) return { empty: true }
