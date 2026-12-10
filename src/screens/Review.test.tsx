@@ -71,6 +71,28 @@ beforeEach(async () => {
 })
 
 describe('Review', () => {
+  it('POL-39 shows a message and a way back when every question is absent from the bank', async () => {
+    await db.attempts.put({
+      ...attempt,
+      id: 'ghost',
+      items: [{ question_id: 'ghost-q', option_order: [0, 1, 2, 3], response: 0, flagged: false }],
+    })
+    render(
+      <MemoryRouter initialEntries={['/result/ghost/review/0']}>
+        <Routes>
+          <Route path="/result/:id" element={<p>Tela de resultado ghost</p>} />
+          <Route path="/result/:id/review/:index" element={<Review />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(
+      await screen.findByText('As questões deste simulado não estão mais no banco de questões.'),
+    ).toBeVisible()
+    await userEvent.click(screen.getByRole('button', { name: 'Voltar ao resultado' }))
+    expect(screen.getByText('Tela de resultado ghost')).toBeVisible()
+  })
+
   it('shows stem passage image and options in stored order', async () => {
     show(0)
 

@@ -39,6 +39,18 @@ export default function Review() {
   if (missing) return <Navigate to="/" replace />
   if (!attempt) return null
   const displayed = materialize(attempt.items, questions)
+  if (displayed.length === 0) {
+    // imported attempt whose questions are all absent from the bank (POL-39)
+    return (
+      <main className="mx-auto flex max-w-md flex-col gap-4 p-4">
+        <h1 className="text-xl font-bold">Revisão</h1>
+        <p>As questões deste simulado não estão mais no banco de questões.</p>
+        <Button variant="outline" className="h-12" onClick={() => navigate(`/result/${id}`)}>
+          Voltar ao resultado
+        </Button>
+      </main>
+    )
+  }
   const index = Number(indexParam)
   if (!Number.isInteger(index) || index < 0 || index >= displayed.length) {
     return <Navigate to={`/result/${id}`} replace />
