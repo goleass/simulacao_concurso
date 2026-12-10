@@ -111,10 +111,10 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] `shuffle` with a seeded stub rng returns the permutation Fisher–Yates produces for that sequence; input is not mutated
-- [ ] `defaultRng` returns values in [0, 1) and calls `crypto.getRandomValues`
-- [ ] Gate check passes: `npx vitest run src/engine --reporter=verbose`
-- [ ] Test count: 2 tests pass (no silent deletions)
+- [x] `shuffle` with a seeded stub rng returns the permutation Fisher–Yates produces for that sequence; input is not mutated
+- [x] `defaultRng` returns values in [0, 1) and calls `crypto.getRandomValues`
+- [x] Gate check passes: `npx vitest run src/engine --reporter=verbose`
+- [x] Test count: 2 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
