@@ -166,9 +166,9 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/lib/countdown.test.ts` has `countdown > remaining equals duration minus elapsed since started_at`, `countdown > formats 12599 seconds as 3:29:59`, `countdown > recomputes after a gap while closed`, `countdown > never goes below zero`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 4 tests pass (no silent deletions)
+- [x] `src/lib/countdown.test.ts` has `countdown > remaining equals duration minus elapsed since started_at`, `countdown > formats 12599 seconds as 3:29:59`, `countdown > recomputes after a gap while closed`, `countdown > never goes below zero`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 4 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
