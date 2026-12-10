@@ -176,11 +176,11 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] No two returned questions share a family
-- [ ] A 2-member family never yields its latest-seen member; a 1-member family yields its only member even if last seen
-- [ ] Band order holds: never-seen before in-mistakes before seen; seen ordered by oldest `last_seen_at`; all-seen still fills
-- [ ] Gate check passes: `npx vitest run src/engine --reporter=verbose`
-- [ ] Test count: 4 tests pass (no silent deletions)
+- [x] No two returned questions share a family
+- [x] A 2-member family never yields its latest-seen member; a 1-member family yields its only member even if last seen
+- [x] Band order holds: never-seen before in-mistakes before seen; seen ordered by oldest `last_seen_at`; all-seen still fills
+- [x] Gate check passes: `npx vitest run src/engine --reporter=verbose`
+- [x] Test count: 4 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
