@@ -4,6 +4,9 @@ import { db } from '../db/db'
 import { updateSettings } from '../db/settings'
 import { applyTheme, useTheme } from './theme'
 
+// AD-007: these tests cover the enabled dark/system behaviour.
+vi.mock('./themeFlag', () => ({ DARK_THEME_ENABLED: true }))
+
 /** A controllable `matchMedia` for the dark-scheme query. */
 const mockOs = (initiallyDark: boolean) => {
   const listeners = new Set<() => void>()

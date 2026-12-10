@@ -7,6 +7,9 @@ import { getSettings, updateSettings } from '@/db/settings'
 import Home from './Home'
 import Settings from './Settings'
 
+// AD-007: these tests cover the enabled dark/system behaviour.
+vi.mock('@/app/themeFlag', () => ({ DARK_THEME_ENABLED: true }))
+
 const bank = vi.hoisted(() => ({ profiles: [] as { id: string; name: string }[] }))
 
 vi.mock('@/data/bank', async (importActual) => {

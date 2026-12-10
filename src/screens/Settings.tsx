@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { applyTheme } from '@/app/theme'
+import { DARK_THEME_ENABLED } from '@/app/themeFlag'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -114,23 +115,25 @@ export default function Settings() {
         </Select>
       </section>
 
-      <section className="flex flex-col gap-2">
-        <h2 id="theme-label" className="text-sm font-medium">
-          Tema
-        </h2>
-        <RadioGroup
-          aria-labelledby="theme-label"
-          value={settings.theme}
-          onValueChange={(value) => changeTheme(value as StoredSettings['theme'])}
-        >
-          {THEMES.map((theme) => (
-            <div key={theme.value} className="flex min-h-12 items-center gap-3">
-              <RadioGroupItem value={theme.value} id={`theme-${theme.value}`} />
-              <Label htmlFor={`theme-${theme.value}`}>{theme.label}</Label>
-            </div>
-          ))}
-        </RadioGroup>
-      </section>
+      {DARK_THEME_ENABLED && (
+        <section className="flex flex-col gap-2">
+          <h2 id="theme-label" className="text-sm font-medium">
+            Tema
+          </h2>
+          <RadioGroup
+            aria-labelledby="theme-label"
+            value={settings.theme}
+            onValueChange={(value) => changeTheme(value as StoredSettings['theme'])}
+          >
+            {THEMES.map((theme) => (
+              <div key={theme.value} className="flex min-h-12 items-center gap-3">
+                <RadioGroupItem value={theme.value} id={`theme-${theme.value}`} />
+                <Label htmlFor={`theme-${theme.value}`}>{theme.label}</Label>
+              </div>
+            ))}
+          </RadioGroup>
+        </section>
+      )}
 
       <section className="flex flex-col gap-2">
         <h2 className="text-sm font-medium">Tamanho da fonte</h2>

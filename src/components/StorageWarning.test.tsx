@@ -7,6 +7,9 @@ import Home from '@/screens/Home'
 import Settings from '@/screens/Settings'
 import { StorageWarning } from './StorageWarning'
 
+// AD-007: this test checks the theme default, which only exists while the dark theme is enabled.
+vi.mock('@/app/themeFlag', () => ({ DARK_THEME_ENABLED: true }))
+
 const WARNING = 'Não foi possível salvar dados neste navegador. O histórico não será guardado.'
 
 beforeEach(async () => {
