@@ -636,8 +636,8 @@ Proof: run unit | ✓ finishAttempt > finishes mini attempt with result
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batches 1–2 returned (T1–T15, 4ea91ad); batch 3 (Phase 3, T16–T18) worker started 2026-12-10
-**Walked:** none
+**Dispatched:** batches 1–3 returned (HEAD 2952e95); Verifier dispatched 2026-12-10 (no capture cited, no screens sub-agent)
+**Walked:** e2e-mode build (`npm run build -- --mode e2e`, `vite preview --outDir dist-e2e --port 4180`; clear any stale service worker). Home 390x844 fresh state: profile name, 6 buttons, "Nenhum simulado completo ainda", "Sem dados ainda". Mini-simulado → "10 questões" → back → "Continuar simulado" card "Mini-simulado, 0 de 10 respondidas". Question 360x800: Marcar, answer, A+, Próxima, swipe left to "3 de 10", reload keeps state. Grid: 3 states, Finalizar dialog "Você deixou 3 questões em branco.", confirm → `/result/<id>` ("Em breve", the results feature owns it). Full exam: "1 de 40", 3:30:00 countdown, finish → Home "1,50 de 80 (Eliminada)". No console errors; all text pt-BR.
 
 ---
 
