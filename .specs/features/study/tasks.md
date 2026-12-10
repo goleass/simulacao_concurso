@@ -105,11 +105,11 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Component tests `STD-01 …`, `STD-05 …`, `STD-11 …` pass
-- [ ] Playwright MCP: screen opened at 390×844, subject and topic chosen, empty-filter message seen, no console errors
-- [ ] All visible text is pt-BR
-- [ ] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
-- [ ] Test count: ≥ 3 new tests pass
+- [x] Component tests `STD-01 …`, `STD-05 …`, `STD-11 …` pass
+- [x] Playwright MCP: screen opened at 390×844, subject and topic chosen, empty-filter message seen, no console errors
+- [x] All visible text is pt-BR
+- [x] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
+- [x] Test count: ≥ 3 new tests pass
 
 **Tests**: unit
 **Gate**: quick
