@@ -136,9 +136,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `tests/unit/repo.test.ts` has `describe("repo")` with tests `gitignore excludes node_modules, dist and exam PDFs` and `raw PDFs moved to exams/_raw` (16 files, `docs/_raw` absent)
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 2 tests pass
+- [x] `tests/unit/repo.test.ts` has `describe("repo")` with tests `gitignore excludes node_modules, dist and exam PDFs` and `raw PDFs moved to exams/_raw` (16 files, `docs/_raw` absent)
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 2 tests pass
 
 **Tests**: unit
 **Gate**: quick
