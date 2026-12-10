@@ -634,6 +634,12 @@ Proof: run unit | ✓ QuestionTopBar > mini mode shows no countdown
 **C48** - Finishing a mini exam stores its result (EXAM-48, Mini AC 4)
 Proof: run unit | ✓ finishAttempt > finishes mini attempt with result
 
+**C49** - With a shuffled `option_order`, a tap stores the original option index (not the displayed position) and the attempt scores it as correct (EXAM-49, Database AC 4)
+Proof: `npx playwright test e2e/question.spec.ts -g "shuffled options store the original index and score correct"`
+
+**C50** - The finish dialog reads "1 questão em branco" for one blank, "3 questões em branco" for three and "Todas as questões foram respondidas." for none (EXAM-50, Grid AC 6)
+Proof: `npx playwright test e2e/grid.spec.ts -g "finalizar dialog wording for 1, 3 and 0 blanks"`
+
 ---
 
 ## Handoff

@@ -91,6 +91,19 @@ test('finalizar dialog counts blanks', async ({ page }) => {
   ).toBeVisible()
 })
 
+test('finalizar dialog wording for 1, 3 and 0 blanks', async ({ page }) => {
+  const cases = [
+    [9, 'Finalizar o simulado? Você deixou 1 questão em branco.'],
+    [7, 'Finalizar o simulado? Você deixou 3 questões em branco.'],
+    [10, 'Finalizar o simulado? Todas as questões foram respondidas.'],
+  ] as const
+  for (const [answered, text] of cases) {
+    await openGrid(page, withAnswers(10, answered))
+    await finalizar(page).click()
+    await expect(page.getByRole('alertdialog').getByText(text, { exact: true })).toBeVisible()
+  }
+})
+
 test('voltar keeps attempt in progress', async ({ page }) => {
   await openGrid(page, withAnswers(10, 7))
   await finalizar(page).click()

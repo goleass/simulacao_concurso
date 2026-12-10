@@ -73,6 +73,7 @@ She needs to sit a mock exam on her phone that behaves like the real FUNDATEC te
 1. The system SHALL open an IndexedDB database named `simulado` with tables `attempts` (key `id`), `stats` (key `question_id`), `reviews` (key `question_id`) and `settings` (key `key`), with the fields named in AD-001. (EXAM-01)
 2. The system SHALL store each attempt with `id`, `profile_id`, `mode` (`full` or `mini` here), `started_at`, `finished_at` (null while in progress), `remaining_s`, `items[]` (`question_id`, `option_order`, `response` as a displayed index or null, `flagged`), `current_index`, `warnings[]` and `result` (null while in progress). (EXAM-02)
 3. WHEN the database is opened for the first time THEN the system SHALL create the `settings` row `app` with `active_profile_id` "montenegro-2026-nutritionist", `theme` "system", `font_size` 16 and `official_only` false. (EXAM-03)
+4. The system SHALL store an item's `response` as the original option index (the index into the question's `options`), not the displayed position: with `option_order` [2, 0, 3, 1], tapping the option shown fourth stores `options` index 1, and `score` counts it against `answer` 1. (EXAM-49)
 
 **Independent Test**: Open the app in a fresh browser profile and inspect IndexedDB: four tables and the default settings row exist.
 
@@ -177,6 +178,7 @@ She needs to sit a mock exam on her phone that behaves like the real FUNDATEC te
 3. WHEN she taps "Finalizar" THEN the system SHALL show "Finalizar o simulado? Você deixou <n> questões em branco." (or "Finalizar o simulado? Todas as questões foram respondidas." when n is 0) with buttons "Finalizar" and "Voltar". (EXAM-41)
 4. WHEN she confirms "Finalizar" THEN the system SHALL score the attempt with `score`, store `result`, `finished_at` and `remaining_s`, and open the Result screen at `/result/:id`. (EXAM-42)
 5. WHEN she taps "Voltar" in the dialog THEN the system SHALL close it and keep the attempt in progress. (EXAM-43)
+6. WHEN exactly one question is blank THEN the dialog SHALL read "Finalizar o simulado? Você deixou 1 questão em branco." (singular), and for any other n above 0 it SHALL read "<n> questões" as in EXAM-41. (EXAM-50)
 
 **Independent Test**: Leave 3 questions blank, open the grid, tap "Finalizar": the dialog says 3; confirm lands on the Result route.
 
@@ -276,6 +278,8 @@ She needs to sit a mock exam on her phone that behaves like the real FUNDATEC te
 | EXAM-46 | P1: Mini exam | Tasks | Pending |
 | EXAM-47 | P1: Mini exam | Tasks | Pending |
 | EXAM-48 | P1: Mini exam | Tasks | Pending |
+| EXAM-49 | P1: On-device database | Tasks | Pending |
+| EXAM-50 | P1: Grid and finishing | Tasks | Pending |
 
 **Coverage:** 48 total, 0 mapped to tasks, 48 unmapped ⚠️ (tasks not written yet)
 

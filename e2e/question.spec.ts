@@ -208,3 +208,28 @@ test('reopen after expiry opens result', async ({ page }) => {
   expect(attempt.remaining_s).toBe(0)
   expect(attempt.result).not.toBeNull()
 })
+
+test('shuffled options store the original index and score correct', async ({ page }) => {
+  // option_order [2, 0, 3, 1]: the answer of the first fixture question (original 1) is shown 4th
+  await openSeeded(page, seedAttempt(10, {}, { 0: { option_order: [2, 0, 3, 1] } }))
+  const first = orderedQuestions[0]
+  const options = page.getByTestId('options').getByRole('button')
+  await expect(options.nth(3)).toContainText(first.options[1])
+
+  await options.nth(3).click()
+
+  await expect(options.nth(3)).toHaveAttribute('aria-pressed', 'true')
+  const stored = (await readAttempts(page))[0].items[0].response
+  expect(stored).toBe(1)
+  expect(stored).not.toBe(3)
+
+  await page.getByRole('button', { name: 'Grade' }).click()
+  await page.getByRole('button', { name: 'Finalizar', exact: true }).click()
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Finalizar' }).click()
+  await expect(page).toHaveURL(`/result/${ID}`)
+  const [attempt] = await readAttempts(page)
+  expect(
+    (attempt.result as { subjects: Record<string, { correct: number }> }).subjects.portuguese
+      .correct,
+  ).toBe(1)
+})
