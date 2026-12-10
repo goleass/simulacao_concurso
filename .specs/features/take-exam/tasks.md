@@ -286,9 +286,9 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/components/DiscardAttemptDialog.test.tsx` has `DiscardAttemptDialog > shows discard message and both buttons`, `DiscardAttemptDialog > Cancelar closes without discarding`, `DiscardAttemptDialog > Descartar e começar confirms`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 3 tests pass (no silent deletions)
+- [x] `src/components/DiscardAttemptDialog.test.tsx` has `DiscardAttemptDialog > shows discard message and both buttons`, `DiscardAttemptDialog > Cancelar closes without discarding`, `DiscardAttemptDialog > Descartar e começar confirms`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 3 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
