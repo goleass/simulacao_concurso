@@ -60,7 +60,6 @@ test('placeholders read Em breve', async ({ page }) => {
   await openHome(page)
   const targets = [
     { role: 'link', name: 'Desempenho', path: '/em-breve/performance' },
-    { role: 'link', name: 'Revisão de rascunhos', path: '/em-breve/draft-review' },
   ] as const
   for (const { role, name, path } of targets) {
     await page.getByRole(role, { name }).click()

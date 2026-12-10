@@ -187,7 +187,7 @@ export default function Home() {
         <Link to="/em-breve/performance" className="flex min-h-12 items-center underline">
           Desempenho
         </Link>
-        <Link to="/em-breve/draft-review" className="flex min-h-12 items-center underline">
+        <Link to="/review" className="flex min-h-12 items-center underline">
           Revisão de rascunhos
         </Link>
       </nav>

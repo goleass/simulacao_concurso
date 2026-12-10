@@ -251,10 +251,10 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] E2E tests `STD-13 …`, `STD-21 …` pass; the downloaded file is named `reviews-YYYY-MM-DD.json` and holds 2 reviews
-- [ ] Playwright MCP: Home → Revisão de rascunhos → approve → flag → export, no console errors
-- [ ] Gate check passes: `npx vitest run && npx playwright test e2e/practice.spec.ts e2e/draft-review.spec.ts`
-- [ ] Test count: ≥ 2 new e2e tests pass
+- [x] E2E tests `STD-13 …`, `STD-21 …` pass; the downloaded file is named `reviews-YYYY-MM-DD.json` and holds 2 reviews
+- [x] Playwright MCP: Home → Revisão de rascunhos → approve → flag → export, no console errors
+- [x] Gate check passes: `npx vitest run && npx playwright test e2e/practice.spec.ts e2e/draft-review.spec.ts`
+- [x] Test count: ≥ 2 new e2e tests pass
 
 **Tests**: e2e
 **Gate**: full
