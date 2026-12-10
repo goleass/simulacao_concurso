@@ -184,6 +184,19 @@ describe('assemble', () => {
         20,
       ),
     ).toEqual([4, 12, 4])
+    // quarter points: weights 3/1.5/15.75/19.25/3 tie on remainder for components 1, 3 and 5; profile order wins
+    expect(
+      allotMini(
+        withComponents([
+          ['portuguese', 2, 1.5],
+          ['computing', 3, 0.5],
+          ['specific_law', 7, 2.25],
+          ['specific_knowledge', 7, 2.75],
+          ['logical_reasoning', 6, 0.5],
+        ]),
+        20,
+      ),
+    ).toEqual([2, 1, 7, 9, 1])
   })
 
   it('ENG-28 mini of 10 for Montenegro', () => {

@@ -60,13 +60,13 @@ export const assembleFull = (
  */
 export const allotMini = (profile: Profile, size: number): number[] => {
   if (size !== 10 && size !== 20) throw new Error(`Invalid mini exam size: ${size}`)
-  const weights = profile.components.map((c) => c.questions * c.points)
+  // Integer arithmetic (points in cents) so remainder ties are exact, never float noise.
+  const weights = profile.components.map((c) => c.questions * Math.round(c.points * 100))
   const totalWeight = weights.reduce((a, b) => a + b, 0)
-  const quotas = weights.map((w) => (w / totalWeight) * size)
-  const counts = quotas.map(Math.floor)
+  const counts = weights.map((w) => Math.floor((w * size) / totalWeight))
   let left = size - counts.reduce((a, b) => a + b, 0)
-  const byRemainder = quotas
-    .map((quota, k) => ({ k, remainder: quota - counts[k] }))
+  const byRemainder = weights
+    .map((w, k) => ({ k, remainder: (w * size) % totalWeight }))
     .sort((a, b) => b.remainder - a.remainder || a.k - b.k)
   for (const { k } of byRemainder) {
     if (left === 0) break
