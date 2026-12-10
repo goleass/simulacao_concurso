@@ -242,9 +242,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `src/schemas/passage.test.ts` has `describe("passage schema")` with `accepts a valid passage` and `rejects empty content and missing fields`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 2 new tests pass
+- [x] `src/schemas/passage.test.ts` has `describe("passage schema")` with `accepts a valid passage` and `rejects empty content and missing fields`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 2 new tests pass
 
 **Tests**: unit
 **Gate**: quick
