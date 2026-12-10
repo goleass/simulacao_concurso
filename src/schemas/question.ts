@@ -24,11 +24,6 @@ const sourceSchema = z.object({
   answer_key: z.enum(answerKeys).optional(),
 })
 
-const isoDate = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/)
-  .refine((s) => new Date(`${s}T00:00:00Z`).toISOString().startsWith(s), 'not a real calendar date')
-
 export const questionSchema = z
   .object({
     id: z.string().min(1),
@@ -46,7 +41,7 @@ export const questionSchema = z
     references: z.array(z.string()),
     source: sourceSchema,
     status: z.enum(statuses),
-    updated_at: isoDate,
+    updated_at: z.iso.date(),
   })
   .superRefine((q, ctx) => {
     if (q.answer >= q.options.length) {
