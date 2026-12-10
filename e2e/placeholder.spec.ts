@@ -9,7 +9,11 @@ test('shows the Começar button', async ({ page }) => {
 
   await page.goto('/')
 
-  await expect(page.getByRole('button', { name: 'Começar' })).toBeVisible()
+  const button = page.getByRole('button', { name: 'Começar' })
+  await expect(button).toBeVisible()
+  // rendered by the shadcn Button, not a bare <button>
+  await expect(button).toHaveAttribute('data-slot', 'button')
+  await expect(button).toHaveAttribute('data-variant', 'default')
   expect(errors).toEqual([])
 })
 
@@ -23,6 +27,6 @@ test('shows app name and question count', async ({ page }) => {
   await page.goto('/')
 
   await expect(page.getByRole('heading', { name: 'Simulados Nutri' })).toBeVisible()
-  await expect(page.getByText('44 questões carregadas')).toBeVisible()
+  await expect(page.getByText('44 questões carregadas', { exact: true })).toBeVisible()
   expect(errors).toEqual([])
 })
