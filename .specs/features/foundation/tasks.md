@@ -389,10 +389,10 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `e2e/placeholder.spec.ts` adds `shows app name and question count` ("44 questões carregadas" from the e2e fixture bank)
-- [ ] `tests/dist/new-file.test.ts` has `describe("dist")` with `new question file is bundled without code change` (writes a temporary valid file in `data/questions/`, runs `vite build` into a temp outDir, finds its id in the bundle, removes the file in `finally`)
-- [ ] Gate check passes: `npx vitest run --reporter=verbose && npm run build && npx playwright test --reporter=list`
-- [ ] Test count: 1 new e2e test, 1 new dist test pass
+- [x] `e2e/placeholder.spec.ts` adds `shows app name and question count` ("44 questões carregadas" from the e2e fixture bank)
+- [x] `tests/dist/new-file.test.ts` has `describe("dist")` with `new question file is bundled without code change` (writes a temporary valid file in `data/questions/`, runs `vite build` into a temp outDir, finds its id in the bundle, removes the file in `finally`)
+- [x] Gate check passes: `npx vitest run --reporter=verbose && npm run build && npx playwright test --reporter=list`
+- [x] Test count: 1 new e2e test, 1 new dist test pass
 
 **Tests**: e2e
 **Gate**: build
