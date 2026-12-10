@@ -2,7 +2,7 @@ import { db, type Attempt } from './db'
 import { scoreFull, scorePercent } from '../engine/score'
 import { profiles, questions as bankQuestions } from '../data/bank'
 import { remainingSeconds } from '../lib/countdown'
-import { computeAttemptStats } from './applyAttemptStats'
+import { computeAttemptStats, countedItems } from './applyAttemptStats'
 import type { Profile } from '../schemas/profile'
 import type { Question } from '../schemas/question'
 
@@ -35,7 +35,7 @@ export const finishAttempt = (id: string, now: number, deps: Deps = {}): Promise
       result:
         attempt.mode === 'full'
           ? scoreFull(profile, attempt.items, questions)
-          : scorePercent(attempt.items, questions),
+          : scorePercent(countedItems(attempt), questions),
     }
     await db.attempts.put(finished)
     const ids = finished.items.map((i) => i.question_id)

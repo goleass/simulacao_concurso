@@ -1,3 +1,4 @@
+import { countedItems } from '../db/applyAttemptStats'
 import type { Attempt } from '../db/db'
 import { formatPoints, scorePercent } from '../engine/score'
 import type { FullScore } from '../engine/types'
@@ -32,7 +33,7 @@ export const weakestSubject = (
   profile: Profile,
   bank: readonly Question[],
 ): string | null => {
-  const items = attempts.filter((a) => a.finished_at !== null).flatMap((a) => a.items)
+  const items = attempts.filter((a) => a.finished_at !== null).flatMap(countedItems)
   const { subjects } = scorePercent(items, bank)
   let weakest: { name: string; correct: number; total: number } | null = null
   for (const component of profile.components) {

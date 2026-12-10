@@ -89,4 +89,28 @@ describe('homeSummary', () => {
     const a3 = attempt('a3', { finished_at: 4000, items: items('portuguese', 1, 2) })
     expect(weakestSubject([a2, a3], montenegro, bank)).toBe('Informática')
   })
+
+  it('weakest subject ignores the items skipped in an ended mistakes attempt', () => {
+    const bank = [
+      makeQuestion({ id: 'pt', subject: 'portuguese', answer: 0 }),
+      makeQuestion({ id: 'pt-skip1', subject: 'portuguese', answer: 0 }),
+      makeQuestion({ id: 'pt-skip2', subject: 'portuguese', answer: 0 }),
+      makeQuestion({ id: 'co', subject: 'computing', answer: 0 }),
+      makeQuestion({ id: 'co2', subject: 'computing', answer: 0 }),
+    ]
+    const item = (question_id: string, response: number | null): Item => ({
+      question_id,
+      option_order: [0, 1, 2, 3],
+      response,
+      flagged: false,
+    })
+    // portuguese: 1 right of 1 answered (100%), 2 skipped; computing: 1 of 2 (50%)
+    const ended = attempt('x', {
+      mode: 'mistakes',
+      finished_at: 2000,
+      items: [item('pt', 0), item('pt-skip1', null), item('pt-skip2', null), item('co', 0), item('co2', 1)],
+    })
+
+    expect(weakestSubject([ended], montenegro, bank)).toBe('Informática')
+  })
 })

@@ -106,6 +106,26 @@ describe('finishAttempt', () => {
   })
 })
 
+describe('finishAttempt mistakes result', () => {
+  it('scores only the answered items of an ended mistakes attempt', async () => {
+    const bank = ['p0', 'p1', 'p2', 'p3', 'p4'].map((id) =>
+      makeQuestion({ id, subject: 'portuguese', answer: 0 }),
+    )
+    await createAttempt({
+      ...make('x', 'mini'),
+      mode: 'mistakes',
+      // 5 items, 2 answered, 1 right (answer 0); the other 3 were skipped
+      items: [item('p0', 0), item('p1', 1), item('p2', null), item('p3', null), item('p4', null)],
+    })
+
+    await finishAttempt('x', START + 1, { profile: montenegro, questions: bank })
+
+    const result = (await db.attempts.get('x'))!.result as PercentScore
+    expect(result.overall).toEqual({ correct: 1, total: 2, percent: 50 })
+    expect(result.subjects.portuguese).toEqual({ correct: 1, total: 2, percent: 50 })
+  })
+})
+
 describe('finishAttempt stats', () => {
   // m0, k0 and k1 have answer 0; options are never shuffled in these attempts.
   const statQuestions: Question[] = [

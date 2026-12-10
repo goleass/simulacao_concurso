@@ -450,6 +450,12 @@ Proof: run unit | ✓ computeAttemptStats > advances the streak of a notebook qu
 **C43** - Home with a mistakes attempt in progress titles the card "Refazer erros" and resumes at /mistakes/:id (RES-43)
 Proof: run unit | ✓ Home > shows the mistakes label and resumes at the mistakes route
 
+**C44** - The Result screen of an ended-early mistakes attempt (5 items, 2 answered, 1 right) shows "Geral: 50% (1 de 2)" under its own title (RES-44)
+Proof: run unit | ✓ Result > shows only the answered items of an ended mistakes attempt
+
+**C45** - Home weakest subject ignores the items skipped in an ended mistakes attempt (RES-45)
+Proof: run unit | ✓ homeSummary > weakest subject ignores the items skipped in an ended mistakes attempt
+
 ---
 
 ## Handoff

@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { db, type Attempt } from '@/db/db'
+import { finishAttempt } from '@/db/finishAttempt'
 import { montenegro } from '@/engine/fixtures'
 import type { ComponentScore, FullScore, Item } from '@/engine/types'
 import Result from './Result'
@@ -182,6 +183,30 @@ describe('Result', () => {
     expect(await screen.findByText('0,00 de 80,00')).toBeInTheDocument()
     expect(screen.getAllByText('Abaixo do mínimo')).toHaveLength(6)
     expect(screen.getAllByRole('listitem')).toHaveLength(7)
+  })
+
+  it('shows only the answered items of an ended mistakes attempt', async () => {
+    // 5 items, 2 answered, 1 right (every answer is option 0); finished through the real scoring
+    const item = (i: number, response: number | null): Item => ({
+      question_id: `portuguese-${i}`,
+      option_order: [0, 1, 2, 3],
+      response,
+      flagged: false,
+    })
+    await db.attempts.add(
+      attempt({
+        mode: 'mistakes',
+        finished_at: null,
+        items: [item(0, 0), item(1, 1), item(2, null), item(3, null), item(4, null)],
+      }),
+    )
+    await finishAttempt('a', START + MIN)
+
+    await show(null)
+
+    expect(await screen.findByText('Geral: 50% (1 de 2)')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Resultado de Refazer erros')
+    expect(screen.queryByText(/mini-simulado/)).not.toBeInTheDocument()
   })
 
   it('shows the real item count of a short subject', async () => {
