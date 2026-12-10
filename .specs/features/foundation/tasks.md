@@ -221,9 +221,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `src/schemas/question.test.ts` has `describe("question schema")` with `accepts a valid question`, `rejects option counts outside 4 to 5`, `rejects an empty option`, `rejects an answer index out of range`, `rejects unknown format, status and source type`, `rejects a variation without source.of`, `rejects answer_key on a non-official source`, `rejects official status without an official answer key`, `rejects each missing required field`, `rejects a malformed updated_at`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 10 new tests pass
+- [x] `src/schemas/question.test.ts` has `describe("question schema")` with `accepts a valid question`, `rejects option counts outside 4 to 5`, `rejects an empty option`, `rejects an answer index out of range`, `rejects unknown format, status and source type`, `rejects a variation without source.of`, `rejects answer_key on a non-official source`, `rejects official status without an official answer key`, `rejects each missing required field`, `rejects a malformed updated_at`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 10 new tests pass
 
 **Tests**: unit
 **Gate**: quick
