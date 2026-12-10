@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { DiscardAttemptDialog } from '@/components/DiscardAttemptDialog'
+import { StorageWarning } from '@/components/StorageWarning'
 import { MiniSizeDialog } from '@/components/MiniSizeDialog'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -67,6 +68,15 @@ const loadHome = async (): Promise<HomeData> => {
   }
 }
 
+const emptyHome = (): HomeData => ({
+  profileName: profiles[0].name,
+  inProgress: null,
+  remaining: null,
+  grade: null,
+  weakest: null,
+  expiredId: null,
+})
+
 export default function Home() {
   const navigate = useNavigate()
   const [data, setData] = useState<HomeData | null>(null)
@@ -78,11 +88,14 @@ export default function Home() {
 
   useEffect(() => {
     let cancelled = false
-    loadHome().then((loaded) => {
-      if (cancelled) return
-      if (loaded.expiredId) navigate(`/result/${loaded.expiredId}`, { replace: true })
-      else setData(loaded)
-    })
+    loadHome()
+      // storage unavailable: show Home with no history (StorageWarning explains why)
+      .catch((): HomeData => emptyHome())
+      .then((loaded) => {
+        if (cancelled) return
+        if (loaded.expiredId) navigate(`/result/${loaded.expiredId}`, { replace: true })
+        else setData(loaded)
+      })
     return () => {
       cancelled = true
     }
@@ -128,6 +141,8 @@ export default function Home() {
         <h2 className="text-lg">{data.profileName}</h2>
         <p className="text-sm text-muted-foreground">{questions.length} questões carregadas</p>
       </header>
+
+      <StorageWarning />
 
       {inProgress && (
         <Card aria-label={resumeLabel(inProgress)} role="region">

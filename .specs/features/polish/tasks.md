@@ -329,11 +329,11 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/components/StorageWarning.test.tsx` has the test named in C37
-- [ ] Rendered on Home
-- [ ] Playwright MCP: Home renders normally with storage available; text pt-BR
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: at least 2 tests in `StorageWarning.test.tsx` pass
+- [x] `src/components/StorageWarning.test.tsx` has the test named in C37
+- [x] Rendered on Home
+- [x] Playwright MCP: Home renders normally with storage available; text pt-BR
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: at least 2 tests in `StorageWarning.test.tsx` pass
 
 **Tests**: component
 **Gate**: build
