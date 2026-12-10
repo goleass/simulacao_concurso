@@ -5,8 +5,9 @@ import { pickFamilies } from './families'
 import { orderAndBuildItems } from './order'
 import type { AssembleResult, EngineSettings, Rng, Shortage, StatsMap } from './types'
 
-export const assembleFull = (
+const assembleCounts = (
   profile: Profile,
+  counts: readonly number[],
   questions: readonly Question[],
   stats: StatsMap,
   settings: EngineSettings,
@@ -14,20 +15,68 @@ export const assembleFull = (
 ): AssembleResult => {
   const picked: Question[] = []
   const shortages: Shortage[] = []
-  for (const component of profile.components) {
+  profile.components.forEach((component, k) => {
     const eligible = eligibleQuestions(questions, component.subject, settings)
-    const chosen = pickFamilies(eligible, stats, component.questions, rng)
+    const chosen = pickFamilies(eligible, stats, counts[k], rng)
     picked.push(...chosen)
-    if (chosen.length < component.questions) {
+    if (chosen.length < counts[k]) {
       shortages.push({
         subject: component.subject,
         name: component.name,
-        missing: component.questions - chosen.length,
+        missing: counts[k] - chosen.length,
       })
     }
-  }
+  })
   return { items: orderAndBuildItems(profile, picked, rng), shortages }
 }
+
+export const assembleFull = (
+  profile: Profile,
+  questions: readonly Question[],
+  stats: StatsMap,
+  settings: EngineSettings,
+  rng: Rng,
+): AssembleResult =>
+  assembleCounts(
+    profile,
+    profile.components.map((c) => c.questions),
+    questions,
+    stats,
+    settings,
+    rng,
+  )
+
+/**
+ * Questions per component for a mini exam: proportional to `questions x points`,
+ * largest remainder first, remainder ties broken by profile order. Aligned with `profile.components`.
+ */
+export const allotMini = (profile: Profile, size: number): number[] => {
+  if (size !== 10 && size !== 20) throw new Error(`Invalid mini exam size: ${size}`)
+  const weights = profile.components.map((c) => c.questions * c.points)
+  const totalWeight = weights.reduce((a, b) => a + b, 0)
+  const quotas = weights.map((w) => (w / totalWeight) * size)
+  const counts = quotas.map(Math.floor)
+  let left = size - counts.reduce((a, b) => a + b, 0)
+  const byRemainder = quotas
+    .map((quota, k) => ({ k, remainder: quota - counts[k] }))
+    .sort((a, b) => b.remainder - a.remainder || a.k - b.k)
+  for (const { k } of byRemainder) {
+    if (left === 0) break
+    counts[k] += 1
+    left -= 1
+  }
+  return counts
+}
+
+export const assembleMini = (
+  profile: Profile,
+  size: number,
+  questions: readonly Question[],
+  stats: StatsMap,
+  settings: EngineSettings,
+  rng: Rng,
+): AssembleResult =>
+  assembleCounts(profile, allotMini(profile, size), questions, stats, settings, rng)
 
 export const formatShortage = ({ name, missing }: Shortage): string =>
   missing === 1 ? `falta 1 questão de ${name}` : `faltam ${missing} questões de ${name}`

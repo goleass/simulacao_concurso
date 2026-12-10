@@ -264,11 +264,11 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Montenegro size 10 → 5/2/1/1/1/0 (CE/LE/LP/LM/Inf/RL); size 20 → 10/4/2/2/1/1
-- [ ] Sizes 0, 15, 40 throw
-- [ ] An assembled mini exam has no repeated family, no draft/voided, subjects in profile order
-- [ ] Gate check passes: `npx vitest run src/engine --reporter=verbose`
-- [ ] Test count: 5 tests pass (no silent deletions)
+- [x] Montenegro size 10 → 5/2/1/1/1/0 (CE/LE/LP/LM/Inf/RL); size 20 → 10/4/2/2/1/1
+- [x] Sizes 0, 15, 40 throw
+- [x] An assembled mini exam has no repeated family, no draft/voided, subjects in profile order
+- [x] Gate check passes: `npx vitest run src/engine --reporter=verbose`
+- [x] Test count: 5 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
