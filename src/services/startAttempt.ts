@@ -1,0 +1,58 @@
+import { createAttempt } from '../db/attempts'
+import { db, type Attempt } from '../db/db'
+import { assembleFull, assembleMini, formatShortage } from '../engine/assemble'
+import { defaultRng } from '../engine/shuffle'
+import type { Rng, StatsMap } from '../engine/types'
+import { profiles, questions as bankQuestions } from '../data/bank'
+import type { Profile } from '../schemas/profile'
+import type { Question } from '../schemas/question'
+
+export const NO_QUESTIONS_ERROR = 'Não há questões disponíveis para este perfil.'
+
+interface Deps {
+  profile?: Profile
+  questions?: readonly Question[]
+  now?: number
+  rng?: Rng
+}
+
+export type StartResult = { id: string; warnings: string[] } | { error: string }
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+export const startAttempt = async (
+  mode: 'full' | 'mini',
+  size?: 10 | 20,
+  deps: Deps = {},
+): Promise<StartResult> => {
+  const settings = await db.settings.get('app')
+  const profile =
+    deps.profile ?? profiles.find((p) => p.id === settings?.active_profile_id) ?? profiles[0]
+  const questions = deps.questions ?? bankQuestions
+  const rng = deps.rng ?? defaultRng()
+  const stats: StatsMap = Object.fromEntries((await db.stats.toArray()).map((s) => [s.question_id, s]))
+  const engineSettings = { officialOnly: settings?.official_only ?? false }
+
+  const { items, shortages } =
+    mode === 'full'
+      ? assembleFull(profile, questions, stats, engineSettings, rng)
+      : assembleMini(profile, size ?? 10, questions, stats, engineSettings, rng)
+  if (items.length === 0) return { error: NO_QUESTIONS_ERROR }
+
+  const warnings = shortages.map((s) => capitalize(formatShortage(s)))
+  const startedAt = deps.now ?? Date.now()
+  const attempt: Attempt = {
+    id: crypto.randomUUID(),
+    profile_id: profile.id,
+    mode,
+    started_at: startedAt,
+    finished_at: null,
+    remaining_s: mode === 'full' ? profile.duration_min * 60 : 0,
+    items,
+    current_index: 0,
+    warnings,
+    result: null,
+  }
+  await createAttempt(attempt)
+  return { id: attempt.id, warnings }
+}

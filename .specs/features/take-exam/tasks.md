@@ -186,9 +186,9 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/services/startAttempt.test.ts` has `startAttempt > creates and saves full attempt before returning`, `startAttempt > keeps assemble shortage warnings on the attempt`, `startAttempt > creates no attempt when assemble returns zero questions`, `startAttempt > creates mini attempt with chosen size`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 4 tests pass (no silent deletions)
+- [x] `src/services/startAttempt.test.ts` has `startAttempt > creates and saves full attempt before returning`, `startAttempt > keeps assemble shortage warnings on the attempt`, `startAttempt > creates no attempt when assemble returns zero questions`, `startAttempt > creates mini attempt with chosen size`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 4 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
