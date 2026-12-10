@@ -115,9 +115,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `npm install && npm run build` exits 0
-- [ ] `npm run lint` exits 0
-- [ ] Every visible string is pt-BR
+- [x] `npm install && npm run build` exits 0
+- [x] `npm run lint` exits 0
+- [x] Every visible string is pt-BR
 
 **Tests**: none - scaffold config; dist assertions land in T4
 **Gate**: build
