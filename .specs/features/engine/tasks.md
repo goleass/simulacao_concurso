@@ -352,9 +352,9 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Purity test passes and fails when a forbidden import is added (checked once by hand, then removed)
-- [ ] Gate check passes: `npm run build && npm run lint && npx vitest run`
-- [ ] Test count: 1 test passes (no silent deletions)
+- [x] Purity test passes and fails when a forbidden import is added (checked once by hand, then removed)
+- [x] Gate check passes: `npm run build && npm run lint && npx vitest run`
+- [x] Test count: 1 test passes (no silent deletions)
 
 **Tests**: unit
 **Gate**: build
