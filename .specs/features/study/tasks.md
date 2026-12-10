@@ -190,9 +190,9 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Unit tests (fake-indexeddb) `STD-15 …`, `STD-17 …`, `STD-18 …`, `STD-21 …` pass
-- [ ] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
-- [ ] Test count: ≥ 4 new tests pass
+- [x] Unit tests (fake-indexeddb) `STD-15 …`, `STD-17 …`, `STD-18 …`, `STD-21 …` pass
+- [x] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
+- [x] Test count: ≥ 4 new tests pass
 
 **Tests**: unit
 **Gate**: quick
