@@ -3,6 +3,7 @@ import {
   openHome,
   orderedQuestions,
   readAttempts,
+  readSettings,
   seedAndOpenHome,
   seedAttempt,
   updateSettings,
@@ -232,4 +233,51 @@ test('shuffled options store the original index and score correct', async ({ pag
     (attempt.result as { subjects: Record<string, { correct: number }> }).subjects.portuguese
       .correct,
   ).toBe(1)
+})
+
+test('A+ and A− resize stem passage and options within 14 to 22', async ({ page }) => {
+  await openSeeded(page, seedAttempt(10))
+  await page.getByRole('button', { name: 'Mostrar texto' }).click()
+  const fontOf = (target: Locator) => target.evaluate((el) => getComputedStyle(el).fontSize)
+  const passageText = page.getByRole('heading', { level: 3 }).locator('xpath=following-sibling::*[1]')
+  const expectSize = async (px: number) => {
+    const firstOption = page.getByTestId('options').getByRole('button').first()
+    await expect.poll(() => fontOf(page.getByTestId('stem'))).toBe(`${px}px`)
+    await expect.poll(() => fontOf(passageText)).toBe(`${px}px`)
+    await expect.poll(() => fontOf(firstOption)).toBe(`${px}px`)
+    await expect.poll(async () => (await readSettings(page)).font_size).toBe(px)
+  }
+  await expectSize(16)
+
+  await page.getByRole('button', { name: 'A+' }).click()
+  await expectSize(18)
+  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'A+' }).click()
+  await expectSize(22)
+  await expect(page.getByRole('button', { name: 'A+' })).toBeDisabled()
+
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'A−' }).click()
+  await expectSize(14)
+  await expect(page.getByRole('button', { name: 'A−' })).toBeDisabled()
+})
+
+test('Grade button opens the grid', async ({ page }) => {
+  await openSeeded(page, seedAttempt(10))
+
+  await page.getByRole('button', { name: 'Grade' }).click()
+
+  await expect(page).toHaveURL(`/attempt/${ID}/grid`)
+  await expect(page.getByRole('heading', { name: 'Grade de questões' })).toBeVisible()
+})
+
+test('resumed countdown shows the time minus the gap', async ({ page }) => {
+  await page.clock.install({ time: T0 })
+  await seedAndOpenHome(page, seedAttempt(40, FULL))
+  // the app was closed for two hours
+  await page.clock.pauseAt(T0 + 2 * 3600 * 1000)
+
+  await page.goto('/')
+  await expect(page.getByText('Tempo restante: 1:30:00', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Continuar simulado' }).click()
+
+  await expect(page.getByLabel('Tempo restante')).toHaveText('1:30:00')
 })

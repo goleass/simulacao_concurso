@@ -203,3 +203,18 @@ test('opening the app after expiry finishes the attempt and opens result', async
   expect(attempt.remaining_s).toBe(0)
   expect(attempt.result).not.toBeNull()
 })
+
+test('both modes ask to discard with both buttons when an attempt is open', async ({ page }) => {
+  await seedAndOpenHome(page, seedAttempt(10))
+
+  for (const mode of ['Simulado completo', 'Mini-simulado']) {
+    await page.getByRole('button', { name: mode }).click()
+    const dialog = page.getByRole('alertdialog')
+    await expect(
+      dialog.getByText('Você tem um simulado em andamento. Começar outro vai descartá-lo.'),
+    ).toBeVisible()
+    await expect(dialog.getByRole('button', { name: 'Descartar e começar' })).toBeVisible()
+    await dialog.getByRole('button', { name: 'Cancelar' }).click()
+    await expect(dialog).toHaveCount(0)
+  }
+})

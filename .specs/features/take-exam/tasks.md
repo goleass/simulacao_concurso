@@ -12,7 +12,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Status**: Approved
 **Approved**: 2026-12-09 - user: "aprovado, pode começar pela foundation"
 **Build**: `npm run build; npm run lint`
-**Run unit**: `npx vitest run src/db src/lib src/services src/store src/components --reporter=verbose`
+**Run unit**: `npx vitest run src/db src/lib src/services src/store src/components src/screens --reporter=verbose`
 
 Preconditions: `foundation` and `engine` are executed (Vite + React + TS + Tailwind + shadcn/ui, Vitest + Testing Library + fake-indexeddb, Playwright with `webServer` on `vite preview` at 390×844, `assemble`, `shuffle`, `score` in `src/engine/`, the question bank loader).
 
@@ -502,6 +502,7 @@ Proof: `npx playwright test e2e/home.spec.ts -g "continuar card shows mode and a
 
 **C6** - Starting a mode while one is in progress shows "Você tem um simulado em andamento. Começar outro vai descartá-lo." with "Descartar e começar" and "Cancelar" (EXAM-06, Single attempt AC 1)
 Proof: run unit | ✓ DiscardAttemptDialog > shows discard message and both buttons
+Proof: `npx playwright test e2e/home.spec.ts -g "both modes ask to discard with both buttons when an attempt is open"`
 
 **C7** - Discarding deletes only the in-progress attempt; `stats` and finished attempts are unchanged (EXAM-07, Single attempt AC 2)
 Proof: run unit | ✓ attempts repo > discard deletes in-progress attempt and leaves stats and finished attempts
@@ -526,6 +527,7 @@ Proof: `npx playwright test e2e/home.spec.ts -g "placeholders read Em breve"`
 
 **C14** - "Cancelar" closes the dialog and the in-progress attempt stays unchanged (EXAM-14, Single attempt AC 3)
 Proof: run unit | ✓ DiscardAttemptDialog > Cancelar closes without discarding
+Proof: `npx playwright test e2e/home.spec.ts -g "cancel keeps the in-progress attempt"`
 
 **C15** - `getInProgress` and `discardInProgress` are the one guard later modes call (EXAM-15, Single attempt AC 4)
 Proof: run unit | ✓ attempts repo > getInProgress and discardInProgress guard every mode
@@ -546,6 +548,7 @@ Proof: run unit | ✓ QuestionTopBar > full mode shows countdown position and su
 
 **C20** - Remaining time = `duration_min × 60 − (now − started_at)` seconds (EXAM-20, Full exam AC 5)
 Proof: run unit | ✓ countdown > remaining equals duration minus elapsed since started_at
+Proof: run unit | ✓ QuestionTopBar > full mode shows countdown position and subject
 
 **C21** - Finishing twice (timer and button together) stores one result and one `finished_at` (EXAM-21, Full exam AC 6)
 Proof: run unit | ✓ finishAttempt > finishing twice stores one result
@@ -562,12 +565,14 @@ Proof: `npx playwright test e2e/grid.spec.ts -g "expired attempt on the grid ope
 
 **C24** - "A+"/"A−" move the font one step within 14–22 px and save `settings.font_size` (EXAM-24, Question AC 11)
 Proof: run unit | ✓ QuestionTopBar > A+ and A− step font within 14 to 22
+Proof: `npx playwright test e2e/question.spec.ts -g "resize stem passage and options within 14 to 22"`
 
 **C25** - Options are lettered "A" to "E" in the attempt's `option_order` (EXAM-25, Question AC 1)
 Proof: run unit | ✓ QuestionBody > labels options A to E in option_order
 
 **C26** - "Mini-simulado" asks "Quantas questões?" with "10 questões" and "20 questões" (EXAM-26, Mini AC 1)
 Proof: run unit | ✓ MiniSizeDialog > asks Quantas questões with 10 and 20
+Proof: `npx playwright test e2e/home.spec.ts -g "mini size dialog starts a 10 question mini"`
 
 **C27** - The passage is collapsed behind "Mostrar texto" and toggles to "Ocultar texto" (EXAM-27, Question AC 2)
 Proof: run unit | ✓ PassagePanel > toggles Mostrar texto and Ocultar texto
@@ -580,9 +585,11 @@ Proof: run unit | ✓ attemptStore > answer persists response before resolving
 
 **C30** - Tapping the selected option saves `response` null (EXAM-30, Question AC 5)
 Proof: run unit | ✓ attemptStore > tapping selected option clears response
+Proof: run unit | ✓ attemptStore > tapping selected option clears response under a shuffled order
 
 **C31** - A failed write shows "Não foi possível salvar sua resposta. Tente de novo." and keeps the previous response (EXAM-31, Question AC 6)
 Proof: run unit | ✓ attemptStore > failed write shows error and keeps previous response
+Proof: run unit | ✓ Question > failed write shows the error message and keeps the saved response selected
 
 **C32** - "Próxima" and a left swipe advance and save `current_index`; on the last question "Próxima" opens the grid (EXAM-32, Question AC 7)
 Proof: `npx playwright test e2e/question.spec.ts -g "next and swipe left advance and save index"`
@@ -595,6 +602,7 @@ Proof: `npx playwright test e2e/question.spec.ts -g "marcar toggles desmarcar an
 
 **C35** - "Grade" in the top bar opens the grid (EXAM-35, Question AC 10)
 Proof: run unit | ✓ QuestionTopBar > Grade button opens grid
+Proof: `npx playwright test e2e/question.spec.ts -g "Grade button opens the grid"`
 
 **C36** - Every tappable control on the question screen is at least 48 × 48 px (EXAM-36, Question AC 12)
 Proof: `npx playwright test e2e/question.spec.ts -g "touch targets are at least 48px"`
@@ -616,6 +624,7 @@ Proof: `npx playwright test e2e/grid.spec.ts -g "finalizar dialog counts blanks"
 
 **C42** - Confirming stores `result`, `finished_at` and `remaining_s` (EXAM-42, Grid AC 4)
 Proof: run unit | ✓ finishAttempt > stores result finished_at and remaining_s
+Proof: `npx playwright test e2e/grid.spec.ts -g "finalizar opens the result route"`
 
 **C43** - "Voltar" closes the dialog and the attempt stays in progress (EXAM-43, Grid AC 5)
 Proof: `npx playwright test e2e/grid.spec.ts -g "voltar keeps attempt in progress"`
@@ -625,9 +634,14 @@ Proof: `npx playwright test e2e/grid.spec.ts -g "resume restores order answers a
 
 **C45** - A resumed full attempt's countdown is recomputed from `started_at` after a gap (EXAM-45, Resume AC 2)
 Proof: run unit | ✓ countdown > recomputes after a gap while closed
+Proof: `npx playwright test e2e/question.spec.ts -g "resumed countdown shows the time minus the gap"`
 
 **C46** - Picking a size creates a `mini` attempt of that size (EXAM-46, Mini AC 2)
 Proof: run unit | ✓ startAttempt > creates mini attempt with chosen size
+Proof: run unit | ✓ startAttempt > keeps shortage warnings on a mini attempt
+Proof: run unit | ✓ startAttempt > creates no mini attempt when assemble returns zero questions
+Proof: run unit | ✓ Home > zero questions on a mini start shows the error and keeps the in-progress attempt
+Proof: `npx playwright test e2e/home.spec.ts -g "shortage notice survives reload and leaves once a question is answered"`
 
 **C47** - A mini attempt's top bar shows position and subject and no countdown (EXAM-47, Mini AC 3)
 Proof: run unit | ✓ QuestionTopBar > mini mode shows no countdown

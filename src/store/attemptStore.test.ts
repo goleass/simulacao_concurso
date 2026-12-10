@@ -64,4 +64,15 @@ describe('attemptStore', () => {
     expect(useAttemptStore.getState().error).toBe('Não foi possível salvar sua resposta. Tente de novo.')
     expect(shownResponses()).toEqual([0, null])
   })
+
+  it('tapping selected option clears response under a shuffled order', async () => {
+    // option_order [2, 0, 1, 3]: displayed 2 is original option 1
+    await useAttemptStore.getState().answer(0, 2)
+    expect(await savedResponses()).toEqual([1, null])
+
+    await useAttemptStore.getState().answer(0, 2)
+
+    expect(await savedResponses()).toEqual([null, null])
+    expect(shownResponses()).toEqual([null, null])
+  })
 })

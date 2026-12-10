@@ -105,4 +105,21 @@ describe('startAttempt', () => {
     if ('error' in next) throw new Error(next.error)
     expect((await db.attempts.toArray()).map((a) => a.id)).toEqual([next.id])
   })
+
+  it('keeps shortage warnings on a mini attempt', async () => {
+    const result = await startAttempt('mini', 10, deps(bank(12, { portuguese: 0 })))
+
+    if ('error' in result) throw new Error(result.error)
+    const saved = await db.attempts.get(result.id)
+    expect(saved!.mode).toBe('mini')
+    expect(result.warnings).toEqual(['Falta 1 questão de Língua Portuguesa'])
+    expect(saved!.warnings).toEqual(result.warnings)
+  })
+
+  it('creates no mini attempt when assemble returns zero questions', async () => {
+    const result = await startAttempt('mini', 10, deps([]))
+
+    expect(result).toEqual({ error: 'Não há questões disponíveis para este perfil.' })
+    expect(await db.attempts.count()).toBe(0)
+  })
 })

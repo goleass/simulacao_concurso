@@ -55,4 +55,21 @@ describe('Home', () => {
       ),
     )
   })
+
+  it('zero questions on a mini start shows the error and keeps the in-progress attempt', async () => {
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    )
+    await user.click(await screen.findByRole('button', { name: 'Mini-simulado' }))
+    await user.click(screen.getByRole('button', { name: 'Descartar e começar' }))
+    await user.click(await screen.findByRole('button', { name: '10 questões' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Não há questões disponíveis para este perfil.',
+    )
+    expect(await db.attempts.toArray()).toEqual([inProgress])
+  })
 })
