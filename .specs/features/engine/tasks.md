@@ -494,7 +494,7 @@ Proof: run unit | ✓ ENG-41 engine has no UI or storage imports
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (T1–T8) returned at 2f88254; batch 2 (Phases 3–4, T9–T13) worker started 2026-12-09
+**Dispatched:** batches 1–2 returned (HEAD 97340dd); Verifier dispatched 2026-12-09 (no capture cited, no screens sub-agent)
 **Walked:** n/a - no screen in this feature
 
 ---
