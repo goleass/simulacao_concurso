@@ -572,7 +572,7 @@ Proof: run unit | ✓ importBackup > keeps records for unknown questions
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** batch 1 (Phase 1, T1–T8) worker started 2026-12-10
 **Walked:** none
 
 ---
