@@ -287,9 +287,9 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/backup/import.test.ts` has the tests named in C15, C16, C17 (non-JSON), C18, C39
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: at least 6 tests in `src/backup/import.test.ts` pass
+- [x] `src/backup/import.test.ts` has the tests named in C15, C16, C17 (non-JSON), C18, C39
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: at least 6 tests in `src/backup/import.test.ts` pass
 
 **Tests**: unit
 **Gate**: quick

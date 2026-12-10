@@ -92,5 +92,3 @@ export const backupSchema = z
       ctx.addIssue({ code: 'custom', path: ['attempts'], message: 'More than one attempt in progress' })
     }
   })
-
-export type Backup = z.infer<typeof backupSchema>
