@@ -307,11 +307,11 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/screens/settings/BackupSection.test.tsx` has the tests named in C14 and the screen-level tests in C13, C15, C17, C18
-- [ ] Rendered inside `Settings.tsx` under "Backup"
-- [ ] Playwright MCP: export, clear history, import the downloaded file, Home shows the same last score; import a broken file and see the pt-BR error; no console errors
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: at least 5 tests in `BackupSection.test.tsx` pass
+- [x] `src/screens/settings/BackupSection.test.tsx` has the tests named in C14 and the screen-level tests in C13, C15, C17, C18
+- [x] Rendered inside `Settings.tsx` under "Backup"
+- [x] Playwright MCP: export, clear history, import the downloaded file, Home shows the same last score; import a broken file and see the pt-BR error; no console errors
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: at least 5 tests in `BackupSection.test.tsx` pass
 
 **Tests**: component
 **Gate**: quick

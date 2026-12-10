@@ -1,4 +1,5 @@
 import { useTheme } from '@/app/theme'
+import { Toaster } from '@/components/ui/sonner'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import DraftReview from '@/screens/DraftReview'
 import Grid from '@/screens/Grid'
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Toaster />
     </BrowserRouter>
   )
 }
