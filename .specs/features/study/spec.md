@@ -120,6 +120,7 @@ Full and mini exams tell her the grade, but not how to drill a weak subject or w
 5. IF the file is not valid JSON or does not match the export shape THEN the script SHALL exit 1 and SHALL NOT write any file. <!-- STD-27 -->
 6. The script SHALL preserve every other field, the order of questions in each file, and 2-space JSON formatting, so that `npm run validate` passes after it runs on a valid bank. <!-- STD-28 -->
 7. WHEN the script finishes THEN it SHALL print counts of approved, flagged, skipped and unknown decisions. <!-- STD-29 -->
+8. IF any question in any `data/questions/*.json` file is invalid against the question schema (including a `null` item or an `answer` outside the options) THEN the script SHALL exit 1, print the file and question, and SHALL NOT write any file; it SHALL never drop or reformat an untouched item. <!-- STD-40 -->
 
 **Independent Test**: Run the script on a fixture bank with one draft and an export approving it plus one unknown id; the draft becomes `reviewed`, the unknown id is printed, `npm run validate` passes.
 
@@ -213,6 +214,7 @@ Full and mini exams tell her the grade, but not how to drill a weak subject or w
 | STD-37 | P2: Performance | - | Pending |
 | STD-38 | Edge cases | - | Pending |
 | STD-39 | P1: Draft review | - | Pending |
+| STD-40 | P1: Apply reviews | - | Pending |
 
 **Coverage:** 38 total, 0 mapped to tasks, 38 unmapped (tasks not written yet)
 

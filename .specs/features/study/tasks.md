@@ -483,6 +483,9 @@ Proof: run unit | ✓ STD-38 stats of removed questions ignored
 **C39** - A draft whose latest review is `problem` is pending again when `updated_at` is on or after the review date; an `approve` needs a later `updated_at` (STD-39, AC 11)
 Proof: run unit | ✓ STD-39 a problem review returns the draft on the same day, an approve does not
 
+**C40** - A schema-invalid question in any bank file (even an untouched one, or a `null` item) makes the script exit 1 and write no file (STD-40, AC 8)
+Proof: run unit | ✓ STD-40 invalid question exits 1 without writing
+
 ---
 
 ## Handoff

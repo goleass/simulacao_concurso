@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { questionSchema } from '../src/schemas/question'
 import { reviewExportSchema } from '../src/schemas/review-export'
 import { readBank } from './lib/read-bank'
 
@@ -41,14 +42,27 @@ const root = resolve(option('--root') ?? resolve(import.meta.dirname, '..'))
 const bank = readBank(root)
 if (bank.errors.length > 0) fail(bank.errors.join('\n'))
 
+// Every question of every file must pass the schema before any write: a file is rewritten whole,
+// so an invalid item (even in a file the decisions never touch) would otherwise ship unnoticed.
+const invalid = bank.questions.flatMap(({ file, item }, i) => {
+  const parsed = questionSchema.safeParse(item)
+  return parsed.success
+    ? []
+    : [
+        `${file}: invalid question${
+          typeof (item as { id?: unknown } | null)?.id === 'string' ? ` ${(item as { id: string }).id}` : ` #${i}`
+        }: ${parsed.error.issues.map((e) => `${e.path.join('.') || '(root)'}: ${e.message}`).join('; ')}`,
+      ]
+})
+if (invalid.length > 0) fail(invalid.join('\n'))
+
 type Item = Record<string, unknown>
 const byId = new Map<string, { file: string; item: Item }>()
 const lists = new Map<string, Item[]>()
 for (const { file, item } of bank.questions) {
-  if (typeof item !== 'object' || item === null) continue
   lists.set(file, [...(lists.get(file) ?? []), item as Item])
-  const id = (item as Item).id
-  if (typeof id === 'string' && !byId.has(id)) byId.set(id, { file, item: item as Item })
+  const id = (item as Item).id as string
+  if (!byId.has(id)) byId.set(id, { file, item: item as Item })
 }
 
 const counts = { approved: 0, flagged: 0, skipped: 0, unknown: 0 }

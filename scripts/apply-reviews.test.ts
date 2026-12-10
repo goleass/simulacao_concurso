@@ -137,6 +137,32 @@ describe('apply-reviews', () => {
     expect(existsSync(join(root, B))).toBe(true)
   })
 
+  it('STD-40 invalid question exits 1 without writing: schema error in another file', () => {
+    const root = tempBank()
+    const b = JSON.parse(read(root, B))
+    b[0].answer = 9
+    writeFileSync(join(root, B), `${JSON.stringify(b, null, 2)}\n`)
+    const [a, bBefore] = [read(root, A), read(root, B)]
+    const r = run(root, exportFile(root, [review('d1', 'approve')]))
+    expect(r.code).toBe(1)
+    expect(r.err).toContain(B)
+    expect(r.err).toContain('r1')
+    expect(read(root, A)).toBe(a)
+    expect(read(root, B)).toBe(bBefore)
+  })
+
+  it('STD-40 invalid question exits 1 without writing: null item', () => {
+    const root = tempBank()
+    const a = JSON.parse(read(root, A))
+    writeFileSync(join(root, A), `${JSON.stringify([a[0], null, ...a.slice(1)], null, 2)}\n`)
+    const [aBefore, b] = [read(root, A), read(root, B)]
+    const r = run(root, exportFile(root, [review('d1', 'approve')]))
+    expect(r.code).toBe(1)
+    expect(r.err).toContain(A)
+    expect(read(root, A)).toBe(aBefore)
+    expect(read(root, B)).toBe(b)
+  })
+
   it('STD-28 applied file differs only in status and updated_at', () => {
     const root = tempBank()
     const before = read(root, A)
