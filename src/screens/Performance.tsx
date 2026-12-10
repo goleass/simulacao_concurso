@@ -62,7 +62,8 @@ export default function Performance() {
   const grades = gradeSeries(data.attempts, profile.id)
   const maxPoints =
     profile.components.reduce((sum, c) => sum + c.questions * Math.round(c.points * 100), 0) / 100
-  const empty = data.stats.length === 0 && grades.length === 0
+  const known = new Set(questions.map((q) => q.id))
+  const empty = !data.stats.some((s) => known.has(s.question_id)) && grades.length === 0
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 p-4">

@@ -486,6 +486,9 @@ Proof: run unit | ✓ STD-39 a problem review returns the draft on the same day,
 **C40** - A schema-invalid question in any bank file (even an untouched one, or a `null` item) makes the script exit 1 and write no file (STD-40, AC 8)
 Proof: run unit | ✓ STD-40 invalid question exits 1 without writing
 
+**C41** - `stats` rows only for questions missing from the bank, with no finished full attempt, show "Ainda não há dados. Faça um treino ou simulado." and no "sem dados" rows (STD-41, Edge 1)
+Proof: run unit | ✓ STD-41 stats of removed questions alone show the empty message
+
 ---
 
 ## Handoff

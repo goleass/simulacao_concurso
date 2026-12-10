@@ -89,6 +89,22 @@ describe('Performance', () => {
     expect(screen.queryByText('Língua Portuguesa')).not.toBeInTheDocument()
   })
 
+  it('STD-41 stats of removed questions alone show the empty message', async () => {
+    await db.stats.bulkAdd([makeStats('gone', { correct: 2, wrong: 1 })])
+    open()
+    expect(await screen.findByText('Ainda não há dados. Faça um treino ou simulado.')).toBeInTheDocument()
+    expect(screen.queryByText('sem dados')).not.toBeInTheDocument()
+    expect(screen.queryByRole('list', { name: 'Desempenho por matéria' })).not.toBeInTheDocument()
+  })
+
+  it('STD-41 stats of removed questions do not hide the screen when a full attempt is finished', async () => {
+    await db.stats.bulkAdd([makeStats('gone', { correct: 2, wrong: 1 })])
+    await db.attempts.add(finishedFull('f1', new Date(2026, 11, 5, 12).getTime(), 42))
+    open()
+    expect(await screen.findByRole('list', { name: 'Desempenho por matéria' })).toBeInTheDocument()
+    expect(screen.queryByText('Ainda não há dados. Faça um treino ou simulado.')).not.toBeInTheDocument()
+  })
+
   it('STD-36 weakest list hidden below three answers', async () => {
     await db.stats.bulkAdd([makeStats('p1', { correct: 1, wrong: 1 })])
     open()

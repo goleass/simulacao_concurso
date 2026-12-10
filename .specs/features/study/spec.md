@@ -150,6 +150,7 @@ Full and mini exams tell her the grade, but not how to drill a weak subject or w
 ## Edge Cases
 
 - IF a question in `stats` no longer exists in the bank THEN the system SHALL leave it out of every Performance figure. <!-- STD-38 -->
+- IF no `stats` row belongs to a question that exists in the bank and there is no finished full attempt THEN the system SHALL show the empty message of STD-35 instead of rows of "sem dados". <!-- STD-41 -->
 - IF a draft has a `passage_id` THEN the system SHALL show that passage in draft review. (Covered by STD-13.)
 - WHEN the eligible bank for a practice filter has fewer than 10 questions THEN the session SHALL have exactly that many. (Covered by STD-02.)
 
@@ -215,6 +216,7 @@ Full and mini exams tell her the grade, but not how to drill a weak subject or w
 | STD-38 | Edge cases | - | Pending |
 | STD-39 | P1: Draft review | - | Pending |
 | STD-40 | P1: Apply reviews | - | Pending |
+| STD-41 | Edge cases | - | Pending |
 
 **Coverage:** 38 total, 0 mapped to tasks, 38 unmapped (tasks not written yet)
 
