@@ -406,9 +406,9 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/components/QuestionTopBar.test.tsx` has `QuestionTopBar > full mode shows countdown position and subject`, `QuestionTopBar > mini mode shows no countdown`, `QuestionTopBar > A+ and A− step font within 14 to 22`, `QuestionTopBar > Grade button opens grid`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 4 tests pass (no silent deletions)
+- [x] `src/components/QuestionTopBar.test.tsx` has `QuestionTopBar > full mode shows countdown position and subject`, `QuestionTopBar > mini mode shows no countdown`, `QuestionTopBar > A+ and A− step font within 14 to 22`, `QuestionTopBar > Grade button opens grid`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 4 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
