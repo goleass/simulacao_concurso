@@ -100,9 +100,9 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/app/theme.test.ts` has the tests named in C19, C20, C21
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: at least 4 tests in `src/app/theme.test.ts` pass
+- [x] `src/app/theme.test.ts` has the tests named in C19, C20, C21
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: at least 4 tests in `src/app/theme.test.ts` pass
 
 **Tests**: unit
 **Gate**: quick

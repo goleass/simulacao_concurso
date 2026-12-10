@@ -1,3 +1,4 @@
+import { useTheme } from '@/app/theme'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import DraftReview from '@/screens/DraftReview'
 import Grid from '@/screens/Grid'
@@ -12,6 +13,7 @@ import Result from '@/screens/Result'
 import Review from '@/screens/Review'
 
 export default function App() {
+  useTheme()
   return (
     <BrowserRouter>
       <Routes>
