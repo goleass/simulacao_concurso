@@ -49,7 +49,8 @@ export const scoreFull = (
       points: correct * c.points,
     }
   })
-  const total = components.reduce((sum, c) => sum + c.points, 0)
+  // Rounded to cents so float sums of non-dyadic points (0.3 + 0.6) compare exactly.
+  const total = Math.round(components.reduce((sum, c) => sum + c.points, 0) * 100) / 100
 
   const reasons = components
     .filter((c) => c.correct < c.min_correct)

@@ -84,6 +84,23 @@ describe('score', () => {
     expect(scoreFull(exactMinimum, exam([1, 1, 10, 5, 5, 5]), bank).status).toBe('approved')
     const above: Profile = { ...montenegro, min_total_points: edge.total + 0.25 }
     expect(scoreFull(above, exam([1, 1, 10, 5, 5, 5]), bank).status).toBe('eliminated')
+    // non-dyadic points: 0.3 + 0.6 is 0.8999999999999999 in floats but exactly the 0.9 minimum
+    const decimals: Profile = {
+      ...montenegro,
+      min_total_points: 0.9,
+      components: [
+        { ...montenegro.components[0], questions: 1, points: 0.3, min_correct: 0 },
+        { ...montenegro.components[1], questions: 1, points: 0.6, min_correct: 0 },
+      ],
+    }
+    const decimalBank = [
+      makeQuestion({ id: 'd0', subject: decimals.components[0].subject, answer: 0 }),
+      makeQuestion({ id: 'd1', subject: decimals.components[1].subject, answer: 0 }),
+    ]
+    const decimalScore = scoreFull(decimals, [item('d0', 0), item('d1', 0)], decimalBank)
+    expect(decimalScore.total).toBe(0.9)
+    expect(decimalScore.status).toBe('approved')
+    expect(decimalScore.reasons).toEqual([])
   })
 
   it('ENG-21 eliminated by a component minimum', () => {
