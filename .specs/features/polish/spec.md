@@ -277,3 +277,5 @@ Appended by the fixer for the Verifier's findings; the criteria above are unchan
 - [ ] On her phone, the app installs to the home screen and completes a mini exam in airplane mode.
 - [ ] Export → "Apagar histórico" → import restores the last score, the mistakes notebook and review decisions.
 - [ ] `npm run build` exits 0 and `vercel.json` serves nested routes.
+
+**Settled mid-build:** AD-007 (2026-12-10): POL theme criteria (the "Tema" control in POL-01, theme restore in POL-08, theme default in POL-09 and the dark theme criteria POL-19..POL-22) are suspended while `DARK_THEME_ENABLED` in `src/app/themeFlag.ts` is false; their tests run with the flag mocked to true; re-enable by setting it to true.
