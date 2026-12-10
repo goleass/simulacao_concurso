@@ -1,4 +1,11 @@
+import { readFileSync } from 'node:fs'
+import { profileSchema } from '../schemas/profile'
 import type { Question } from '../schemas/question'
+
+/** The real Montenegro profile, read from `data/profiles`. */
+export const montenegro = profileSchema.parse(
+  JSON.parse(readFileSync('data/profiles/montenegro-2026-nutritionist.json', 'utf8')),
+)
 
 /** Builds a valid question for tests; override any field. */
 export const makeQuestion = (overrides: Partial<Question> & { id: string }): Question => ({

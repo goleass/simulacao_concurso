@@ -198,12 +198,12 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Subject blocks follow profile order
-- [ ] Two different seeds yield different within-subject orders
-- [ ] Same-`passage_id` questions are adjacent
-- [ ] Unlocked questions get a permutation of `0..n-1` (4 and 5 options); locked get identity
-- [ ] Gate check passes: `npx vitest run src/engine --reporter=verbose`
-- [ ] Test count: 5 tests pass (no silent deletions)
+- [x] Subject blocks follow profile order
+- [x] Two different seeds yield different within-subject orders
+- [x] Same-`passage_id` questions are adjacent
+- [x] Unlocked questions get a permutation of `0..n-1` (4 and 5 options); locked get identity
+- [x] Gate check passes: `npx vitest run src/engine --reporter=verbose`
+- [x] Test count: 5 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
