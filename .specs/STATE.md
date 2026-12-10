@@ -80,6 +80,14 @@ IndexedDB tables: `tentativas`→`attempts` { `id`, `profile_id`, `modo`→`mode
 - **Date**: 2026-12-09
 - **Status**: active
 
+### AD-006
+- **Decision**: Two extra subject ids exist for imported questions that do not belong to any Montenegro component: `general_knowledge` (local and current-affairs items from "Conhecimentos Gerais" blocks) and `other_municipal_law` (municipal legislation of towns other than Montenegro). The Montenegro profile has no component for them, so `assemble` never draws them in a full or mini exam. `municipal_law_montenegro` stays Montenegro-only (Lei Orgânica, LC 2.635/1990, LC 6.228/2015, LC 7.533/2026).
+- **Reason**: C2 imports showed ~10 questions per exam that fit no profile subject; keeping them in `specific_law` would put them into Montenegro simulados. User chose "siga com a recomendação" on 2026-12-10.
+- **Trade-off**: Extends the AD-001 subject id table; `coverage` reports minimums only for the six profile subjects; practice by subject lists only subjects of the active profile.
+- **Scope**: `src/schemas/question.ts`, `data/topics.json`, `scripts/`, `data/questions/`
+- **Date**: 2026-12-10
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: all six features DONE (foundation, engine, take-exam, results, study, polish); each closed with `validate_verification.py` exit 0 and its Verifier findings fixed.
