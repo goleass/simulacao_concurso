@@ -73,10 +73,13 @@ describe('computeAttemptStats', () => {
     const prev = {
       q1: makeStats('q1', { correct_streak: 1, in_mistakes: true }),
       q2: makeStats('q2', { correct_streak: 0, in_mistakes: true }),
+      // a streak well above the threshold still leaves the notebook
+      q3: makeStats('q3', { correct_streak: 7, in_mistakes: true }),
     }
-    const rows = compute(attemptOf('mistakes', [item('q1', 1), item('q2', 1)]), prev)
+    const rows = compute(attemptOf('mistakes', [item('q1', 1), item('q2', 1), item('q3', 1)]), prev)
     expect(rows[0]).toMatchObject({ question_id: 'q1', correct_streak: 2, in_mistakes: false })
     expect(rows[1]).toMatchObject({ question_id: 'q2', correct_streak: 1, in_mistakes: true })
+    expect(rows[2]).toMatchObject({ question_id: 'q3', correct_streak: 8, in_mistakes: false })
   })
 
   it('skips unanswered items of a mistakes attempt', () => {

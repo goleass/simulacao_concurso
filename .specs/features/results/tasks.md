@@ -442,7 +442,7 @@ Proof: run unit | ✓ getNotebook > excludes missing and ineligible questions
 Proof: run unit | ✓ Mistakes > asks to discard the attempt in progress
 
 **C40** - An attempt with zero answers shows "0,00 de 80,00" and every subject below minimum (RES-40, edge case 1)
-Proof: run unit | ✓ Result > shows zero grade with every subject below minimum
+Proof: run unit | ✓ Result > shows zero grade for an attempt finished with no answers
 
 **C41** - A subject with fewer items than the profile shows its real item count and the engine's verdict (RES-41, edge case 2)
 Proof: run unit | ✓ Result > shows the real item count of a short subject
