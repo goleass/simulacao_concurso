@@ -267,8 +267,8 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Routes render; unknown routes redirect to `/`
-- [ ] Gate check passes: `npm run build && npm run lint && npx vitest run && npx playwright test`
+- [x] Routes render; unknown routes redirect to `/`
+- [x] Gate check passes: `npm run build && npm run lint && npx vitest run && npx playwright test`
 
 **Tests**: none
 **Gate**: build
