@@ -263,9 +263,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `src/schemas/profile.test.ts` has `describe("profile schema")` with `accepts a valid profile`, `rejects an empty components list` and `rejects min_correct above questions`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 3 new tests pass
+- [x] `src/schemas/profile.test.ts` has `describe("profile schema")` with `accepts a valid profile`, `rejects an empty components list` and `rejects min_correct above questions`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 3 new tests pass
 
 **Tests**: unit
 **Gate**: quick
