@@ -305,9 +305,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `src/data/montenegro-profile.test.ts` has `describe("montenegro profile")` with `matches the PRD table in order` (ids, counts, points, minimums, names, duration 210, min total 40, max points sum 80)
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 1 new test passes
+- [x] `src/data/montenegro-profile.test.ts` has `describe("montenegro profile")` with `matches the PRD table in order` (ids, counts, points, minimums, names, duration 210, min total 40, max points sum 80)
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 1 new test passes
 
 **Tests**: unit
 **Gate**: quick

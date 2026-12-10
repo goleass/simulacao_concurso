@@ -1,0 +1,51 @@
+{
+  "id": "montenegro-2026-nutritionist",
+  "name": "Montenegro/RS 2026 — Nutricionista",
+  "board": "FUNDATEC",
+  "duration_min": 210,
+  "min_total_points": 40,
+  "components": [
+    {
+      "subject": "portuguese",
+      "name": "Língua Portuguesa",
+      "questions": 5,
+      "points": 1.5,
+      "min_correct": 1
+    },
+    {
+      "subject": "municipal_law_montenegro",
+      "name": "Legislação Municipal",
+      "questions": 5,
+      "points": 1.5,
+      "min_correct": 1
+    },
+    {
+      "subject": "specific_law",
+      "name": "Legislação Específica",
+      "questions": 10,
+      "points": 1.75,
+      "min_correct": 1
+    },
+    {
+      "subject": "computing",
+      "name": "Informática",
+      "questions": 5,
+      "points": 0.75,
+      "min_correct": 1
+    },
+    {
+      "subject": "logical_reasoning",
+      "name": "Raciocínio Lógico",
+      "questions": 5,
+      "points": 0.75,
+      "min_correct": 1
+    },
+    {
+      "subject": "specific_knowledge",
+      "name": "Conhecimentos Específicos",
+      "questions": 10,
+      "points": 4,
+      "min_correct": 5
+    }
+  ]
+}
