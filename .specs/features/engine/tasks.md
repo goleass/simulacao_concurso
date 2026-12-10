@@ -221,11 +221,11 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Montenegro profile with enough families returns 40 items split 5/5/10/5/5/10
-- [ ] 2 municipal families → 2 municipal items and shortage `{ subject, name, missing: 3 }`; zero eligible → `missing = component.questions`
-- [ ] `formatShortage` returns `faltam 3 questões de Legislação Municipal` and `falta 1 questão de Legislação Municipal`
-- [ ] Gate check passes: `npx vitest run src/engine --reporter=verbose`
-- [ ] Test count: 3 tests pass (no silent deletions)
+- [x] Montenegro profile with enough families returns 40 items split 5/5/10/5/5/10
+- [x] 2 municipal families → 2 municipal items and shortage `{ subject, name, missing: 3 }`; zero eligible → `missing = component.questions`
+- [x] `formatShortage` returns `faltam 3 questões de Legislação Municipal` and `falta 1 questão de Legislação Municipal`
+- [x] Gate check passes: `npx vitest run src/engine --reporter=verbose`
+- [x] Test count: 3 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
