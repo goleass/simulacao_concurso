@@ -165,14 +165,19 @@ describe('apply-reviews', () => {
       root,
       exportFile(root, [
         review('d1', 'approve'),
+        review('d2', 'approve'),
         review('d3', 'approve'),
-        review('d2', 'problem', 'Texto confuso'),
+        review('o1', 'problem', 'Texto confuso'),
+        review('r1', 'problem', 'Gabarito errado'),
         review('o1', 'approve'),
-        review('ghost', 'problem', 'x'),
+        review('ghost-1', 'approve'),
+        review('ghost-2', 'approve'),
+        review('ghost-3', 'problem', 'x'),
+        review('ghost-4', 'problem', 'y'),
       ]),
     )
     expect(r.code).toBe(0)
-    expect(r.out).toContain('approved: 2, flagged: 1, skipped: 1, unknown: 1')
+    expect(r.out).toContain('approved: 3, flagged: 2, skipped: 1, unknown: 4')
   })
 
   it('STD-28 applied bank passes validate', () => {
