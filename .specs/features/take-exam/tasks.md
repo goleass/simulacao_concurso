@@ -145,10 +145,10 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/db/attempts.test.ts` has `attempts repo > discard deletes in-progress attempt and leaves stats and finished attempts`, `attempts repo > getInProgress and discardInProgress guard every mode`, `attempts repo > toggleFlag saves flagged`, `attempts repo > saveCurrentIndex persists`
-- [ ] `discardInProgress` never touches `stats`, `reviews` or a finished attempt
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 4 tests pass (no silent deletions)
+- [x] `src/db/attempts.test.ts` has `attempts repo > discard deletes in-progress attempt and leaves stats and finished attempts`, `attempts repo > getInProgress and discardInProgress guard every mode`, `attempts repo > toggleFlag saves flagged`, `attempts repo > saveCurrentIndex persists`
+- [x] `discardInProgress` never touches `stats`, `reviews` or a finished attempt
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 4 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
