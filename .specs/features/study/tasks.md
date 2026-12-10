@@ -463,10 +463,10 @@ Proof: run unit | ✓ STD-31 topic percent with answer count
 Proof: run unit | ✓ STD-32 weakest five with tie rule
 
 **C33** - Full-exam grades of the active profile are plotted in `finished_at` order (STD-33, AC 4)
-Proof: run unit | ✓ STD-33 grade series ordered by finished_at
+Proof: `npx playwright test e2e/performance.spec.ts -g "STD-33"`
 
 **C34** - A subject or topic with no answers shows "sem dados", not 0% (STD-34, AC 5)
-Proof: run unit | ✓ STD-34 no answers yields sem dados
+Proof: run unit | ✓ STD-34 subject and topic without answers show sem dados and not 0%
 
 **C35** - With empty `stats` and no finished full attempt the screen shows "Ainda não há dados. Faça um treino ou simulado." (STD-35, AC 6)
 Proof: run unit | ✓ STD-35 empty performance message

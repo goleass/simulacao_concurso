@@ -130,6 +130,22 @@ describe('Performance', () => {
     ])
   })
 
+  it('STD-34 subject and topic without answers show sem dados and not 0%', async () => {
+    await db.stats.bulkAdd([makeStats('p1', { correct: 1, wrong: 1 })])
+    open()
+    const subjects = await screen.findByRole('list', { name: 'Desempenho por matéria' })
+    const informatica = within(subjects).getByText('Informática').closest('li')!
+    expect(informatica).toHaveTextContent('sem dados')
+    expect(informatica).not.toHaveTextContent('0%')
+
+    const topics = screen.getByRole('list', { name: 'Desempenho por tópico' })
+    for (const name of ['Pontuação', 'E-mail']) {
+      const row = within(topics).getByText(name).closest('li')!
+      expect(row).toHaveTextContent('sem dados')
+      expect(row).not.toHaveTextContent('0%')
+    }
+  })
+
   it('STD-31 shows each topic with percent and answer count', async () => {
     await db.stats.bulkAdd([
       makeStats('p1', { correct: 3, wrong: 1 }),
