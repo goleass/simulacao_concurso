@@ -454,7 +454,7 @@ Proof: run unit | ✓ computeAttemptStats > advances the streak of a notebook qu
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (Phase 1, T1–T5) worker started 2026-12-10
+**Dispatched:** batch 1 (T1–T5) returned at 0c63e15; batch 2 (Phases 2–3, T6–T12) worker started 2026-12-10
 **Walked:** none
 
 ---
