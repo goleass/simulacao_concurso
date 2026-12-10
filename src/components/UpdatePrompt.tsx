@@ -11,7 +11,7 @@ export function UpdatePrompt() {
   if (!needRefresh) return null
 
   return (
-    <Card role="status" className="fixed inset-x-4 bottom-4 z-50 shadow-lg">
+    <Card role="status" className="fixed inset-x-4 bottom-20 z-50 shadow-lg">
       <CardHeader>
         <CardTitle>Nova versão disponível</CardTitle>
       </CardHeader>
