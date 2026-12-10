@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { statSync } from 'node:fs'
 import { join } from 'node:path'
 import type { ZodType } from 'zod'
 import { passageSchema } from '../../src/schemas/passage'
@@ -10,6 +10,14 @@ import type { Bank } from './read-bank'
 const idOf = (item: unknown, index: number) => {
   const id = (item as { id?: unknown } | null)?.id
   return typeof id === 'string' ? id : `#${index + 1}`
+}
+
+const isFile = (path: string) => {
+  try {
+    return statSync(path).isFile()
+  } catch {
+    return false
+  }
 }
 
 /** Runs every validation rule (FND-20..FND-28) and returns the messages, one per problem. */
@@ -70,7 +78,7 @@ export function checkBank(bank: Bank): { errors: string[] } {
         errors.push(`${at}: source.of "${q.source.of}" is in family "${origin.family}", not "${q.family}"`)
       }
     }
-    if (q.image !== null && !existsSync(join(bank.root, 'public', q.image))) {
+    if (q.image !== null && !isFile(join(bank.root, 'public', q.image))) {
       errors.push(`${at}: image file missing: public/${q.image}`)
     }
     const subjects = subjectsByFamily.get(q.family) ?? new Set<string>()

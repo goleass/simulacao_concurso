@@ -1,0 +1,110 @@
+[
+  {
+    "id": "empty",
+    "family": "empty",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Qual alternativa está correta?",
+    "image": "",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A alternativa B está correta.",
+    "references": [
+      "Gramática"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "dir",
+    "family": "dir",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Qual alternativa está correta?",
+    "image": "img",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A alternativa B está correta.",
+    "references": [
+      "Gramática"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "ok",
+    "family": "ok",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Qual alternativa está correta?",
+    "image": "img/ok.png",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A alternativa B está correta.",
+    "references": [
+      "Gramática"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "ghost",
+    "family": "ghost",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Qual alternativa está correta?",
+    "image": "img/ghost.png",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A alternativa B está correta.",
+    "references": [
+      "Gramática"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  }
+]

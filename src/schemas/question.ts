@@ -33,7 +33,7 @@ export const questionSchema = z
     format: z.enum(formats),
     passage_id: z.string().nullable(),
     stem: z.string().min(1),
-    image: z.string().nullable(),
+    image: z.string().min(1).nullable(),
     options: z.array(z.string().min(1)).min(4).max(5),
     answer: z.number().int().min(0),
     lock_options: z.boolean(),

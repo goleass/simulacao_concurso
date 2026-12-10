@@ -59,10 +59,18 @@ describe('checks', () => {
   })
 
   it('reports missing image file', () => {
-    const errors = errorsOf('missing-image')
-    expect(errors).toHaveLength(1)
-    expect(errors[0]).toContain('q1')
-    expect(errors[0]).toContain('public/img/ghost.png')
+    const missing = errorsOf('missing-image')
+    expect(missing).toHaveLength(1)
+    expect(missing[0]).toContain('q1')
+    expect(missing[0]).toContain('public/img/ghost.png')
+
+    // empty image and a directory are not files; a real file is accepted
+    const errors = errorsOf('image-rules')
+    expect(errors).toHaveLength(3)
+    expect(errors.find((e) => e.includes(': empty:'))).toContain('image')
+    expect(errors.find((e) => e.includes(': dir:'))).toContain('image file missing: public/img')
+    expect(errors.find((e) => e.includes(': ghost:'))).toContain('public/img/ghost.png')
+    expect(errors.some((e) => e.includes(': ok:'))).toBe(false)
   })
 
   it('reports profile subject without topics', () => {
