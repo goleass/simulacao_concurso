@@ -80,9 +80,9 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/db/settings.test.ts` has the tests named in C6, C7, C8, C9
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: at least 6 tests in `src/db/settings.test.ts` pass (no silent deletions)
+- [x] `src/db/settings.test.ts` has the tests named in C6, C7, C8, C9
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: at least 6 tests in `src/db/settings.test.ts` pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
