@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 import App from './App'
 
 describe('App', () => {
-  it('renders the Começar button', () => {
+  it('renders the Home screen with the Simulado completo button', async () => {
     render(<App />)
-    expect(screen.getByRole('button', { name: 'Começar' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Simulado completo' })).toBeInTheDocument()
   })
 })

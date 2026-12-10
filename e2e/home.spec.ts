@@ -1,0 +1,149 @@
+import { expect, test } from '@playwright/test'
+import {
+  PROFILE_NAME,
+  openHome,
+  readAttempts,
+  seedAndOpenHome,
+  seedAttempt,
+  trackErrors,
+  updateSettings,
+} from './helpers'
+
+test('fresh home shows profile modes and empty states', async ({ page }) => {
+  const errors = trackErrors(page)
+  await openHome(page)
+
+  await expect(page.getByRole('heading', { name: PROFILE_NAME })).toBeVisible()
+  for (const name of ['Simulado completo', 'Mini-simulado', 'Treino', 'Refazer erros']) {
+    await expect(page.getByRole('button', { name })).toBeVisible()
+  }
+  for (const name of ['Desempenho', 'Revisão de rascunhos']) {
+    await expect(page.getByRole('link', { name })).toBeVisible()
+  }
+  await expect(page.getByText('Nenhum simulado completo ainda', { exact: true })).toBeVisible()
+  await expect(page.getByText('Sem dados ainda', { exact: true })).toBeVisible()
+  await expect(page.getByText('Continuar simulado')).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+
+test('continuar card shows mode and answered count', async ({ page }) => {
+  const started = 1_800_000_000_000
+  await page.clock.install({ time: started })
+  await page.clock.pauseAt(started + 1000)
+  const responses = Object.fromEntries(
+    Array.from({ length: 12 }, (_, i) => [i, { response: 0 }]),
+  )
+  await seedAndOpenHome(
+    page,
+    seedAttempt(40, { mode: 'full', started_at: started, remaining_s: 12600 }, responses),
+  )
+
+  const card = page.getByRole('region', { name: 'Continuar simulado' })
+  await expect(card).toBeVisible()
+  await expect(card.getByText('Simulado completo', { exact: true })).toBeVisible()
+  await expect(card.getByText('12 de 40 respondidas', { exact: true })).toBeVisible()
+  await expect(card.getByText('Tempo restante: 3:29:59', { exact: true })).toBeVisible()
+})
+
+test('continuar opens saved question', async ({ page }) => {
+  await seedAndOpenHome(page, seedAttempt(10, { current_index: 4 }))
+
+  await page.getByRole('link', { name: 'Continuar simulado' }).click()
+
+  await expect(page).toHaveURL('/attempt/seeded-attempt')
+})
+
+test('placeholders read Em breve', async ({ page }) => {
+  await openHome(page)
+  const targets = [
+    { role: 'button', name: 'Treino', path: '/em-breve/practice' },
+    { role: 'button', name: 'Refazer erros', path: '/em-breve/mistakes' },
+    { role: 'link', name: 'Desempenho', path: '/em-breve/performance' },
+    { role: 'link', name: 'Revisão de rascunhos', path: '/em-breve/draft-review' },
+  ] as const
+  for (const { role, name, path } of targets) {
+    await page.getByRole(role, { name }).click()
+    await expect(page).toHaveURL(path)
+    await expect(page.getByRole('heading', { name: 'Em breve' })).toBeVisible()
+    await page.goBack()
+    await expect(page.getByRole('heading', { name: PROFILE_NAME })).toBeVisible()
+  }
+})
+
+test('shortage notice lists warnings before question 1', async ({ page }) => {
+  await openHome(page)
+  // only one fixture question is official, so every subject falls short
+  await updateSettings(page, { official_only: true })
+
+  await page.getByRole('button', { name: 'Simulado completo' }).click()
+
+  const warnings = [
+    'Faltam 5 questões de Língua Portuguesa',
+    'Faltam 5 questões de Legislação Municipal',
+    'Faltam 10 questões de Legislação Específica',
+    'Faltam 5 questões de Informática',
+    'Faltam 5 questões de Raciocínio Lógico',
+    'Faltam 9 questões de Conhecimentos Específicos',
+  ]
+  await expect(page.getByRole('listitem')).toHaveText(warnings)
+  await expect(page).toHaveURL('/')
+  const [attempt] = await readAttempts(page)
+  expect(attempt.warnings).toEqual(warnings)
+  expect(attempt.items).toHaveLength(1)
+
+  await page.getByRole('button', { name: 'Começar' }).click()
+
+  await expect(page).toHaveURL(`/attempt/${attempt.id}`)
+})
+
+test('cancel keeps the in-progress attempt', async ({ page }) => {
+  await seedAndOpenHome(page, seedAttempt(10, {}, { 0: { response: 0 }, 1: { response: 0 } }))
+
+  await page.getByRole('button', { name: 'Simulado completo' }).click()
+  const dialog = page.getByRole('alertdialog')
+  await expect(
+    dialog.getByText('Você tem um simulado em andamento. Começar outro vai descartá-lo.'),
+  ).toBeVisible()
+  await dialog.getByRole('button', { name: 'Cancelar' }).click()
+
+  await expect(dialog).toHaveCount(0)
+  await expect(page).toHaveURL('/')
+  await expect(page.getByText('2 de 10 respondidas', { exact: true })).toBeVisible()
+  const attempts = await readAttempts(page)
+  expect(attempts.map((a) => [a.id, a.mode, a.finished_at])).toEqual([
+    ['seeded-attempt', 'mini', null],
+  ])
+})
+
+test('discard and start replaces in-progress attempt', async ({ page }) => {
+  await seedAndOpenHome(page, seedAttempt(10))
+
+  await page.getByRole('button', { name: 'Simulado completo' }).click()
+  await page
+    .getByRole('alertdialog')
+    .getByRole('button', { name: 'Descartar e começar' })
+    .click()
+
+  await expect(page).toHaveURL(/\/attempt\/(?!seeded-attempt$).+/)
+  const attempts = await readAttempts(page)
+  expect(attempts).toHaveLength(1)
+  expect(attempts[0].id).not.toBe('seeded-attempt')
+  expect(attempts[0].mode).toBe('full')
+  expect(attempts[0].items).toHaveLength(40)
+})
+
+test('mini size dialog starts a 10 question mini', async ({ page }) => {
+  await openHome(page)
+
+  await page.getByRole('button', { name: 'Mini-simulado' }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByText('Quantas questões?')).toBeVisible()
+  await expect(dialog.getByRole('button', { name: '20 questões' })).toBeVisible()
+  await dialog.getByRole('button', { name: '10 questões' }).click()
+
+  await expect(page).toHaveURL(/\/attempt\/.+/)
+  const attempts = await readAttempts(page)
+  expect(attempts).toHaveLength(1)
+  expect(attempts[0].mode).toBe('mini')
+  expect(attempts[0].items).toHaveLength(10)
+})

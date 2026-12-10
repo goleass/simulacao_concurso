@@ -426,11 +426,11 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `e2e/home.spec.ts` has `fresh home shows profile modes and empty states`, `continuar card shows mode and answered count`, `continuar opens saved question`, `placeholders read Em breve`, `shortage notice lists warnings before question 1`, `cancel keeps the in-progress attempt`, `discard and start replaces in-progress attempt`, `mini size dialog starts a 10 question mini`
-- [ ] Playwright MCP: open `/` at 390×844, start a mini exam, go back Home, see the "Continuar simulado" card; snapshot taken, console has no errors
-- [ ] Every visible text on Home is pt-BR
-- [ ] Gate check passes: `npx vitest run --reporter=verbose && npx playwright test`
-- [ ] Test count: 8 e2e tests pass (no silent deletions)
+- [x] `e2e/home.spec.ts` has `fresh home shows profile modes and empty states`, `continuar card shows mode and answered count`, `continuar opens saved question`, `placeholders read Em breve`, `shortage notice lists warnings before question 1`, `cancel keeps the in-progress attempt`, `discard and start replaces in-progress attempt`, `mini size dialog starts a 10 question mini`
+- [x] Playwright MCP: open `/` at 390×844, start a mini exam, go back Home, see the "Continuar simulado" card; snapshot taken, console has no errors
+- [x] Every visible text on Home is pt-BR
+- [x] Gate check passes: `npx vitest run --reporter=verbose && npx playwright test`
+- [x] Test count: 8 e2e tests pass (no silent deletions)
 
 **Tests**: e2e
 **Gate**: full

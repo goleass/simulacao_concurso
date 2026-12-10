@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('shows the Começar button', async ({ page }) => {
+test('shows the Simulado completo button', async ({ page }) => {
   const errors: string[] = []
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(msg.text())
@@ -9,7 +9,7 @@ test('shows the Começar button', async ({ page }) => {
 
   await page.goto('/')
 
-  const button = page.getByRole('button', { name: 'Começar' })
+  const button = page.getByRole('button', { name: 'Simulado completo' })
   await expect(button).toBeVisible()
   // rendered by the shadcn Button, not a bare <button>
   await expect(button).toHaveAttribute('data-slot', 'button')
