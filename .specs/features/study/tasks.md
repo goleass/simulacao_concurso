@@ -232,8 +232,8 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] The production build contains no fixture question (`grep -L` on `dist/` finds none of the fixture ids)
-- [ ] Gate check passes: `npm run build && npm run lint && npm run validate && npx vitest run`
+- [x] The production build contains no fixture question (`grep -L` on `dist/` finds none of the fixture ids)
+- [x] Gate check passes: `npm run build && npm run lint && npm run validate && npx vitest run`
 
 **Tests**: none
 **Gate**: build

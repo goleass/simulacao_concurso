@@ -1,0 +1,56 @@
+[
+  {
+    "id": "e2e-draft-3",
+    "family": "e2e-draft-3",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": "e2e-passage-1",
+    "stem": "Questão de teste e2e-draft-3: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-draft-3",
+      "Alternativa B da questão e2e-draft-3",
+      "Alternativa C da questão e2e-draft-3",
+      "Alternativa D da questão e2e-draft-3"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-draft-4",
+    "family": "e2e-draft-4",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-draft-4: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-draft-4",
+      "Alternativa B da questão e2e-draft-4",
+      "Alternativa C da questão e2e-draft-4",
+      "Alternativa D da questão e2e-draft-4"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-09"
+  }
+]

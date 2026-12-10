@@ -27,6 +27,6 @@ test('shows app name and question count', async ({ page }) => {
   await page.goto('/')
 
   await expect(page.getByRole('heading', { name: 'Simulados Nutri' })).toBeVisible()
-  await expect(page.getByText('44 questões carregadas', { exact: true })).toBeVisible()
+  await expect(page.getByText('46 questões carregadas', { exact: true })).toBeVisible()
   expect(errors).toEqual([])
 })
