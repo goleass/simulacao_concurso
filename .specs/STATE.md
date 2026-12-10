@@ -82,13 +82,9 @@ IndexedDB tables: `tentativas`→`attempts` { `id`, `profile_id`, `modo`→`mode
 
 ## Handoff
 
-
-- **Feature**: all six — `.specs/features/{foundation,engine,take-exam,results,study,polish}/`
-- **Phase / Task**: Tasks written for all six; every `spec.md` is approved (2026-12-09), every `tasks.md` is `Status: Draft` with no `**Approved**` line yet
-- **Completed**: none (no code, no git repo yet — `foundation` T1 runs `git init`)
-- **In-progress** (file:line): none
-- **Next step**: Present the six `tasks.md` (96 tasks: foundation 21, engine 13, take-exam 18, results 12, study 14, polish 18) to the user for approval in one message; on approval write `**Approved**` + `**Status**: Approved` in each, then run `validate_tasks.py <feature> --execute` and execute features in order foundation → engine → take-exam → results → study → polish (study and polish both only need their listed dependencies), offering batch sub-agents (~7 tasks per batch, whole phases) per the skill. After each feature: check_proofs → Verifier + screens sub-agent → validate_verification.
-- **Content pipeline (no spec, AD-002)**: after `foundation` is done, run PRD C1–C6 with sub-agents in parallel with the app features: C1 organise `exams/_raw/` PDFs into `exams/<agency-uf-year>/` + `exams/index.json`; C2 import the 8 exams with answer keys (one sub-agent each) into `data/questions/<folder>.json`; C3 import the 6 without keys as `draft` + `answer_key: inferred`; C4 variations; C5 fill gaps to the PRD minimums with `npm run coverage`; C6 `npm run validate` green. All with AD-001 English keys.
-- **Blockers**: none. Deploy, `git push` and creating a remote repo need the user's explicit go-ahead at that moment (AD-003).
-- **Uncommitted files**: everything under `.specs/` (no repo yet); commit it with `foundation` T1 or right after `git init`.
-- **Branch**: none yet (create `main` at `git init`, then work on it — local commits only)
+- **Feature**: foundation DONE (gate `validate_verification.py` exit 0, HEAD 270ca5e, 52 proofs green). Next: engine.
+- **Order**: engine → take-exam → results → study → polish, one feature at a time, batches of whole phases (~7 tasks) run sequentially by sub-agents; all six tasks.md approved 2026-12-09. User authorised running all remaining features without asking (watch usage limit, resets 03:00).
+- **Per feature**: batch workers → `check_proofs.py` → Verifier (+ screens sub-agent if a capture is cited) → one fixer pass → `check_proofs.py` → `validate_verification.py`. Commits: title only, English imperative, no trailer (CLAUDE.md beats check_commit.py).
+- **Content pipeline (C1–C6)**: not started; only when the user says so.
+- **Notes**: untracked `.claude/`, `.mcp.json`, `.playwright-mcp/`, `skills-lock.json` are excluded locally via `.git/info/exclude`. The 6 sample questions were written from memory and need the maintainer's spot check. Deploy/push/remote need explicit go-ahead (AD-003).
+- **Blockers**: none.

@@ -685,7 +685,7 @@ Proof: run unit | ✓ validate cli > passes on the e2e fixture bank
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batches 1–3 returned (HEAD 8b41c79); Verifier dispatched 2026-12-09 at HEAD (no capture cited, so no screens sub-agent)
+**Dispatched:** batches 1–3, Verifier and fixer returned; feature closed at 270ca5e
 **Walked:** placeholder page at 390x844 on the e2e build (`npm run build -- --mode e2e` then preview): heading "Simulados Nutri", "44 questões carregadas", button "Começar", all pt-BR, no console errors. No capture binds this feature.
 
 ---
