@@ -386,9 +386,9 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/components/QuestionBody.test.tsx` has `QuestionBody > labels options A to E in option_order`, `QuestionBody > four options are labelled A to D`, `QuestionBody > image sits between stem and options`, `QuestionBody > no passage panel without passage_id`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 4 tests pass (no silent deletions)
+- [x] `src/components/QuestionBody.test.tsx` has `QuestionBody > labels options A to E in option_order`, `QuestionBody > four options are labelled A to D`, `QuestionBody > image sits between stem and options`, `QuestionBody > no passage panel without passage_id`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 4 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
