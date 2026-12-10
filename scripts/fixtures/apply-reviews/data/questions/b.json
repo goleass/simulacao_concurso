@@ -1,0 +1,56 @@
+[
+  {
+    "id": "r1",
+    "family": "r1",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Enunciado r1?",
+    "image": null,
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 2,
+    "lock_options": true,
+    "explanation": "Explicação r1.",
+    "references": [
+      "Ref"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-01-15"
+  },
+  {
+    "id": "d3",
+    "family": "d3",
+    "subject": "computing",
+    "topic": "email",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Enunciado d3?",
+    "image": null,
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 2,
+    "lock_options": true,
+    "explanation": "Explicação d3.",
+    "references": [
+      "Ref"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-01-15"
+  }
+]

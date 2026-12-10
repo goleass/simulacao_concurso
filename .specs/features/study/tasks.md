@@ -272,9 +272,9 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Unit tests over a temp copy of a fixture bank (`scripts/__fixtures__/bank/`) named `STD-23 …` through `STD-29 …` pass
-- [ ] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
-- [ ] Test count: ≥ 7 new tests pass
+- [x] Unit tests over a temp copy of a fixture bank (`scripts/__fixtures__/bank/`) named `STD-23 …` through `STD-29 …` pass
+- [x] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
+- [x] Test count: ≥ 7 new tests pass
 
 **Tests**: unit
 **Gate**: quick
