@@ -306,9 +306,9 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/components/MiniSizeDialog.test.tsx` has `MiniSizeDialog > asks Quantas questões with 10 and 20`, `MiniSizeDialog > picking 20 reports 20`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 2 tests pass (no silent deletions)
+- [x] `src/components/MiniSizeDialog.test.tsx` has `MiniSizeDialog > asks Quantas questões with 10 and 20`, `MiniSizeDialog > picking 20 reports 20`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 2 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
