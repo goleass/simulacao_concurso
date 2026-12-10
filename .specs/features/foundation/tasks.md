@@ -496,9 +496,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `scripts/coverage.test.ts` has `describe("coverage cli")` with `prints a row for every topic and every subject`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 1 new test passes
+- [x] `scripts/coverage.test.ts` has `describe("coverage cli")` with `prints a row for every topic and every subject`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 1 new test passes
 
 **Tests**: unit
 **Gate**: quick

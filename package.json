@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "validate": "tsx scripts/validate.ts"
+    "validate": "tsx scripts/validate.ts",
+    "coverage": "tsx scripts/coverage.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
