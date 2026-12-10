@@ -11,15 +11,6 @@ import Question from '@/screens/Question'
 import Result from '@/screens/Result'
 import Review from '@/screens/Review'
 
-// Placeholder for `results`/`study` screens and for the exam screens until they are built.
-function ComingSoon() {
-  return (
-    <main className="p-4">
-      <h1 className="text-2xl font-bold">Em breve</h1>
-    </main>
-  )
-}
-
 export default function App() {
   return (
     <BrowserRouter>
@@ -35,7 +26,6 @@ export default function App() {
         <Route path="/practice/:id" element={<PracticeSession />} />
         <Route path="/performance" element={<Performance />} />
         <Route path="/review" element={<DraftReview />} />
-        <Route path="/em-breve/:section" element={<ComingSoon />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
