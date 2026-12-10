@@ -81,9 +81,9 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `src/lib/format.test.ts` covers: 52.5/80 → "52,50 de 80,00"; 0/80 → "0,00 de 80,00"; 65 min → "1h 05min"; 42 min → "42min"; timed-out attempt → profile duration ("3h 30min" for 210)
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 5 tests pass in `src/lib/format.test.ts` (no silent deletions)
+- [x] `src/lib/format.test.ts` covers: 52.5/80 → "52,50 de 80,00"; 0/80 → "0,00 de 80,00"; 65 min → "1h 05min"; 42 min → "42min"; timed-out attempt → profile duration ("3h 30min" for 210)
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 5 tests pass in `src/lib/format.test.ts` (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
