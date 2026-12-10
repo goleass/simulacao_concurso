@@ -287,10 +287,10 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `src/screens/MistakesSession.test.tsx` asserts: immediate correction with correct option and explanation; tapping another option after correction changes nothing; finishing after the last answer shows "2 de 3 acertos" for a seeded case; "Encerrar" with 2 of 5 answered shows "<n> de 2 acertos" and writes stats only for the 2 answered
-- [ ] Playwright MCP: answer and end a session at 390×844, check the snapshot, no console errors, pt-BR text
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 4 tests pass in `src/screens/MistakesSession.test.tsx`
+- [x] `src/screens/MistakesSession.test.tsx` asserts: immediate correction with correct option and explanation; tapping another option after correction changes nothing; finishing after the last answer shows "2 de 3 acertos" for a seeded case; "Encerrar" with 2 of 5 answered shows "<n> de 2 acertos" and writes stats only for the 2 answered
+- [x] Playwright MCP: answer and end a session at 390×844, check the snapshot, no console errors, pt-BR text
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 4 tests pass in `src/screens/MistakesSession.test.tsx`
 
 **Tests**: component
 **Gate**: quick
