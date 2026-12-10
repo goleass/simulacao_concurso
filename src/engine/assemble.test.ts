@@ -1,8 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { allotMini, assembleFull, assembleMini, formatShortage } from './assemble'
-import { makeQuestion, montenegro, seededRng } from './fixtures'
+import {
+  allotMini,
+  assembleFull,
+  assembleMini,
+  assembleMistakes,
+  assemblePractice,
+  formatShortage,
+} from './assemble'
+import { makeQuestion, makeStats, montenegro, seededRng } from './fixtures'
 import type { SubjectId } from './types'
 import type { Profile } from '../schemas/profile'
+import type { Question } from '../schemas/question'
 
 const subjects: SubjectId[] = [
   'portuguese',
@@ -246,5 +254,128 @@ describe('assemble', () => {
         },
       ],
     )
+  })
+})
+
+describe('practice and mistakes', () => {
+  const settings = { officialOnly: false }
+  const family = (n: number, overrides: Partial<Question>) =>
+    Array.from({ length: n }, (_, i) =>
+      makeQuestion({
+        id: `${overrides.subject ?? 'portuguese'}-${overrides.topic ?? 't'}-${i}`,
+        ...overrides,
+      }),
+    )
+  const idsOf = (items: { question_id: string }[]) => items.map((i) => i.question_id)
+
+  it('ENG-34 practice returns up to 10 of the subject and topic', () => {
+    const bank = [
+      ...family(15, { subject: 'portuguese', topic: 'topic_a' }),
+      ...family(8, { subject: 'portuguese', topic: 'topic_b' }),
+      ...family(8, { subject: 'computing', topic: 'topic_a' }),
+    ]
+    const byId = (id: string) => bank.find((q) => q.id === id)!
+
+    const withTopic = assemblePractice('portuguese', 'topic_a', bank, {}, settings, seededRng(1))
+    expect(withTopic).toHaveLength(10)
+    expect(new Set(idsOf(withTopic)).size).toBe(10)
+    for (const id of idsOf(withTopic)) {
+      expect(byId(id).subject).toBe('portuguese')
+      expect(byId(id).topic).toBe('topic_a')
+    }
+
+    const withoutTopic = assemblePractice('portuguese', null, bank, {}, settings, seededRng(2))
+    expect(withoutTopic).toHaveLength(10)
+    for (const id of idsOf(withoutTopic)) expect(byId(id).subject).toBe('portuguese')
+    expect(idsOf(withoutTopic).some((id) => byId(id).topic === 'topic_b')).toBe(true)
+
+    const few = assemblePractice(
+      'computing',
+      'topic_a',
+      bank.slice(0, 18),
+      {},
+      settings,
+      seededRng(3),
+    )
+    expect(few).toHaveLength(0)
+    expect(assemblePractice('computing', null, bank, {}, settings, seededRng(3))).toHaveLength(8)
+  })
+
+  it('ENG-35 mistakes returns in-mistakes questions one per family', () => {
+    const bank = [
+      ...family(4, { subject: 'portuguese', topic: 'a' }),
+      ...family(4, { subject: 'computing', topic: 'b' }),
+    ]
+    const stats = Object.fromEntries(
+      ['portuguese-a-0', 'computing-b-1', 'computing-b-2'].map((id) => [
+        id,
+        makeStats(id, { in_mistakes: true }),
+      ]),
+    )
+    const three = assembleMistakes(bank, stats, settings, seededRng(4))
+    expect(idsOf(three).sort()).toEqual(['computing-b-1', 'computing-b-2', 'portuguese-a-0'])
+
+    const sameFamily = [
+      makeQuestion({ id: 'x1', family: 'fam' }),
+      makeQuestion({ id: 'x2', family: 'fam' }),
+    ]
+    const both = assembleMistakes(
+      sameFamily,
+      { x1: makeStats('x1', { in_mistakes: true }), x2: makeStats('x2', { in_mistakes: true }) },
+      settings,
+      seededRng(5),
+    )
+    expect(both).toHaveLength(1)
+
+    const many = Array.from({ length: 14 }, (_, i) => makeQuestion({ id: `m${i}` }))
+    const manyStats = Object.fromEntries(
+      many.map((q) => [q.id, makeStats(q.id, { in_mistakes: true })]),
+    )
+    expect(assembleMistakes(many, manyStats, settings, seededRng(6))).toHaveLength(10)
+  })
+
+  it('ENG-36 empty list when nothing is eligible', () => {
+    expect(assemblePractice('portuguese', null, [], {}, settings, seededRng(1))).toEqual([])
+    expect(assembleMistakes([], {}, settings, seededRng(1))).toEqual([])
+    const bank = family(3, { subject: 'portuguese', topic: 'a' })
+    expect(assemblePractice('portuguese', 'other', bank, {}, settings, seededRng(1))).toEqual([])
+    expect(assemblePractice('computing', null, bank, {}, settings, seededRng(1))).toEqual([])
+    expect(assembleMistakes(bank, {}, settings, seededRng(1))).toEqual([])
+  })
+
+  it('ENG-02 no selection function returns draft or voided questions', () => {
+    const ok = subjects.flatMap((subject) => [
+      makeQuestion({ id: `${subject}-ok`, family: `${subject}-ok`, subject }),
+    ])
+    const bad = subjects.flatMap((subject) => [
+      makeQuestion({
+        id: `${subject}-draft`,
+        family: `${subject}-draft`,
+        subject,
+        status: 'draft',
+      }),
+      makeQuestion({ id: `${subject}-void`, family: `${subject}-void`, subject, status: 'voided' }),
+    ])
+    const bank = [...ok, ...bad]
+    // every question was seen and is in the notebook, so only status can exclude the bad ones
+    const stats = Object.fromEntries(
+      bank.map((q) => [q.id, makeStats(q.id, { in_mistakes: true })]),
+    )
+    const rng = seededRng(8)
+    const results = {
+      full: assembleFull(montenegro, bank, stats, settings, rng).items,
+      mini: assembleMini(montenegro, 20, bank, stats, settings, rng).items,
+      practice: assemblePractice('portuguese', null, bank, stats, settings, rng),
+      mistakes: assembleMistakes(bank, stats, settings, rng),
+    }
+    for (const [name, items] of Object.entries(results)) {
+      expect(
+        idsOf(items).filter((id) => /-(draft|void)$/.test(id)),
+        name,
+      ).toEqual([])
+    }
+    expect(results.full).toHaveLength(6)
+    expect(results.practice).toHaveLength(1)
+    expect(results.mistakes).toHaveLength(6)
   })
 })

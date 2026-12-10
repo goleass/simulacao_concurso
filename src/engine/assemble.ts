@@ -1,9 +1,17 @@
 import type { Profile } from '../schemas/profile'
 import type { Question } from '../schemas/question'
-import { eligibleQuestions } from './eligibility'
+import { eligibleQuestions, isEligible } from './eligibility'
 import { pickFamilies } from './families'
-import { orderAndBuildItems } from './order'
-import type { AssembleResult, EngineSettings, Rng, Shortage, StatsMap } from './types'
+import { orderAndBuildItems, orderGroup } from './order'
+import type {
+  AssembleResult,
+  EngineSettings,
+  Item,
+  Rng,
+  Shortage,
+  StatsMap,
+  SubjectId,
+} from './types'
 
 const assembleCounts = (
   profile: Profile,
@@ -77,6 +85,34 @@ export const assembleMini = (
   rng: Rng,
 ): AssembleResult =>
   assembleCounts(profile, allotMini(profile, size), questions, stats, settings, rng)
+
+const SESSION_SIZE = 10
+
+export const assemblePractice = (
+  subject: SubjectId,
+  topic: string | null,
+  questions: readonly Question[],
+  stats: StatsMap,
+  settings: EngineSettings,
+  rng: Rng,
+): Item[] => {
+  const eligible = eligibleQuestions(questions, subject, settings).filter(
+    (q) => topic === null || q.topic === topic,
+  )
+  return orderGroup(pickFamilies(eligible, stats, SESSION_SIZE, rng), rng)
+}
+
+export const assembleMistakes = (
+  questions: readonly Question[],
+  stats: StatsMap,
+  settings: EngineSettings,
+  rng: Rng,
+): Item[] => {
+  const mistaken = questions.filter(
+    (q) => isEligible(q, q.subject, settings) && stats[q.id]?.in_mistakes === true,
+  )
+  return orderGroup(pickFamilies(mistaken, stats, SESSION_SIZE, rng), rng)
+}
 
 export const formatShortage = ({ name, missing }: Shortage): string =>
   missing === 1 ? `falta 1 questão de ${name}` : `faltam ${missing} questões de ${name}`

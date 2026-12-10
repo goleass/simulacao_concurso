@@ -286,12 +286,12 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] 15 topic questions → 10 of that topic; without topic → 10 of the subject
-- [ ] 3 in-mistakes stats → those 3; two in-mistakes in one family → one
-- [ ] Empty bank → `[]` for both
-- [ ] A bank with `draft` and `voided` members never yields them from full, mini, practice or mistakes
-- [ ] Gate check passes: `npx vitest run src/engine --reporter=verbose`
-- [ ] Test count: 4 tests pass (no silent deletions)
+- [x] 15 topic questions → 10 of that topic; without topic → 10 of the subject
+- [x] 3 in-mistakes stats → those 3; two in-mistakes in one family → one
+- [x] Empty bank → `[]` for both
+- [x] A bank with `draft` and `voided` members never yields them from full, mini, practice or mistakes
+- [x] Gate check passes: `npx vitest run src/engine --reporter=verbose`
+- [x] Test count: 4 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
