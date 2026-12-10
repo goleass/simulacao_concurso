@@ -8,6 +8,7 @@ import { passages, profiles, questions } from '@/data/bank'
 import { getAttempt, saveCurrentIndex, toggleFlag } from '@/db/attempts'
 import { db } from '@/db/db'
 import { remainingSeconds } from '@/lib/countdown'
+import { extraSubjectNames } from '@/lib/subjectNames'
 import { useSwipe } from '@/lib/useSwipe'
 import { finishAttempt } from '@/db/finishAttempt'
 import { useAttemptStore } from '@/store/attemptStore'
@@ -98,7 +99,10 @@ export default function Question() {
   const question = questions.find((q) => q.id === item.question_id)
   if (!question) return <Navigate to="/" replace />
   const passage = passages.find((p) => p.id === question.passage_id)
-  const subjectName = profile.components.find((c) => c.subject === question.subject)?.name ?? ''
+  const subjectName =
+    profile.components.find((c) => c.subject === question.subject)?.name ??
+    extraSubjectNames[question.subject] ??
+    ''
 
   const goTo = (next: number) => {
     setIndex(next)

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Attempt } from '../db/db'
 import { makeQuestion, makeStats } from '../engine/fixtures'
 import type { FullScore, PercentScore } from '../engine/types'
+import type { Question } from '../schemas/question'
 import type { Profile } from '../schemas/profile'
 import type { Topic } from '../schemas/topic'
 import { gradeSeries, subjectPerformance, topicPerformance, weakestTopics } from './performance'
@@ -23,7 +24,7 @@ const topics: Topic[] = [
   { subject: 'computing', topic: 'email', name: 'E-mail' },
   { subject: 'logical_reasoning', topic: 'sets', name: 'Conjuntos' },
 ]
-const q = (id: string, subject: 'portuguese' | 'computing' | 'logical_reasoning', topic: string) =>
+const q = (id: string, subject: Question['subject'], topic: string) =>
   makeQuestion({ id, subject, topic })
 const bank = [
   q('p1', 'portuguese', 'syntax'),
@@ -70,6 +71,25 @@ describe('topicPerformance', () => {
       { subject: 'portuguese', topic: 'syntax', name: 'Sintaxe', answers: 4, percent: 75 },
       { subject: 'portuguese', topic: 'punctuation', name: 'Pontuação', answers: 1, percent: 0 },
       { subject: 'computing', topic: 'email', name: 'E-mail', answers: 0, percent: null },
+    ])
+  })
+
+  it('AD-006 answers on general_knowledge and other_municipal_law are ignored by subject and topic rows', () => {
+    const extra = [q('g1', 'general_knowledge', 'current_affairs'), q('o1', 'other_municipal_law', 'codes_other')]
+    const extraTopics: Topic[] = [
+      ...topics,
+      { subject: 'general_knowledge', topic: 'current_affairs', name: 'Atualidades' },
+      { subject: 'other_municipal_law', topic: 'codes_other', name: 'Códigos' },
+    ]
+    const stats = [st('p1', 1, 0), st('g1', 0, 4), st('o1', 0, 4)]
+    expect(subjectPerformance(profile, [...bank, ...extra], stats).map((r) => r.subject)).toEqual([
+      'portuguese',
+      'computing',
+    ])
+    expect(topicPerformance(profile, extraTopics, [...bank, ...extra], stats).map((r) => r.topic)).toEqual([
+      'syntax',
+      'punctuation',
+      'email',
     ])
   })
 

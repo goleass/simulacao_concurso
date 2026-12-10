@@ -320,6 +320,48 @@ describe('assemble', () => {
   })
 })
 
+describe('subjects outside the profile', () => {
+  const extras: SubjectId[] = ['general_knowledge', 'other_municipal_law']
+  const extraBank = extras.flatMap((subject) =>
+    Array.from({ length: 30 }, (_, f) =>
+      makeQuestion({ id: `${subject}-${f}`, family: `${subject}-${f}`, subject }),
+    ),
+  )
+  const profileBank = bankWith({
+    portuguese: 8,
+    municipal_law_montenegro: 8,
+    specific_law: 14,
+    computing: 8,
+    logical_reasoning: 8,
+    specific_knowledge: 14,
+  })
+  const bank = [...extraBank, ...profileBank]
+  const isExtra = (id: string) => extraBank.some((q) => q.id === id)
+
+  it('AD-006 a full exam under the Montenegro profile never draws general_knowledge or other_municipal_law', () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const { items } = assembleFull(montenegro, bank, noStats, settings, seededRng(seed))
+      expect(items).toHaveLength(40)
+      expect(items.filter((i) => isExtra(i.question_id))).toEqual([])
+    }
+  })
+
+  it('AD-006 a mini exam of 10 or 20 never draws general_knowledge or other_municipal_law', () => {
+    for (const size of [10, 20] as const) {
+      for (const seed of [1, 2, 3]) {
+        const { items } = assembleMini(montenegro, size, bank, noStats, settings, seededRng(seed))
+        expect(items).toHaveLength(size)
+        expect(items.filter((i) => isExtra(i.question_id))).toEqual([])
+      }
+    }
+  })
+
+  it('AD-006 a bank holding only such questions yields a full exam with every slot missing', () => {
+    const { items } = assembleFull(montenegro, extraBank, noStats, settings, seededRng(1))
+    expect(items).toEqual([])
+  })
+})
+
 describe('practice and mistakes', () => {
   const settings = { officialOnly: false }
   const family = (n: number, overrides: Partial<Question>) =>

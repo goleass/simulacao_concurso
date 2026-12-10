@@ -7,6 +7,8 @@ export const subjectIds = [
   'computing',
   'logical_reasoning',
   'specific_knowledge',
+  'general_knowledge',
+  'other_municipal_law',
 ] as const
 export const formats = ['multiple_choice', 'true_false', 'statements', 'matching'] as const
 export const statuses = ['official', 'reviewed', 'draft', 'voided'] as const

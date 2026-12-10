@@ -293,5 +293,40 @@
     "subject": "logical_reasoning",
     "topic": "logic_diagrams",
     "name": "Diagramas lógicos"
+  },
+  {
+    "subject": "general_knowledge",
+    "topic": "local_history_geography",
+    "name": "História e geografia locais"
+  },
+  {
+    "subject": "general_knowledge",
+    "topic": "current_affairs",
+    "name": "Atualidades"
+  },
+  {
+    "subject": "general_knowledge",
+    "topic": "general_other",
+    "name": "Outros conhecimentos gerais"
+  },
+  {
+    "subject": "other_municipal_law",
+    "topic": "organic_law_other",
+    "name": "Lei Orgânica de outros municípios"
+  },
+  {
+    "subject": "other_municipal_law",
+    "topic": "civil_servants_statute_other",
+    "name": "Regime jurídico dos servidores de outros municípios"
+  },
+  {
+    "subject": "other_municipal_law",
+    "topic": "codes_other",
+    "name": "Códigos e posturas de outros municípios"
+  },
+  {
+    "subject": "other_municipal_law",
+    "topic": "municipal_law_other",
+    "name": "Outras leis municipais"
   }
 ]

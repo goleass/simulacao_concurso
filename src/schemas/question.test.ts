@@ -50,6 +50,12 @@ describe('question schema', () => {
     ).toBe(true)
   })
 
+  it('accepts the general_knowledge and other_municipal_law subjects and rejects unknown ones', () => {
+    expect(ok({ ...valid, subject: 'general_knowledge', topic: 'current_affairs' })).toBe(true)
+    expect(ok({ ...valid, subject: 'other_municipal_law', topic: 'codes_other' })).toBe(true)
+    expect(ok({ ...valid, subject: 'unknown_subject' })).toBe(false)
+  })
+
   it('rejects option counts outside 4 to 5', () => {
     expect(ok({ ...valid, options: ['a', 'b', 'c'], answer: 0 })).toBe(false)
     expect(ok({ ...valid, options: ['a', 'b', 'c', 'd', 'e', 'f'], answer: 0 })).toBe(false)

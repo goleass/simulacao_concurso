@@ -8,6 +8,8 @@ const approved: Record<string, string[]> = {
   municipal_law_montenegro: ['organic_law', 'lc_2635_1990', 'lc_6228_2015', 'lc_7533_2026'],
   portuguese: ['reading_comprehension', 'text_genres', 'cohesion_coherence', 'semantics', 'spelling_accentuation', 'morphology', 'syntax', 'regency_crase', 'agreement', 'pronoun_placement', 'punctuation'],
   computing: ['windows', 'word_processor', 'spreadsheet', 'presentation', 'email', 'browsers', 'digital_security', 'artificial_intelligence'],
+  general_knowledge: ['local_history_geography', 'current_affairs', 'general_other'],
+  other_municipal_law: ['organic_law_other', 'civil_servants_statute_other', 'codes_other', 'municipal_law_other'],
   logical_reasoning: ['propositions_connectives', 'truth_tables', 'equivalences_de_morgan', 'quantifiers', 'arguments', 'sequences', 'logic_diagrams'],
 }
 
@@ -21,7 +23,7 @@ describe('topics', () => {
     for (const [subject, slugs] of Object.entries(approved)) {
       expect(bySubject[subject].slice().sort(), subject).toEqual(slugs.slice().sort())
     }
-    expect(topics).toHaveLength(59)
+    expect(topics).toHaveLength(66)
   })
 
   it('every name is non-empty', () => {

@@ -5,7 +5,8 @@ import { validQuestions, type Bank } from './read-bank'
 type Subject = (typeof subjectIds)[number]
 
 /** FND-29 table: minimum and goal of eligible questions per subject. */
-const targets: Record<Subject, { min: number; goal: number }> = {
+/** Only the six profile subjects have targets; `general_knowledge` and `other_municipal_law` (AD-006) have none. */
+const targets: Partial<Record<Subject, { min: number; goal: number }>> = {
   specific_knowledge: { min: 60, goal: 150 },
   specific_law: { min: 40, goal: 80 },
   portuguese: { min: 20, goal: 40 },
@@ -21,7 +22,7 @@ export function subjectCoverage(bank: Bank) {
   return (Object.keys(targets) as Subject[]).map((subject) => ({
     subject,
     eligible: questions.filter((q) => q.subject === subject && isEligible(q.status)).length,
-    ...targets[subject],
+    ...targets[subject]!,
   }))
 }
 

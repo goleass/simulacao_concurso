@@ -38,6 +38,17 @@ describe('checks', () => {
     expect(errors[0]).toContain('(computing, nope)')
   })
 
+  it('accepts questions of general_knowledge and other_municipal_law with their own topics', () => {
+    expect(errorsOf('extra-subjects')).toEqual([])
+  })
+
+  it('rejects a general_knowledge question using a topic of other_municipal_law', () => {
+    const errors = errorsOf('extra-subjects-mismatch')
+    expect(errors).toHaveLength(1)
+    expect(errors[0]).toContain('q2')
+    expect(errors[0]).toContain('(general_knowledge, organic_law_other)')
+  })
+
   it('reports missing passage', () => {
     const errors = errorsOf('missing-passage')
     expect(errors).toHaveLength(1)

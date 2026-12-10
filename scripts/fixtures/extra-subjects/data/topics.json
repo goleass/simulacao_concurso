@@ -1,0 +1,22 @@
+[
+  {
+    "subject": "portuguese",
+    "topic": "syntax",
+    "name": "Sintaxe"
+  },
+  {
+    "subject": "computing",
+    "topic": "email",
+    "name": "E-mail"
+  },
+  {
+    "subject": "general_knowledge",
+    "topic": "current_affairs",
+    "name": "Atualidades"
+  },
+  {
+    "subject": "other_municipal_law",
+    "topic": "organic_law_other",
+    "name": "Lei Orgânica de outros municípios"
+  }
+]

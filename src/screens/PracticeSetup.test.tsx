@@ -81,6 +81,14 @@ describe('PracticeSetup', () => {
     expect(screen.getByRole('button', { name: 'Começar' })).toBeEnabled()
   })
 
+  it('AD-006 practice by subject lists only the profile subjects, not general_knowledge or other_municipal_law', async () => {
+    show()
+    await screen.findByRole('heading', { name: 'Treino' })
+    expect(radioNames()).toHaveLength(6)
+    expect(screen.queryByRole('radio', { name: 'Conhecimentos Gerais' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('radio', { name: 'Legislação de Outros Municípios' })).not.toBeInTheDocument()
+  })
+
   it('STD-05 empty filter shows message and creates no attempt', async () => {
     show()
     await userEvent.click(await screen.findByRole('radio', { name: 'Língua Portuguesa' }))

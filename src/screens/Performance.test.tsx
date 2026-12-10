@@ -7,7 +7,7 @@ import type { FullScore } from '@/engine/types'
 import Performance from './Performance'
 
 vi.mock('@/data/bank', () => {
-  const q = (id: string, subject: 'portuguese' | 'computing', topic: string) =>
+  const q = (id: string, subject: 'portuguese' | 'computing' | 'general_knowledge' | 'other_municipal_law', topic: string) =>
     makeQuestion({ id, subject, topic })
   return {
     questions: [
@@ -15,12 +15,16 @@ vi.mock('@/data/bank', () => {
       q('p2', 'portuguese', 'syntax'),
       q('p3', 'portuguese', 'punctuation'),
       q('c1', 'computing', 'email'),
+      q('g1', 'general_knowledge', 'current_affairs'),
+      q('o1', 'other_municipal_law', 'codes_other'),
     ],
     passages: [],
     topics: [
       { subject: 'portuguese', topic: 'syntax', name: 'Sintaxe' },
       { subject: 'portuguese', topic: 'punctuation', name: 'Pontuação' },
       { subject: 'computing', topic: 'email', name: 'E-mail' },
+      { subject: 'general_knowledge', topic: 'current_affairs', name: 'Atualidades' },
+      { subject: 'other_municipal_law', topic: 'codes_other', name: 'Códigos e posturas de outros municípios' },
     ],
     profiles: [
       {
@@ -110,6 +114,25 @@ describe('Performance', () => {
     open()
     expect(await screen.findByRole('list', { name: 'Desempenho por matéria' })).toBeInTheDocument()
     expect(screen.queryByText('Ainda não há dados. Faça um treino ou simulado.')).not.toBeInTheDocument()
+  })
+
+  it('AD-006 answers on general_knowledge and other_municipal_law do not appear in the subject or topic lists', async () => {
+    await db.stats.bulkAdd([
+      makeStats('p1', { correct: 1, wrong: 0 }),
+      makeStats('g1', { correct: 0, wrong: 5 }),
+      makeStats('o1', { correct: 0, wrong: 5 }),
+    ])
+    open()
+    const subjects = await screen.findByRole('list', { name: 'Desempenho por matéria' })
+    expect(within(subjects).getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      'Língua Portuguesa100%1 resposta',
+      'Informáticasem dados',
+    ])
+    const topicsList = screen.getByRole('list', { name: 'Desempenho por tópico' })
+    expect(within(topicsList).queryByText('Atualidades')).not.toBeInTheDocument()
+    expect(screen.queryByText('Conhecimentos Gerais')).not.toBeInTheDocument()
+    expect(screen.queryByText('Legislação de Outros Municípios')).not.toBeInTheDocument()
+    expect(screen.queryByRole('list', { name: 'Tópicos mais fracos' })).not.toBeInTheDocument()
   })
 
   it('STD-36 weakest list hidden below three answers', async () => {

@@ -47,6 +47,14 @@ describe('coverage cli', () => {
     expect(lines.filter((l) => /^\w+: \d+ eligible \(min \d+, goal \d+\)$/.test(l))).toHaveLength(6)
   })
 
+  it('AD-006 prints topic rows for the new subjects but no minimum row for them', () => {
+    const r = run()
+    const lines = r.stdout.split('\n')
+    expect(lines.filter((l) => l.startsWith('general_knowledge/'))).toHaveLength(3)
+    expect(lines.filter((l) => l.startsWith('other_municipal_law/'))).toHaveLength(4)
+    expect(lines.filter((l) => /^(general_knowledge|other_municipal_law): /.test(l))).toEqual([])
+  })
+
   it('prints exact rows for a fixture bank', () => {
     const r = run('--root', 'scripts/fixtures/coverage')
     expect(r.status).toBe(0)

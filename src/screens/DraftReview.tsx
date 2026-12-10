@@ -20,12 +20,16 @@ import { passages, profiles, questions, topics } from '@/data/bank'
 import type { Review } from '@/db/db'
 import { buildExport, listReviews, saveReview } from '@/db/reviews'
 import { sourceLine } from '@/lib/sourceLine'
+import { extraSubjectNames } from '@/lib/subjectNames'
+import type { SubjectId } from '@/engine/types'
 import { pendingDrafts, reviewCounts } from '@/study/drafts'
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
-const subjectName = (subject: string) =>
-  profiles.flatMap((p) => p.components).find((c) => c.subject === subject)?.name ?? subject
+const subjectName = (subject: SubjectId) =>
+  profiles.flatMap((p) => p.components).find((c) => c.subject === subject)?.name ??
+  extraSubjectNames[subject] ??
+  subject
 
 const download = ({ filename, body }: Awaited<ReturnType<typeof buildExport>>) => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(body, null, 2)], { type: 'application/json' }))
