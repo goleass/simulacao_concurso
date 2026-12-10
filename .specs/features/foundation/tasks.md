@@ -326,9 +326,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `src/data/bank.test.ts` has `describe("bank")` with `loads every question, passage and profile file` (counts equal the files on disk read with `fs`)
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 1 new test passes
+- [x] `src/data/bank.test.ts` has `describe("bank")` with `loads every question, passage and profile file` (counts equal the files on disk read with `fs`)
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 1 new test passes
 
 **Tests**: unit
 **Gate**: quick
