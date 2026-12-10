@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import Grid from '@/screens/Grid'
 import Home from '@/screens/Home'
 import Question from '@/screens/Question'
 
@@ -17,7 +18,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/attempt/:id" element={<Question />} />
-        <Route path="/attempt/:id/grid" element={<ComingSoon />} />
+        <Route path="/attempt/:id/grid" element={<Grid />} />
         <Route path="/result/:id" element={<ComingSoon />} />
         <Route path="/em-breve/:section" element={<ComingSoon />} />
         <Route path="*" element={<Navigate to="/" replace />} />

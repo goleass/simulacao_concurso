@@ -471,11 +471,11 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `e2e/grid.spec.ts` has `grid groups squares by subject with three states`, `tapping a square opens that question`, `finalizar dialog counts blanks`, `voltar keeps attempt in progress`, `finalizar opens the result route`, `finished attempt question route opens result`, `resume restores order answers and flags`, `home shows last grade after finishing a full exam`, `mini exam finishes without a countdown`
-- [ ] Playwright MCP: leave 3 blanks, open the grid, tap "Finalizar", read "3" in the dialog, confirm and land on `/result/:id`; screenshot taken, console has no errors
-- [ ] Every visible text on the screen is pt-BR
-- [ ] Gate check passes: `npm run build && npm run lint && npx vitest run && npx playwright test`
-- [ ] Test count: 9 e2e tests pass (no silent deletions)
+- [x] `e2e/grid.spec.ts` has `grid groups squares by subject with three states`, `tapping a square opens that question`, `finalizar dialog counts blanks`, `voltar keeps attempt in progress`, `finalizar opens the result route`, `finished attempt question route opens result`, `resume restores order answers and flags`, `home shows last grade after finishing a full exam`, `mini exam finishes without a countdown`
+- [x] Playwright MCP: leave 3 blanks, open the grid, tap "Finalizar", read "3" in the dialog, confirm and land on `/result/:id`; screenshot taken, console has no errors
+- [x] Every visible text on the screen is pt-BR
+- [x] Gate check passes: `npm run build && npm run lint && npx vitest run && npx playwright test`
+- [x] Test count: 9 e2e tests pass (no silent deletions)
 
 **Tests**: e2e
 **Gate**: build
