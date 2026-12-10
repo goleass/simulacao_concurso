@@ -1,0 +1,171 @@
+[
+  {
+    "id": "sample-portuguese-01",
+    "family": "sample-portuguese-01",
+    "subject": "portuguese",
+    "topic": "punctuation",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Assinale a alternativa em que a vírgula separa indevidamente o sujeito do verbo.",
+    "image": null,
+    "options": [
+      "Ontem, os nutricionistas visitaram a escola.",
+      "Os nutricionistas da prefeitura, visitaram a escola.",
+      "Maria, venha até aqui.",
+      "Comprei frutas, verduras e legumes.",
+      "A diretora, que é nutricionista, falou na reunião."
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Na alternativa B, a vírgula separa o sujeito (\"Os nutricionistas da prefeitura\") do verbo (\"visitaram\"), o que não é permitido. As demais usam a vírgula para adjunto adverbial deslocado, vocativo, enumeração e oração explicativa.",
+    "references": [
+      "Cegalla, Domingos Paschoal. Novíssima Gramática da Língua Portuguesa"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "sample-municipal-law-montenegro-01",
+    "family": "sample-municipal-law-montenegro-01",
+    "subject": "municipal_law_montenegro",
+    "topic": "organic_law",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "A Lei Orgânica do Município, em relação à organização municipal, é considerada:",
+    "image": null,
+    "options": [
+      "uma lei ordinária, que pode ser alterada por decreto do Prefeito.",
+      "a norma fundamental do Município, com função equivalente à de uma constituição local.",
+      "uma norma estadual, editada pela Assembleia Legislativa.",
+      "um regimento interno, de aplicação restrita à Câmara de Vereadores.",
+      "uma resolução administrativa do Poder Executivo."
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A Lei Orgânica é a norma fundamental do Município, aprovada pela Câmara em dois turnos, com quórum qualificado, e deve respeitar as Constituições Federal e Estadual.",
+    "references": [
+      "Constituição Federal, art. 29"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "sample-specific-law-01",
+    "family": "sample-specific-law-01",
+    "subject": "specific_law",
+    "topic": "lai",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Segundo a Lei de Acesso à Informação (Lei nº 12.527/2011), o órgão público deve autorizar ou conceder o acesso imediato à informação disponível. Quando não for possível o acesso imediato, o prazo para responder ao pedido é de até:",
+    "image": null,
+    "options": [
+      "5 dias.",
+      "10 dias.",
+      "20 dias, prorrogáveis por mais 10 dias mediante justificativa.",
+      "30 dias, improrrogáveis.",
+      "60 dias, prorrogáveis por mais 30 dias."
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "O art. 11, §§ 1º e 2º, fixa o prazo de até 20 dias, prorrogável por mais 10 dias mediante justificativa expressa ao requerente.",
+    "references": [
+      "Lei nº 12.527/2011, art. 11"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "sample-computing-01",
+    "family": "sample-computing-01",
+    "subject": "computing",
+    "topic": "email",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Ao enviar uma mensagem de correio eletrônico, o remetente deseja que alguns destinatários não vejam os endereços dos demais. Para isso, deve inserir esses endereços no campo:",
+    "image": null,
+    "options": [
+      "Para.",
+      "Cc.",
+      "Cco.",
+      "Assunto.",
+      "Anexo."
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "O campo Cco (cópia oculta) esconde os endereços nele inseridos dos demais destinatários. Os campos Para e Cc são visíveis a todos.",
+    "references": [
+      "Documentação dos clientes de e-mail (campo Cco / Bcc)"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "sample-logical-reasoning-01",
+    "family": "sample-logical-reasoning-01",
+    "subject": "logical_reasoning",
+    "topic": "equivalences_de_morgan",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "A negação da proposição \"Choveu e fez frio\" é:",
+    "image": null,
+    "options": [
+      "Não choveu e não fez frio.",
+      "Não choveu ou não fez frio.",
+      "Choveu ou fez frio.",
+      "Se choveu, então fez frio.",
+      "Choveu e não fez frio."
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Pela lei de De Morgan, ¬(p ∧ q) equivale a ¬p ∨ ¬q. Logo, a negação de \"Choveu e fez frio\" é \"Não choveu ou não fez frio\".",
+    "references": [
+      "Leis de De Morgan da lógica proposicional"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "sample-specific-knowledge-01",
+    "family": "sample-specific-knowledge-01",
+    "subject": "specific_knowledge",
+    "topic": "nutrients_dris",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Qual nutriente, quando consumido na mesma refeição, aumenta a absorção do ferro não heme proveniente de fontes vegetais?",
+    "image": null,
+    "options": [
+      "Cálcio.",
+      "Vitamina C.",
+      "Fitato.",
+      "Taninos.",
+      "Fibras insolúveis."
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A vitamina C (ácido ascórbico) reduz o ferro férrico a ferroso e forma um quelato solúvel, aumentando a absorção do ferro não heme. Cálcio, fitatos, taninos e algumas fibras reduzem essa absorção.",
+    "references": [
+      "Guia Alimentar para a População Brasileira (2014)",
+      "Institute of Medicine. Dietary Reference Intakes for Vitamin A, Iron, Zinc (2001)"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  }
+]

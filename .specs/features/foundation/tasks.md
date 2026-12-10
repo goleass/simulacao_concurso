@@ -517,10 +517,10 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `tests/unit/samples.test.ts` has `describe("samples")` with `six reviewed generated questions, one per subject`
-- [ ] `npm run validate` exits 0 and prints six subject rows
-- [ ] Gate check passes: `npm run build && npm run lint && npm run validate && npx vitest run && npx playwright test --reporter=list`
-- [ ] Test count: 1 new test passes
+- [x] `tests/unit/samples.test.ts` has `describe("samples")` with `six reviewed generated questions, one per subject`
+- [x] `npm run validate` exits 0 and prints six subject rows
+- [x] Gate check passes: `npm run build && npm run lint && npm run validate && npx vitest run && npx playwright test --reporter=list`
+- [x] Test count: 1 new test passes
 
 **Tests**: unit
 **Gate**: build
