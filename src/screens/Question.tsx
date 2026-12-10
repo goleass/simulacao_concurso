@@ -8,7 +8,7 @@ import { passages, profiles, questions } from '@/data/bank'
 import { getAttempt, saveCurrentIndex, toggleFlag } from '@/db/attempts'
 import { db } from '@/db/db'
 import { remainingSeconds } from '@/lib/countdown'
-import { finishAttempt } from '@/services/finishAttempt'
+import { finishAttempt } from '@/db/finishAttempt'
 import { useAttemptStore } from '@/store/attemptStore'
 
 const SWIPE_MIN_PX = 60

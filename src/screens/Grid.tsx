@@ -16,7 +16,7 @@ import { profiles, questions } from '@/data/bank'
 import { getAttempt, saveCurrentIndex } from '@/db/attempts'
 import type { Attempt } from '@/db/db'
 import { cn } from '@/lib/utils'
-import { finishAttempt } from '@/services/finishAttempt'
+import { finishAttempt } from '@/db/finishAttempt'
 import { finishIfExpired, isExpired } from '@/services/finishIfExpired'
 
 export default function Grid() {

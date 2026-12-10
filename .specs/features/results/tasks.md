@@ -141,10 +141,10 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `src/db/finishAttempt.test.ts` (fake-indexeddb) asserts: finishing full, mini and mistakes attempts writes stats; finishing twice changes stats once; a forced failure inside the transaction leaves neither result nor stats saved; discarding an attempt leaves stats unchanged
-- [ ] take-exam's existing tests still pass
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 6 tests pass in `src/db/finishAttempt.test.ts`
+- [x] `src/db/finishAttempt.test.ts` (fake-indexeddb) asserts: finishing full, mini and mistakes attempts writes stats; finishing twice changes stats once; a forced failure inside the transaction leaves neither result nor stats saved; discarding an attempt leaves stats unchanged
+- [x] take-exam's existing tests still pass
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 6 tests pass in `src/db/finishAttempt.test.ts`
 
 **Tests**: integration
 **Gate**: quick

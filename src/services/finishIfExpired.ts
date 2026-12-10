@@ -1,7 +1,7 @@
 import { profiles } from '../data/bank'
 import type { Attempt } from '../db/db'
 import { remainingSeconds } from '../lib/countdown'
-import { finishAttempt } from './finishAttempt'
+import { finishAttempt } from '../db/finishAttempt'
 
 /** True when a `full` attempt in progress has run out of time. */
 export const isExpired = (attempt: Attempt, now: number): boolean => {

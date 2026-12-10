@@ -1,7 +1,8 @@
-import { db, type Attempt } from '../db/db'
+import { db, type Attempt } from './db'
 import { scoreFull, scorePercent } from '../engine/score'
 import { profiles, questions as bankQuestions } from '../data/bank'
 import { remainingSeconds } from '../lib/countdown'
+import { computeAttemptStats } from './applyAttemptStats'
 import type { Profile } from '../schemas/profile'
 import type { Question } from '../schemas/question'
 
@@ -10,7 +11,7 @@ interface Deps {
   questions?: readonly Question[]
   /**
    * Runs inside the finishing transaction, after the result is set and before it commits.
-   * `results` uses it to write `stats` in the same transaction (RES-30).
+   * Stats are already written by then; a throw here rolls back result and stats together (RES-30).
    */
   inTransaction?: (finished: Attempt) => Promise<void>
 }
@@ -37,6 +38,11 @@ export const finishAttempt = (id: string, now: number, deps: Deps = {}): Promise
           : scorePercent(attempt.items, questions),
     }
     await db.attempts.put(finished)
+    const ids = finished.items.map((i) => i.question_id)
+    const prev = Object.fromEntries(
+      (await db.stats.bulkGet(ids)).flatMap((row) => (row ? [[row.question_id, row]] : [])),
+    )
+    await db.stats.bulkPut(computeAttemptStats(finished, prev, now, questions))
     await deps.inTransaction?.(finished)
     return finished
   })
