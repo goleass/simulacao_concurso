@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
+import {
+  assembleFull,
+  assembleMini,
+  assembleMistakes,
+  assemblePractice,
+} from './assemble'
 import { eligibleQuestions, isEligible } from './eligibility'
-import { makeQuestion } from './fixtures'
+import { makeQuestion, makeStats, montenegro, seededRng } from './fixtures'
+import type { SubjectId } from './types'
 
 const bank = [
   makeQuestion({ id: 'p-official', subject: 'portuguese', status: 'official' }),
@@ -29,5 +36,36 @@ describe('eligibility', () => {
     expect(ids(eligibleQuestions(bank, 'portuguese', settings))).toEqual(['p-official'])
     expect(ids(eligibleQuestions(bank, 'computing', settings))).toEqual(['c-official'])
     expect(isEligible(bank[1], 'portuguese', settings)).toBe(false)
+
+    // every selection function, over official and reviewed questions
+    const subjects = montenegro.components.map((c) => c.subject) as SubjectId[]
+    const mixed = subjects.flatMap((subject) => [
+      ...Array.from({ length: 12 }, (_, i) =>
+        makeQuestion({ id: `${subject}-off-${i}`, subject, status: 'official' }),
+      ),
+      ...Array.from({ length: 12 }, (_, i) =>
+        makeQuestion({ id: `${subject}-rev-${i}`, subject, status: 'reviewed' }),
+      ),
+    ])
+    const stats = Object.fromEntries(
+      mixed.map((q) => [q.id, makeStats(q.id, { in_mistakes: true })]),
+    )
+    const rng = seededRng(11)
+    const results = {
+      full: assembleFull(montenegro, mixed, {}, settings, rng).items,
+      mini: assembleMini(montenegro, 20, mixed, {}, settings, rng).items,
+      practice: assemblePractice('portuguese', null, mixed, {}, settings, rng),
+      mistakes: assembleMistakes(mixed, stats, settings, rng),
+    }
+    expect(results.full).toHaveLength(40)
+    expect(results.mini).toHaveLength(20)
+    expect(results.practice).toHaveLength(10)
+    expect(results.mistakes).toHaveLength(10)
+    for (const [name, items] of Object.entries(results)) {
+      expect(
+        items.filter((i) => i.question_id.includes('-rev-')),
+        name,
+      ).toEqual([])
+    }
   })
 })
