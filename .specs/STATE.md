@@ -82,7 +82,7 @@ IndexedDB tables: `tentativas`→`attempts` { `id`, `profile_id`, `modo`→`mode
 
 ## Handoff
 
-- **Feature**: foundation and engine DONE (validate_verification exit 0). Next: take-exam. Engine notes: `nextStats` returns counters without `question_id`; `last_seen_at` is epoch ms; `materialize` skips ids missing from the bank; `allotMini` returns number[] aligned with profile.components.
+- **Feature**: foundation, engine and take-exam DONE (validate_verification exit 0). Next: results. take-exam notes: stored `response` is the ORIGINAL option index (EXAM-49); shortage notice is stored on the attempt (`warnings`) and shown on the Question screen; `/result/:id` renders 'Em breve' until `results`; `startAttempt` takes `replaceInProgress`; `finishIfExpired` helper in src/services; e2e helpers in e2e/helpers.ts; a stale service worker in the Playwright MCP browser can serve old builds (clear it). Engine notes: `nextStats` returns counters without `question_id`; `last_seen_at` is epoch ms; `materialize` skips ids missing from the bank; `allotMini` returns number[] aligned with profile.components.
 - **Order**: engine → take-exam → results → study → polish, one feature at a time, batches of whole phases (~7 tasks) run sequentially by sub-agents; all six tasks.md approved 2026-12-09. User authorised running all remaining features without asking (watch usage limit, resets 03:00).
 - **Per feature**: batch workers → `check_proofs.py` → Verifier (+ screens sub-agent if a capture is cited) → one fixer pass → `check_proofs.py` → `validate_verification.py`. Commits: title only, English imperative, no trailer (CLAUDE.md beats check_commit.py).
 - **Content pipeline (C1–C6)**: not started; only when the user says so.
