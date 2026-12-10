@@ -267,9 +267,9 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/backup/export.test.ts` has the tests named in C13 and C38
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: at least 3 tests in `src/backup/export.test.ts` pass
+- [x] `src/backup/export.test.ts` has the tests named in C13 and C38
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: at least 3 tests in `src/backup/export.test.ts` pass
 
 **Tests**: unit
 **Gate**: quick
