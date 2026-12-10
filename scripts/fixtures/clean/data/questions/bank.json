@@ -1,0 +1,56 @@
+[
+  {
+    "id": "q1",
+    "family": "q1",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Qual alternativa está correta?",
+    "image": null,
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A alternativa B está correta.",
+    "references": [
+      "Gramática"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "q2",
+    "family": "q2",
+    "subject": "computing",
+    "topic": "email",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Qual alternativa está correta?",
+    "image": null,
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A alternativa B está correta.",
+    "references": [
+      "Gramática"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  }
+]

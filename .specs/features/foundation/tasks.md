@@ -433,9 +433,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `scripts/lib/checks.test.ts` has `describe("checks")` with `reports schema failure with file, id and field`, `reports duplicated id with both files`, `reports unknown subject-topic pair`, `reports missing passage`, `reports original whose family differs from id`, `reports variation with missing or foreign source.of`, `reports family with mixed subjects`, `reports missing image file`, `reports profile subject without topics`, `accepts empty passages when none is referenced`, `accepts a clean bank`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 11 new tests pass
+- [x] `scripts/lib/checks.test.ts` has `describe("checks")` with `reports schema failure with file, id and field`, `reports duplicated id with both files`, `reports unknown subject-topic pair`, `reports missing passage`, `reports original whose family differs from id`, `reports variation with missing or foreign source.of`, `reports family with mixed subjects`, `reports missing image file`, `reports profile subject without topics`, `accepts empty passages when none is referenced`, `accepts a clean bank`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 11 new tests pass
 
 **Tests**: unit
 **Gate**: quick
