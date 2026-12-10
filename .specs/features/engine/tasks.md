@@ -243,10 +243,10 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Correct letter equals `"ABCDE"[option_order.indexOf(answer)]` for 4- and 5-option questions
-- [ ] Materializing a stored attempt twice yields identical output, and the function takes no rng
-- [ ] Gate check passes: `npx vitest run src/engine --reporter=verbose`
-- [ ] Test count: 2 tests pass (no silent deletions)
+- [x] Correct letter equals `"ABCDE"[option_order.indexOf(answer)]` for 4- and 5-option questions
+- [x] Materializing a stored attempt twice yields identical output, and the function takes no rng
+- [x] Gate check passes: `npx vitest run src/engine --reporter=verbose`
+- [x] Test count: 2 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
