@@ -224,10 +224,10 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `src/screens/Review.test.tsx` covers a seeded attempt with one correct, one wrong, one blank and one passage+image item: stored option order and letters, correct highlighted, wrong marked, "Em branco", explanation and references, official and generated source lines, next/previous order, "Voltar ao resultado" target
-- [ ] Playwright MCP: open review at 390×844, swipe between questions, check the snapshot, no console errors, pt-BR text
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 10 tests pass in `src/screens/Review.test.tsx`
+- [x] `src/screens/Review.test.tsx` covers a seeded attempt with one correct, one wrong, one blank and one passage+image item: stored option order and letters, correct highlighted, wrong marked, "Em branco", explanation and references, official and generated source lines, next/previous order, "Voltar ao resultado" target
+- [x] Playwright MCP: open review at 390×844, swipe between questions, check the snapshot, no console errors, pt-BR text
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 10 tests pass in `src/screens/Review.test.tsx`
 
 **Tests**: component
 **Gate**: quick

@@ -13,10 +13,19 @@ interface Props {
   /** Stem, passage and option font size in px. */
   fontSize: number
   /** Receives the displayed position of the tapped option. */
-  onSelect: (displayedOption: number) => void
+  onSelect?: (displayedOption: number) => void
+  /** Marks the correct option and a wrong response; options stop being selectable. */
+  review?: boolean
 }
 
-export function QuestionBody({ question, passage, item, fontSize, onSelect }: Props) {
+const reviewOf = (original: number, response: number | null, answer: number) => {
+  const chosen = response === original
+  if (original === answer) return { status: 'correct' as const, label: chosen ? 'Correta (sua resposta)' : 'Correta' }
+  if (chosen) return { status: 'wrong' as const, label: 'Errada (sua resposta)' }
+  return { status: null, label: null }
+}
+
+export function QuestionBody({ question, passage, item, fontSize, onSelect, review }: Props) {
   return (
     <div className="flex flex-col gap-4" style={{ fontSize }}>
       {question.passage_id && passage && <PassagePanel title={passage.title} content={passage.content} />}
@@ -33,7 +42,8 @@ export function QuestionBody({ question, passage, item, fontSize, onSelect }: Pr
             letter={String.fromCharCode(65 + displayed)}
             text={question.options[original]}
             selected={item.response === original}
-            onSelect={() => onSelect(displayed)}
+            onSelect={() => onSelect?.(displayed)}
+            review={review ? reviewOf(original, item.response, question.answer) : undefined}
           />
         ))}
       </div>
