@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",
+    "apply-reviews": "tsx scripts/apply-reviews.ts",
     "coverage": "tsx scripts/coverage.ts"
   },
   "dependencies": {

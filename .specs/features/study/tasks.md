@@ -292,8 +292,8 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Test `STD-28 applied bank passes validate` in `scripts/apply-reviews.test.ts` passes
-- [ ] Gate check passes: `npm run build && npm run lint && npm run validate && npx vitest run`
+- [x] Test `STD-28 applied bank passes validate` in `scripts/apply-reviews.test.ts` passes
+- [x] Gate check passes: `npm run build && npm run lint && npm run validate && npx vitest run`
 
 **Tests**: unit
 **Gate**: build

@@ -174,4 +174,15 @@ describe('apply-reviews', () => {
     expect(r.code).toBe(0)
     expect(r.out).toContain('approved: 2, flagged: 1, skipped: 1, unknown: 1')
   })
+
+  it('STD-28 applied bank passes validate', () => {
+    const root = tempBank()
+    const file = exportFile(root, [review('d1', 'approve'), review('d3', 'approve'), review('ghost', 'approve')])
+    const apply = spawnSync('npm', ['run', '--silent', 'apply-reviews', '--', file, '--root', root], { encoding: 'utf8' })
+    expect(apply.status).toBe(0)
+    expect(JSON.parse(read(root, A))[0].status).toBe('reviewed')
+    const validate = spawnSync('npm', ['run', '--silent', 'validate', '--', '--root', root], { encoding: 'utf8' })
+    expect(validate.stderr).toBe('')
+    expect(validate.status).toBe(0)
+  })
 })

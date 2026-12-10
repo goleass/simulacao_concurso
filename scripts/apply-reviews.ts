@@ -1,19 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { z } from 'zod'
+import { reviewExportSchema } from '../src/schemas/review-export'
 import { readBank } from './lib/read-bank'
-
-const exportSchema = z.object({
-  exported_at: z.iso.datetime(),
-  reviews: z.array(
-    z.object({
-      question_id: z.string().min(1),
-      decision: z.enum(['approve', 'problem']),
-      comment: z.string(),
-      date: z.iso.date(),
-    }),
-  ),
-})
 
 function fail(message: string): never {
   console.error(`apply-reviews: ${message}`)
@@ -40,7 +28,7 @@ try {
 } catch (e) {
   fail(`${exportPath}: cannot read as JSON: ${(e as Error).message}`)
 }
-const parsed = exportSchema.safeParse(raw)
+const parsed = reviewExportSchema.safeParse(raw)
 if (!parsed.success) {
   fail(
     `${exportPath}: not a review export: ${parsed.error.issues
