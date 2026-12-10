@@ -25,6 +25,7 @@ import { Switch } from '@/components/ui/switch'
 import { profiles } from '@/data/bank'
 import { discardInProgress, getInProgress } from '@/db/attempts'
 import { db, type Settings as StoredSettings } from '@/db/db'
+import { ClearHistorySection } from '@/screens/settings/ClearHistorySection'
 import { FONT_SIZES, getSettings, stepFontSize, updateSettings } from '@/db/settings'
 
 const THEMES: { value: StoredSettings['theme']; label: string }[] = [
@@ -159,6 +160,7 @@ export default function Settings() {
 
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">Apagar histórico</h2>
+        <ClearHistorySection />
       </section>
       <AlertDialog
         open={pendingProfile !== null}

@@ -225,11 +225,11 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/screens/settings/ClearHistorySection.test.tsx` has the tests named in C10 and C12
-- [ ] Rendered inside `Settings.tsx` under "Apagar histórico"
-- [ ] Playwright MCP: finish a mini exam, clear history, Home shows no last score, theme unchanged; all text pt-BR; no console errors
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: at least 2 tests in `ClearHistorySection.test.tsx` pass
+- [x] `src/screens/settings/ClearHistorySection.test.tsx` has the tests named in C10 and C12
+- [x] Rendered inside `Settings.tsx` under "Apagar histórico"
+- [x] Playwright MCP: finish a mini exam, clear history, Home shows no last score, theme unchanged; all text pt-BR; no console errors
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: at least 2 tests in `ClearHistorySection.test.tsx` pass
 
 **Tests**: component
 **Gate**: build
