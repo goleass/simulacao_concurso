@@ -153,12 +153,12 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] `seen` and `last_seen_at` updated on every outcome, starting from `undefined`
-- [ ] wrong and blank: `wrong+1`, streak 0, `in_mistakes` true
-- [ ] correct: `correct+1`, streak+1
-- [ ] wrong → correct → correct leaves the notebook; wrong → correct → wrong stays
-- [ ] Gate check passes: `npx vitest run src/engine --reporter=verbose`
-- [ ] Test count: 4 tests pass (no silent deletions)
+- [x] `seen` and `last_seen_at` updated on every outcome, starting from `undefined`
+- [x] wrong and blank: `wrong+1`, streak 0, `in_mistakes` true
+- [x] correct: `correct+1`, streak+1
+- [x] wrong → correct → correct leaves the notebook; wrong → correct → wrong stays
+- [x] Gate check passes: `npx vitest run src/engine --reporter=verbose`
+- [x] Test count: 4 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
