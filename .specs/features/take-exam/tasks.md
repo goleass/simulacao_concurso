@@ -448,12 +448,12 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `e2e/question.spec.ts` has `next and swipe left advance and save index`, `previous and swipe right go back and are disabled on first`, `marcar toggles desmarcar and persists`, `answer and clear survive reload`, `touch targets are at least 48px`, `no horizontal scroll at 360 and 430`, `back button returns home keeping attempt`, `timer reaching zero opens result`, `reopen after expiry opens result`
-- [ ] Timer tests use `page.clock` to move time; no real waiting
-- [ ] Playwright MCP: at 360×800 answer, flag and swipe through a mini exam, reload and see the same state; screenshot taken, console has no errors
-- [ ] Every visible text on the screen is pt-BR
-- [ ] Gate check passes: `npx vitest run --reporter=verbose && npx playwright test`
-- [ ] Test count: 9 e2e tests pass (no silent deletions)
+- [x] `e2e/question.spec.ts` has `next and swipe left advance and save index`, `previous and swipe right go back and are disabled on first`, `marcar toggles desmarcar and persists`, `answer and clear survive reload`, `touch targets are at least 48px`, `no horizontal scroll at 360 and 430`, `back button returns home keeping attempt`, `timer reaching zero opens result`, `reopen after expiry opens result`
+- [x] Timer tests use `page.clock` to move time; no real waiting
+- [x] Playwright MCP: at 360×800 answer, flag and swipe through a mini exam, reload and see the same state; screenshot taken, console has no errors
+- [x] Every visible text on the screen is pt-BR
+- [x] Gate check passes: `npx vitest run --reporter=verbose && npx playwright test`
+- [x] Test count: 9 e2e tests pass (no silent deletions)
 
 **Tests**: e2e
 **Gate**: full

@@ -13,7 +13,7 @@ interface Props {
 export function OptionCard({ letter, text, selected, onSelect }: Props) {
   return (
     <Card
-      className={cn('p-0', selected && 'bg-primary/10 ring-2 ring-primary')}
+      className={cn('p-0 text-[length:inherit]', selected && 'bg-primary/10 ring-2 ring-primary')}
     >
       <button
         type="button"

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import {
   PROFILE_NAME,
   openHome,
+  orderedQuestions,
   readAttempts,
   seedAndOpenHome,
   seedAttempt,
@@ -51,6 +52,8 @@ test('continuar opens saved question', async ({ page }) => {
   await page.getByRole('link', { name: 'Continuar simulado' }).click()
 
   await expect(page).toHaveURL('/attempt/seeded-attempt')
+  await expect(page.getByText('5 de 10', { exact: true })).toBeVisible()
+  await expect(page.getByTestId('stem')).toHaveText(orderedQuestions[4].stem)
 })
 
 test('placeholders read Em breve', async ({ page }) => {
@@ -125,6 +128,7 @@ test('discard and start replaces in-progress attempt', async ({ page }) => {
     .click()
 
   await expect(page).toHaveURL(/\/attempt\/(?!seeded-attempt$).+/)
+  await expect(page.getByText('1 de 40', { exact: true })).toBeVisible()
   const attempts = await readAttempts(page)
   expect(attempts).toHaveLength(1)
   expect(attempts[0].id).not.toBe('seeded-attempt')
@@ -142,6 +146,8 @@ test('mini size dialog starts a 10 question mini', async ({ page }) => {
   await dialog.getByRole('button', { name: '10 questões' }).click()
 
   await expect(page).toHaveURL(/\/attempt\/.+/)
+  await expect(page.getByText('1 de 10', { exact: true })).toBeVisible()
+  await expect(page.getByLabel('Tempo restante')).toHaveCount(0)
   const attempts = await readAttempts(page)
   expect(attempts).toHaveLength(1)
   expect(attempts[0].mode).toBe('mini')

@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import Home from '@/screens/Home'
+import Question from '@/screens/Question'
 
 // Placeholder for `results`/`study` screens and for the exam screens until they are built.
 function ComingSoon() {
@@ -15,7 +16,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/attempt/:id" element={<ComingSoon />} />
+        <Route path="/attempt/:id" element={<Question />} />
         <Route path="/attempt/:id/grid" element={<ComingSoon />} />
         <Route path="/result/:id" element={<ComingSoon />} />
         <Route path="/em-breve/:section" element={<ComingSoon />} />
