@@ -12,7 +12,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Status**: Approved
 **Approved**: 2026-12-09 - user: "aprovado, pode começar pela foundation"
 **Build**: `npm run build; npm run lint`
-**Run unit**: `npx vitest run src/lib/format.test.ts src/lib/sourceLine.test.ts src/db/applyAttemptStats.test.ts src/db/finishAttempt.test.ts src/db/mistakes.test.ts src/screens/Result.test.tsx src/components/MiniResult.test.tsx src/screens/Review.test.tsx src/screens/Mistakes.test.tsx src/screens/MistakesSession.test.tsx --reporter=verbose`
+**Run unit**: `npx vitest run src/lib/format.test.ts src/lib/sourceLine.test.ts src/db/applyAttemptStats.test.ts src/db/finishAttempt.test.ts src/db/mistakes.test.ts src/screens/Result.test.tsx src/components/MiniResult.test.tsx src/screens/Review.test.tsx src/screens/Mistakes.test.tsx src/screens/MistakesSession.test.tsx src/screens/Home.test.tsx src/services/homeSummary.test.ts --reporter=verbose`
 
 Prerequisites: `foundation`, `engine` and `take-exam` are executed. This slice calls the engine's `scoreFull`, `scorePercent`, `assembleMistakes`, `materialize` and `nextStats`, take-exam's Dexie `db` (`src/db/db.ts`), its finish step (EXAM-42) and its in-progress check-and-discard function (EXAM-15). All screens use shadcn/ui components (AD-004); all visible text is pt-BR.
 
