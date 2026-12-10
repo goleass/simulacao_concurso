@@ -99,6 +99,7 @@ Full and mini exams tell her the grade, but not how to drill a weak subject or w
 8. IF there is no pending draft THEN the system SHALL show "Nenhum rascunho para revisar." and keep "Exportar decisões" available when `reviews` has rows. <!-- STD-20 -->
 9. WHEN she taps "Exportar decisões" THEN the system SHALL download `reviews-YYYY-MM-DD.json` containing `exported_at` and every row of `reviews`. <!-- STD-21 -->
 10. IF `reviews` is empty THEN the system SHALL disable "Exportar decisões". <!-- STD-22 -->
+11. The system SHALL treat a draft whose latest review is `problem` as pending when its `updated_at` is on or after the date of that review (the same day counts); an `approve` review keeps the "later than" rule of criterion 2. <!-- STD-39 -->
 
 **Independent Test**: Add one draft to a sample file, approve it in the app, export, and open the file: one review with `decision: "approve"` and the draft's id.
 
@@ -211,6 +212,7 @@ Full and mini exams tell her the grade, but not how to drill a weak subject or w
 | STD-36 | P2: Performance | - | Pending |
 | STD-37 | P2: Performance | - | Pending |
 | STD-38 | Edge cases | - | Pending |
+| STD-39 | P1: Draft review | - | Pending |
 
 **Coverage:** 38 total, 0 mapped to tasks, 38 unmapped (tasks not written yet)
 

@@ -480,6 +480,9 @@ Proof: run unit | ✓ STD-37 grades line replaced without full attempts
 **C38** - `stats` rows of questions missing from the bank change no Performance figure (STD-38, Edge 1)
 Proof: run unit | ✓ STD-38 stats of removed questions ignored
 
+**C39** - A draft whose latest review is `problem` is pending again when `updated_at` is on or after the review date; an `approve` needs a later `updated_at` (STD-39, AC 11)
+Proof: run unit | ✓ STD-39 a problem review returns the draft on the same day, an approve does not
+
 ---
 
 ## Handoff

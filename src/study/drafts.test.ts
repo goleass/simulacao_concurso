@@ -29,6 +29,29 @@ describe('pendingDrafts', () => {
     expect(ids(pendingDrafts(bank, reviews))).toEqual(['none', 'older'])
   })
 
+  it('STD-39 a problem review returns the draft on the same day, an approve does not', () => {
+    const bank = [
+      draft('flagged-same', '2026-12-10'),
+      draft('flagged-before', '2026-12-09'),
+      draft('flagged-after', '2026-12-11'),
+      draft('approved-same', '2026-12-10'),
+      draft('approved-after', '2026-12-11'),
+    ]
+    const reviews = [
+      review('flagged-same', '2026-12-10', 'problem'),
+      review('flagged-before', '2026-12-10', 'problem'),
+      review('flagged-after', '2026-12-10', 'problem'),
+      review('approved-same', '2026-12-10', 'approve'),
+      review('approved-after', '2026-12-10', 'approve'),
+    ]
+    expect(ids(pendingDrafts(bank, reviews))).toEqual(['flagged-same', 'flagged-after', 'approved-after'])
+  })
+
+  it('STD-39 a time-stamped problem review also returns the draft on its day', () => {
+    const reviews = [review('a', '2026-12-10T18:30:00.000Z', 'problem')]
+    expect(ids(pendingDrafts([draft('a', '2026-12-10')], reviews))).toEqual(['a'])
+  })
+
   it('STD-14 a draft with a review dated after its update is not pending', () => {
     expect(pendingDrafts([draft('a', '2026-12-01')], [review('a', '2026-12-02', 'problem')])).toEqual([])
   })
