@@ -249,6 +249,56 @@ describe('assemble', () => {
     expect(items.map((i) => byId(i.question_id).status)).not.toContain('draft')
     expect(items.map((i) => byId(i.question_id).status)).not.toContain('voided')
     for (const item of items) expect([...item.option_order].sort()).toEqual([0, 1, 2, 3])
+    // priority and last-seen rules hold for mini: never seen, then mistakes, then oldest seen
+    const subjectOf = (id: string) => bank.find((q) => q.id === id)!.subject
+    const pickedIn = (list: typeof items, subject: SubjectId) =>
+      list.map((i) => i.question_id).filter((id) => subjectOf(id) === subject)
+    const priorityStats = Object.fromEntries(
+      [
+        // portuguese (2 of 4 families): -0 never seen, -1 mistakes, -2 oldest, -3 recent
+        ['portuguese-1-0', { in_mistakes: true, last_seen_at: 5 }],
+        ['portuguese-2-0', { last_seen_at: 10 }],
+        ['portuguese-2-1', { last_seen_at: 11 }],
+        ['portuguese-3-0', { last_seen_at: 1000 }],
+        ['portuguese-3-1', { last_seen_at: 1001 }],
+        // municipal (2 of 4): mistakes family and the oldest one win
+        ['municipal_law_montenegro-0-0', { last_seen_at: 30 }],
+        ['municipal_law_montenegro-0-1', { last_seen_at: 31 }],
+        ['municipal_law_montenegro-1-0', { last_seen_at: 20 }],
+        ['municipal_law_montenegro-1-1', { last_seen_at: 21 }],
+        ['municipal_law_montenegro-2-0', { in_mistakes: true, last_seen_at: 900 }],
+        ['municipal_law_montenegro-3-0', { last_seen_at: 40 }],
+        ['municipal_law_montenegro-3-1', { last_seen_at: 41 }],
+        // logical reasoning (1 of 3): a mistake beats an older seen family
+        ['logical_reasoning-0-0', { last_seen_at: 1 }],
+        ['logical_reasoning-0-1', { last_seen_at: 2 }],
+        ['logical_reasoning-1-0', { in_mistakes: true, last_seen_at: 500 }],
+        ['logical_reasoning-2-0', { last_seen_at: 3 }],
+        ['logical_reasoning-2-1', { last_seen_at: 4 }],
+      ].map(([id, o]) => [id as string, makeStats(id as string, o as object)]),
+    )
+    const prioritized = assembleMini(
+      montenegro,
+      20,
+      bank,
+      priorityStats,
+      settings,
+      seededRng(9),
+    ).items
+    const portuguese = pickedIn(prioritized, 'portuguese')
+    // portuguese-0 never seen and portuguese-1 in mistakes; portuguese-1-0 is its last seen member
+    expect(portuguese.map((id) => id.split('-').slice(0, 2).join('-')).sort()).toEqual([
+      'portuguese-0',
+      'portuguese-1',
+    ])
+    expect(portuguese).not.toContain('portuguese-1-0')
+    expect(
+      pickedIn(prioritized, 'municipal_law_montenegro')
+        .map((id) => id.slice(0, -2))
+        .sort(),
+    ).toEqual(['municipal_law_montenegro-1', 'municipal_law_montenegro-2'])
+    expect(pickedIn(prioritized, 'logical_reasoning')).toEqual(['logical_reasoning-1-1'])
+
     // shortage reported like the full exam: 1 municipal family but 2 allotted
     const sparse = bankWith({
       portuguese: 4,
@@ -312,6 +362,30 @@ describe('practice and mistakes', () => {
     )
     expect(few).toHaveLength(0)
     expect(assemblePractice('computing', null, bank, {}, settings, seededRng(3))).toHaveLength(8)
+
+    // family and priority rules: 15 two-member families, 10 slots
+    const members = (n: number) => [0, 1].map((m) => `pf${n}-${m}`)
+    const families = Array.from({ length: 15 }, (_, n) =>
+      members(n).map((id) => makeQuestion({ id, family: `pf${n}`, topic: 'topic_p' })),
+    ).flat()
+    const stats = Object.fromEntries(
+      [
+        // pf5-pf7 in mistakes, pf8-pf14 seen with growing last_seen_at (pf8, pf9 oldest)
+        ...[5, 6, 7].map((n) => [`pf${n}-0`, { in_mistakes: true, last_seen_at: 500 + n }]),
+        ...[8, 9, 10, 11, 12, 13, 14].map((n) => [`pf${n}-0`, { last_seen_at: n }]),
+      ].map(([id, o]) => [id as string, makeStats(id as string, o as object)]),
+    )
+    const picked = idsOf(
+      assemblePractice('portuguese', 'topic_p', families, stats, settings, seededRng(7)),
+    )
+    // never seen (pf0-pf4), then mistakes (pf5-pf7), then the two oldest (pf8, pf9)
+    expect(picked.map((id) => id.split('-')[0]).sort()).toEqual(
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `pf${n}`).sort(),
+    )
+    // a seen family never returns its last seen member
+    for (const id of picked.filter((id) => Number(id.slice(2).split('-')[0]) >= 5)) {
+      expect(id.endsWith('-1')).toBe(true)
+    }
   })
 
   it('ENG-35 mistakes returns in-mistakes questions one per family', () => {

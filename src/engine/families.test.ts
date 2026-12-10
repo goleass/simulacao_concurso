@@ -71,6 +71,32 @@ describe('families', () => {
       expect(ids(pickFamilies(bank, stats, 3, seededRng(seed))).slice(2)).toEqual(['m1'])
     }
     expect([...firstNever].sort()).toEqual(['n1', 'n2'])
+
+    // family level: the band comes from the seen members, the pick from the not-latest ones
+    const families = [
+      makeQuestion({ id: 'n1', family: 'N' }),
+      // B: mistake on a non-latest member -> mistakes band; b2 is latest seen, so b1 is picked
+      makeQuestion({ id: 'b1', family: 'B' }),
+      makeQuestion({ id: 'b2', family: 'B' }),
+      // O: one seen member, one never seen -> not never-seen; oldest band at last_seen 20
+      makeQuestion({ id: 'o1', family: 'O' }),
+      makeQuestion({ id: 'o2', family: 'O' }),
+      makeQuestion({ id: 'x1', family: 'X' }),
+    ]
+    const familyStats: StatsMap = {
+      b1: makeStats('b1', { in_mistakes: true, last_seen_at: 10 }),
+      b2: makeStats('b2', { last_seen_at: 900 }),
+      o1: makeStats('o1', { last_seen_at: 20 }),
+      x1: makeStats('x1', { last_seen_at: 30 }),
+    }
+    for (const seed of seeds) {
+      expect(ids(pickFamilies(families, familyStats, 4, seededRng(seed)))).toEqual([
+        'n1',
+        'b1',
+        'o2',
+        'x1',
+      ])
+    }
   })
 
   it('ENG-07 all-seen families still fill from the oldest-seen band', () => {
