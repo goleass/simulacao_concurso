@@ -368,9 +368,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `tests/unit/e2e-fixture.test.ts` has `describe("e2e fixture")` with `has one full Montenegro exam of eligible families per component`, `has a passage group, a locked question and a two-member family` and `has 2 drafts and 1 voided question`, each item parsed by the schemas
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 3 new tests pass
+- [x] `tests/unit/e2e-fixture.test.ts` has `describe("e2e fixture")` with `has one full Montenegro exam of eligible families per component`, `has a passage group, a locked question and a two-member family` and `has 2 drafts and 1 voided question`, each item parsed by the schemas
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 3 new tests pass
 
 **Tests**: unit
 **Gate**: quick

@@ -1,0 +1,1194 @@
+[
+  {
+    "id": "e2e-pt-1",
+    "family": "e2e-pt-1",
+    "subject": "portuguese",
+    "topic": "reading_comprehension",
+    "format": "multiple_choice",
+    "passage_id": "e2e-passage-1",
+    "stem": "Questão de teste e2e-pt-1: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-pt-1",
+      "Alternativa B da questão e2e-pt-1",
+      "Alternativa C da questão e2e-pt-1",
+      "Alternativa D da questão e2e-pt-1"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-pt-2",
+    "family": "e2e-pt-2",
+    "subject": "portuguese",
+    "topic": "text_genres",
+    "format": "multiple_choice",
+    "passage_id": "e2e-passage-1",
+    "stem": "Questão de teste e2e-pt-2: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-pt-2",
+      "Alternativa B da questão e2e-pt-2",
+      "Alternativa C da questão e2e-pt-2",
+      "Alternativa D da questão e2e-pt-2"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-pt-3",
+    "family": "e2e-pt-3",
+    "subject": "portuguese",
+    "topic": "cohesion_coherence",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-pt-3: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-pt-3",
+      "Alternativa B da questão e2e-pt-3",
+      "Alternativa C da questão e2e-pt-3",
+      "Alternativa D da questão e2e-pt-3"
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Resposta correta: D. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-pt-4",
+    "family": "e2e-pt-4",
+    "subject": "portuguese",
+    "topic": "semantics",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-pt-4: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-pt-4",
+      "Alternativa B da questão e2e-pt-4",
+      "Alternativa C da questão e2e-pt-4",
+      "Alternativa D da questão e2e-pt-4"
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Resposta correta: A. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-pt-5",
+    "family": "e2e-pt-5",
+    "subject": "portuguese",
+    "topic": "spelling_accentuation",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-pt-5: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-pt-5",
+      "Alternativa B da questão e2e-pt-5",
+      "Alternativa C da questão e2e-pt-5",
+      "Alternativa D da questão e2e-pt-5"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-ml-1",
+    "family": "e2e-ml-1",
+    "subject": "municipal_law_montenegro",
+    "topic": "organic_law",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-ml-1: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-ml-1",
+      "Alternativa B da questão e2e-ml-1",
+      "Alternativa C da questão e2e-ml-1",
+      "Alternativa D da questão e2e-ml-1"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-ml-2",
+    "family": "e2e-ml-2",
+    "subject": "municipal_law_montenegro",
+    "topic": "lc_2635_1990",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-ml-2: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-ml-2",
+      "Alternativa B da questão e2e-ml-2",
+      "Alternativa C da questão e2e-ml-2",
+      "Alternativa D da questão e2e-ml-2"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-ml-3",
+    "family": "e2e-ml-3",
+    "subject": "municipal_law_montenegro",
+    "topic": "lc_6228_2015",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-ml-3: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-ml-3",
+      "Alternativa B da questão e2e-ml-3",
+      "Alternativa C da questão e2e-ml-3",
+      "Alternativa D da questão e2e-ml-3"
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Resposta correta: D. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-ml-4",
+    "family": "e2e-ml-4",
+    "subject": "municipal_law_montenegro",
+    "topic": "lc_7533_2026",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-ml-4: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-ml-4",
+      "Alternativa B da questão e2e-ml-4",
+      "Alternativa C da questão e2e-ml-4",
+      "Alternativa D da questão e2e-ml-4"
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Resposta correta: A. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-ml-5",
+    "family": "e2e-ml-5",
+    "subject": "municipal_law_montenegro",
+    "topic": "organic_law",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-ml-5: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-ml-5",
+      "Alternativa B da questão e2e-ml-5",
+      "Alternativa C da questão e2e-ml-5",
+      "Alternativa D da questão e2e-ml-5"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sl-1",
+    "family": "e2e-sl-1",
+    "subject": "specific_law",
+    "topic": "federal_constitution",
+    "format": "statements",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sl-1: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Apenas I.",
+      "Apenas II.",
+      "Apenas I e II.",
+      "I, II e III."
+    ],
+    "answer": 1,
+    "lock_options": true,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sl-2",
+    "family": "e2e-sl-2",
+    "subject": "specific_law",
+    "topic": "rs_constitution",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sl-2: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sl-2",
+      "Alternativa B da questão e2e-sl-2",
+      "Alternativa C da questão e2e-sl-2",
+      "Alternativa D da questão e2e-sl-2"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sl-3",
+    "family": "e2e-sl-3",
+    "subject": "specific_law",
+    "topic": "eca",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sl-3: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sl-3",
+      "Alternativa B da questão e2e-sl-3",
+      "Alternativa C da questão e2e-sl-3",
+      "Alternativa D da questão e2e-sl-3"
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Resposta correta: D. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sl-4",
+    "family": "e2e-sl-4",
+    "subject": "specific_law",
+    "topic": "elderly_statute",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sl-4: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sl-4",
+      "Alternativa B da questão e2e-sl-4",
+      "Alternativa C da questão e2e-sl-4",
+      "Alternativa D da questão e2e-sl-4"
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Resposta correta: A. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sl-5",
+    "family": "e2e-sl-5",
+    "subject": "specific_law",
+    "topic": "disability_statute",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sl-5: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sl-5",
+      "Alternativa B da questão e2e-sl-5",
+      "Alternativa C da questão e2e-sl-5",
+      "Alternativa D da questão e2e-sl-5"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sl-6",
+    "family": "e2e-sl-6",
+    "subject": "specific_law",
+    "topic": "racial_equality_statutes",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sl-6: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sl-6",
+      "Alternativa B da questão e2e-sl-6",
+      "Alternativa C da questão e2e-sl-6",
+      "Alternativa D da questão e2e-sl-6"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sl-7",
+    "family": "e2e-sl-7",
+    "subject": "specific_law",
+    "topic": "maria_da_penha",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sl-7: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sl-7",
+      "Alternativa B da questão e2e-sl-7",
+      "Alternativa C da questão e2e-sl-7",
+      "Alternativa D da questão e2e-sl-7"
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Resposta correta: D. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sl-8",
+    "family": "e2e-sl-8",
+    "subject": "specific_law",
+    "topic": "decree_rs_48598",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sl-8: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sl-8",
+      "Alternativa B da questão e2e-sl-8",
+      "Alternativa C da questão e2e-sl-8",
+      "Alternativa D da questão e2e-sl-8"
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Resposta correta: A. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sl-9",
+    "family": "e2e-sl-9",
+    "subject": "specific_law",
+    "topic": "crimes_against_administration",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sl-9: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sl-9",
+      "Alternativa B da questão e2e-sl-9",
+      "Alternativa C da questão e2e-sl-9",
+      "Alternativa D da questão e2e-sl-9"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sl-10",
+    "family": "e2e-sl-10",
+    "subject": "specific_law",
+    "topic": "administrative_improbity",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sl-10: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sl-10",
+      "Alternativa B da questão e2e-sl-10",
+      "Alternativa C da questão e2e-sl-10",
+      "Alternativa D da questão e2e-sl-10"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-co-1",
+    "family": "e2e-co-1",
+    "subject": "computing",
+    "topic": "windows",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-co-1: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-co-1",
+      "Alternativa B da questão e2e-co-1",
+      "Alternativa C da questão e2e-co-1",
+      "Alternativa D da questão e2e-co-1"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-co-2",
+    "family": "e2e-co-2",
+    "subject": "computing",
+    "topic": "word_processor",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-co-2: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-co-2",
+      "Alternativa B da questão e2e-co-2",
+      "Alternativa C da questão e2e-co-2",
+      "Alternativa D da questão e2e-co-2"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-co-3",
+    "family": "e2e-co-3",
+    "subject": "computing",
+    "topic": "spreadsheet",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-co-3: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-co-3",
+      "Alternativa B da questão e2e-co-3",
+      "Alternativa C da questão e2e-co-3",
+      "Alternativa D da questão e2e-co-3"
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Resposta correta: D. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-co-4",
+    "family": "e2e-co-4",
+    "subject": "computing",
+    "topic": "presentation",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-co-4: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-co-4",
+      "Alternativa B da questão e2e-co-4",
+      "Alternativa C da questão e2e-co-4",
+      "Alternativa D da questão e2e-co-4"
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Resposta correta: A. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-co-5",
+    "family": "e2e-co-5",
+    "subject": "computing",
+    "topic": "email",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-co-5: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-co-5",
+      "Alternativa B da questão e2e-co-5",
+      "Alternativa C da questão e2e-co-5",
+      "Alternativa D da questão e2e-co-5"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-lr-1",
+    "family": "e2e-lr-1",
+    "subject": "logical_reasoning",
+    "topic": "propositions_connectives",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-lr-1: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-lr-1",
+      "Alternativa B da questão e2e-lr-1",
+      "Alternativa C da questão e2e-lr-1",
+      "Alternativa D da questão e2e-lr-1"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-lr-2",
+    "family": "e2e-lr-2",
+    "subject": "logical_reasoning",
+    "topic": "truth_tables",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-lr-2: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-lr-2",
+      "Alternativa B da questão e2e-lr-2",
+      "Alternativa C da questão e2e-lr-2",
+      "Alternativa D da questão e2e-lr-2"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-lr-3",
+    "family": "e2e-lr-3",
+    "subject": "logical_reasoning",
+    "topic": "equivalences_de_morgan",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-lr-3: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-lr-3",
+      "Alternativa B da questão e2e-lr-3",
+      "Alternativa C da questão e2e-lr-3",
+      "Alternativa D da questão e2e-lr-3"
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Resposta correta: D. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-lr-4",
+    "family": "e2e-lr-4",
+    "subject": "logical_reasoning",
+    "topic": "quantifiers",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-lr-4: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-lr-4",
+      "Alternativa B da questão e2e-lr-4",
+      "Alternativa C da questão e2e-lr-4",
+      "Alternativa D da questão e2e-lr-4"
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Resposta correta: A. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-lr-5",
+    "family": "e2e-lr-5",
+    "subject": "logical_reasoning",
+    "topic": "arguments",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-lr-5: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-lr-5",
+      "Alternativa B da questão e2e-lr-5",
+      "Alternativa C da questão e2e-lr-5",
+      "Alternativa D da questão e2e-lr-5"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sk-1",
+    "family": "e2e-sk-1",
+    "subject": "specific_knowledge",
+    "topic": "pnae",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sk-1: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sk-1",
+      "Alternativa B da questão e2e-sk-1",
+      "Alternativa C da questão e2e-sk-1",
+      "Alternativa D da questão e2e-sk-1"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "official",
+      "board": "FUNDATEC",
+      "year": 2026,
+      "answer_key": "final"
+    },
+    "status": "official",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sk-2",
+    "family": "e2e-sk-2",
+    "subject": "specific_knowledge",
+    "topic": "food_guides",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sk-2: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sk-2",
+      "Alternativa B da questão e2e-sk-2",
+      "Alternativa C da questão e2e-sk-2",
+      "Alternativa D da questão e2e-sk-2"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sk-2-v1",
+    "family": "e2e-sk-2",
+    "subject": "specific_knowledge",
+    "topic": "food_guides",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sk-2-v1: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sk-2-v1",
+      "Alternativa B da questão e2e-sk-2-v1",
+      "Alternativa C da questão e2e-sk-2-v1",
+      "Alternativa D da questão e2e-sk-2-v1"
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Resposta correta: D. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "variation",
+      "of": "e2e-sk-2"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sk-3",
+    "family": "e2e-sk-3",
+    "subject": "specific_knowledge",
+    "topic": "pnan_plansan_sisvan",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sk-3: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sk-3",
+      "Alternativa B da questão e2e-sk-3",
+      "Alternativa C da questão e2e-sk-3",
+      "Alternativa D da questão e2e-sk-3"
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Resposta correta: D. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sk-4",
+    "family": "e2e-sk-4",
+    "subject": "specific_knowledge",
+    "topic": "health_programs",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sk-4: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sk-4",
+      "Alternativa B da questão e2e-sk-4",
+      "Alternativa C da questão e2e-sk-4",
+      "Alternativa D da questão e2e-sk-4"
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Resposta correta: A. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sk-5",
+    "family": "e2e-sk-5",
+    "subject": "specific_knowledge",
+    "topic": "nutrients_dris",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sk-5: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sk-5",
+      "Alternativa B da questão e2e-sk-5",
+      "Alternativa C da questão e2e-sk-5",
+      "Alternativa D da questão e2e-sk-5"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sk-6",
+    "family": "e2e-sk-6",
+    "subject": "specific_knowledge",
+    "topic": "life_cycles",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sk-6: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sk-6",
+      "Alternativa B da questão e2e-sk-6",
+      "Alternativa C da questão e2e-sk-6",
+      "Alternativa D da questão e2e-sk-6"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sk-7",
+    "family": "e2e-sk-7",
+    "subject": "specific_knowledge",
+    "topic": "nutritional_assessment",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sk-7: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sk-7",
+      "Alternativa B da questão e2e-sk-7",
+      "Alternativa C da questão e2e-sk-7",
+      "Alternativa D da questão e2e-sk-7"
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Resposta correta: D. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sk-8",
+    "family": "e2e-sk-8",
+    "subject": "specific_knowledge",
+    "topic": "diet_therapy",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sk-8: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sk-8",
+      "Alternativa B da questão e2e-sk-8",
+      "Alternativa C da questão e2e-sk-8",
+      "Alternativa D da questão e2e-sk-8"
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Resposta correta: A. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sk-9",
+    "family": "e2e-sk-9",
+    "subject": "specific_knowledge",
+    "topic": "food_safety_regulation",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sk-9: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sk-9",
+      "Alternativa B da questão e2e-sk-9",
+      "Alternativa C da questão e2e-sk-9",
+      "Alternativa D da questão e2e-sk-9"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-sk-10",
+    "family": "e2e-sk-10",
+    "subject": "specific_knowledge",
+    "topic": "microbiology_foodborne_disease",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-sk-10: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-sk-10",
+      "Alternativa B da questão e2e-sk-10",
+      "Alternativa C da questão e2e-sk-10",
+      "Alternativa D da questão e2e-sk-10"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-draft-1",
+    "family": "e2e-draft-1",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-draft-1: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-draft-1",
+      "Alternativa B da questão e2e-draft-1",
+      "Alternativa C da questão e2e-draft-1",
+      "Alternativa D da questão e2e-draft-1"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-draft-2",
+    "family": "e2e-draft-2",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-draft-2: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-draft-2",
+      "Alternativa B da questão e2e-draft-2",
+      "Alternativa C da questão e2e-draft-2",
+      "Alternativa D da questão e2e-draft-2"
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Resposta correta: C. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "e2e-voided-1",
+    "family": "e2e-voided-1",
+    "subject": "computing",
+    "topic": "email",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Questão de teste e2e-voided-1: qual é a alternativa correta?",
+    "image": null,
+    "options": [
+      "Alternativa A da questão e2e-voided-1",
+      "Alternativa B da questão e2e-voided-1",
+      "Alternativa C da questão e2e-voided-1",
+      "Alternativa D da questão e2e-voided-1"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Resposta correta: B. Questão fixa usada nos testes de ponta a ponta.",
+    "references": [
+      "Material de teste"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "voided",
+    "updated_at": "2026-12-09"
+  }
+]
