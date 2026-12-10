@@ -572,8 +572,8 @@ Proof: run unit | ✓ importBackup > keeps records for unknown questions
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batches 1–2 returned (T1–T13, af7eecb); batch 3 (Phase 3, T14–T18) worker started 2026-12-10
-**Walked:** none
+**Dispatched:** batches 1–3 returned (HEAD 5efac84); Verifier dispatched 2026-12-10 (no capture cited, no screens sub-agent)
+**Walked:** e2e-mode build on `vite preview --outDir dist-e2e --port 4180`, 390x844, real service worker (unregister/clear first). Settings: Home → "Configurações": perfil, tema (Sistema/Claro/Escuro), fonte A−/A+ (persist after reload), "Usar só questões oficiais", Backup (Exportar/Importar), "Apagar histórico" (dialog Cancelar/Apagar). Backup: export downloads `simulado-backup-<date>.json`; "Apagar histórico" → Home empty states, theme kept; import → "Importar substitui todo o histórico atual pelo do arquivo. Continuar?" → toast "Backup importado"; `{"format_version": 2}` → "Arquivo de backup inválido. Nada foi alterado." Offline: one online load, `setOffline(true)`, reload Home, run a mini exam to "Resultado do mini-simulado", deep links `/result/<id>` and `/settings` render. Update prompt: build v1, mini exam at 3 de 10, rebuild with changed stem, `registration.update()` → card "Nova versão disponível" with "Atualizar"/"Agora não"; Atualizar reloads on the same attempt at 3 de 10. Install metas present (theme-color #16a34a, apple-touch-icon). Only console errors: MCP-channel websocket failures while offline. No deploy, no remote.
 
 ---
 
