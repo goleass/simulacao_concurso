@@ -184,7 +184,7 @@ export default function Home() {
       </div>
 
       <nav className="flex flex-col">
-        <Link to="/em-breve/performance" className="flex min-h-12 items-center underline">
+        <Link to="/performance" className="flex min-h-12 items-center underline">
           Desempenho
         </Link>
         <Link to="/review" className="flex min-h-12 items-center underline">

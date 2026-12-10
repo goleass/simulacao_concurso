@@ -56,20 +56,6 @@ test('continuar opens saved question', async ({ page }) => {
   await expect(page.getByTestId('stem')).toHaveText(orderedQuestions[4].stem)
 })
 
-test('placeholders read Em breve', async ({ page }) => {
-  await openHome(page)
-  const targets = [
-    { role: 'link', name: 'Desempenho', path: '/em-breve/performance' },
-  ] as const
-  for (const { role, name, path } of targets) {
-    await page.getByRole(role, { name }).click()
-    await expect(page).toHaveURL(path)
-    await expect(page.getByRole('heading', { name: 'Em breve' })).toBeVisible()
-    await page.goBack()
-    await expect(page.getByRole('heading', { name: PROFILE_NAME })).toBeVisible()
-  }
-})
-
 test('shortage notice lists warnings before question 1', async ({ page }) => {
   await openHome(page)
   // only one fixture question is official, so every subject falls short

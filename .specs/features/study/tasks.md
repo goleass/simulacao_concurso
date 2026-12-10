@@ -353,10 +353,10 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] E2E test `STD-30 …` passes
-- [ ] Playwright MCP: Home → Treino (2 answers) → Desempenho shows the subject percent, no console errors
-- [ ] Gate check passes: `npx vitest run && npx playwright test e2e/practice.spec.ts e2e/draft-review.spec.ts e2e/performance.spec.ts`
-- [ ] Test count: ≥ 1 new e2e test passes
+- [x] E2E test `STD-30 …` passes
+- [x] Playwright MCP: Home → Treino (2 answers) → Desempenho shows the subject percent, no console errors
+- [x] Gate check passes: `npx vitest run && npx playwright test e2e/practice.spec.ts e2e/draft-review.spec.ts e2e/performance.spec.ts`
+- [x] Test count: ≥ 1 new e2e test passes
 
 **Tests**: e2e
 **Gate**: full
