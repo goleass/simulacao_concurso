@@ -227,9 +227,9 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/services/homeSummary.test.ts` has `homeSummary > no finished full attempt gives empty last grade`, `homeSummary > last grade formats 52.25 as 52,25 de 80 with status`, `homeSummary > no finished attempt gives no weakest subject`, `homeSummary > weakest subject is lowest percentage with ties by profile order`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 4 tests pass (no silent deletions)
+- [x] `src/services/homeSummary.test.ts` has `homeSummary > no finished full attempt gives empty last grade`, `homeSummary > last grade formats 52.25 as 52,25 de 80 with status`, `homeSummary > no finished attempt gives no weakest subject`, `homeSummary > weakest subject is lowest percentage with ties by profile order`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 4 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
