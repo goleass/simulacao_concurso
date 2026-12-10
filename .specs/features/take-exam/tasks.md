@@ -346,9 +346,9 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/components/OptionCard.test.tsx` has `OptionCard > shows letter and markdown text`, `OptionCard > selected state is announced`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 2 tests pass (no silent deletions)
+- [x] `src/components/OptionCard.test.tsx` has `OptionCard > shows letter and markdown text`, `OptionCard > selected state is announced`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 2 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
