@@ -186,6 +186,17 @@ The exam flows work, but the app cannot yet be installed on her phone, does not 
 
 ---
 
+## Added after verification
+
+Appended by the fixer for the Verifier's findings; the criteria above are unchanged.
+
+- IF IndexedDB is unavailable THEN Configurações SHALL show the defaults and the POL-37 warning instead of a blank screen, and a failed start on Home SHALL show "Não foi possível iniciar o simulado. Tente novamente." and keep the start buttons enabled. <!-- POL-40 -->
+- The new version prompt SHALL NOT cover the Question screen's bottom navigation. <!-- POL-41 -->
+- The system SHALL import a backup file that starts with a byte order mark or whose `exported_at` carries a UTC offset. <!-- POL-42 -->
+- IF every question of an attempt is absent from the bank THEN the review screen SHALL show "As questões deste simulado não estão mais no banco de questões." and a "Voltar ao resultado" button. <!-- POL-43 -->
+
+---
+
 ## Implicit-requirement sweep
 
 | Dimension | Resolution |
@@ -245,6 +256,10 @@ The exam flows work, but the app cannot yet be installed on her phone, does not 
 | POL-37 | Edge cases | Tasks | Pending |
 | POL-38 | Edge cases | Tasks | Pending |
 | POL-39 | Edge cases | Tasks | Pending |
+| POL-40 | Added after verification | Verify | Pending |
+| POL-41 | Added after verification | Verify | Pending |
+| POL-42 | Added after verification | Verify | Pending |
+| POL-43 | Added after verification | Verify | Pending |
 
 **Coverage:** 39 total, 0 mapped to tasks, 39 unmapped (tasks not written yet)
 

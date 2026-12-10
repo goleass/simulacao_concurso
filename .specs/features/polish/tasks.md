@@ -12,7 +12,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Status**: Approved
 **Approved**: 2026-12-09 - user: "aprovado, pode começar pela foundation"
 **Build**: `npm run build; npm run lint`
-**Run unit**: `npx vitest run src/db/settings.test.ts src/db/clearHistory.test.ts src/db/assemblyOptions.test.ts src/app src/screens/Settings.test.tsx src/screens/settings src/backup src/components/StorageWarning.test.tsx src/components/UpdatePrompt.test.tsx scripts/vercel-config.test.ts --reporter=verbose`
+**Run unit**: `npx vitest run src/db/settings.test.ts src/db/clearHistory.test.ts src/db/assemblyOptions.test.ts src/app src/screens/Settings.test.tsx src/screens/Review.test.tsx src/screens/settings src/backup src/components/StorageWarning.test.tsx src/components/UpdatePrompt.test.tsx scripts/vercel-config.test.ts --reporter=verbose`
 
 **Preconditions**: `foundation` and `take-exam` are executed: the Dexie schema with `attempts`, `stats`, `reviews`, `settings` (row key `app`: `active_profile_id`, `theme`, `font_size`, `official_only`) exists in `src/db/db.ts`; the Question screen reads `settings.font_size`; Vitest, Playwright and shadcn/ui are configured. `results` and `study` may or may not be executed; nothing here depends on them.
 
@@ -462,9 +462,11 @@ Proof: run unit | ✓ Settings > confirms profile change and discards attempt
 
 **C5** - With "Usar só questões oficiais" on, an assembled attempt contains only `status: "official"` questions (POL-05, AC 5)
 Proof: run unit | ✓ getAssemblyOptions > official only excludes reviewed questions
+Proof: run unit | ✓ getAssemblyOptions > official only reaches practice and mistakes assemblies
 
 **C6** - "A+"/"A−" move `settings.font_size` one step within 14, 16, 18, 20, 22 px (POL-06, AC 6)
-Proof: run unit | ✓ settings > steps font size within bounds
+Proof: run unit | ✓ Settings > A+ and A− move the stored font size one step
+Proof: `npx playwright test e2e/question.spec.ts -g "resize stem passage and options within 14 to 22"`
 
 **C7** - At 22 px "A+" is disabled and at 14 px "A−" is disabled (POL-07, AC 7)
 Proof: run unit | ✓ Settings > disables font buttons at the bounds
@@ -479,28 +481,30 @@ Proof: run unit | ✓ settings > returns defaults when no row exists
 Proof: run unit | ✓ ClearHistorySection > asks for confirmation with exact text
 
 **C11** - Confirming deletes every record in `attempts`, `stats`, `reviews` and keeps `settings` (POL-11, AC 2)
-Proof: run unit | ✓ clearHistory > empties history tables and keeps settings
+Proof: run unit | ✓ ClearHistorySection > Apagar empties the history tables and keeps settings
 
 **C12** - "Cancelar" leaves every table unchanged (POL-12, AC 3)
 Proof: run unit | ✓ ClearHistorySection > cancel keeps every table
 
 **C13** - Export produces `simulado-backup-YYYY-MM-DD.json` with `format_version` 1, `exported_at`, `app_version` and every record of the three tables (POL-13, AC 1)
-Proof: run unit | ✓ exportBackup > includes every record and metadata
+Proof: run unit | ✓ BackupSection > exports a dated file with every record
 
 **C14** - A valid file asks "Importar substitui todo o histórico atual pelo do arquivo. Continuar?" with "Importar" and "Cancelar" (POL-14, AC 2)
 Proof: run unit | ✓ BackupSection > asks before replacing history
 
 **C15** - Confirming the import replaces the three tables in one transaction and shows "Backup importado" (POL-15, AC 3)
-Proof: run unit | ✓ importBackup > replaces history tables
+Proof: run unit | ✓ BackupSection > confirming the import replaces history and shows Backup importado
 
 **C16** - Export then import yields records deep-equal to the exported ones (POL-16, AC 4)
 Proof: run unit | ✓ importBackup > round trip restores deep-equal records
 
 **C17** - Non-JSON, schema-failing or `format_version` ≠ 1 files show "Arquivo de backup inválido. Nada foi alterado." and change nothing (POL-17, AC 5)
-Proof: run unit | ✓ parseBackup > rejects invalid files without touching tables
+Proof: run unit | ✓ BackupSection > invalid file (not JSON) shows the error and changes nothing
+Proof: run unit | ✓ BackupSection > invalid file (format_version 2) shows the error and changes nothing
+Proof: run unit | ✓ BackupSection > invalid file (a wrong shape) shows the error and changes nothing
 
 **C18** - A failing import transaction rolls back every table and shows "Não foi possível importar o backup. Nada foi alterado." (POL-18, AC 6)
-Proof: run unit | ✓ importBackup > rolls back on transaction failure
+Proof: run unit | ✓ BackupSection > failed import shows the error and keeps previous records
 
 **C19** - Theme "Escuro" puts the `dark` class on `<html>` (POL-19, AC 1)
 Proof: run unit | ✓ applyTheme > dark adds the dark class
@@ -513,6 +517,7 @@ Proof: run unit | ✓ applyTheme > system follows live OS changes
 
 **C22** - Every foreground/background token pair reaches 4.5:1 in both palettes (POL-22, AC 4)
 Proof: run unit | ✓ palette > every token pair reaches 4.5 contrast in both themes
+Proof: run unit | ✓ palette > screens and components use palette tokens, not light-only colours
 
 **C23** - The manifest has `lang` "pt-BR", `name` "Simulados Nutri", `short_name` "Simulados", `display` "standalone", `start_url` "/", icons 192 and 512 and a maskable one (POL-23, AC 1)
 Proof: `npx playwright test e2e/pwa.spec.ts -g "manifest has pt-BR install fields"`
@@ -531,12 +536,15 @@ Proof: `npx playwright test e2e/pwa.spec.ts -g "install metas present"`
 
 **C28** - A waiting service worker shows "Nova versão disponível" with "Atualizar" and "Agora não" (POL-28, AC 1)
 Proof: run unit | ✓ UpdatePrompt > shows prompt when an update is waiting
+Proof: `npx playwright test e2e/update.spec.ts -g "waiting worker raises the prompt above the question navigation"`
 
 **C29** - "Atualizar" calls `updateServiceWorker(true)` (activate and reload) (POL-29, AC 2)
 Proof: run unit | ✓ UpdatePrompt > update activates and reloads
+Proof: `npx playwright test e2e/update.spec.ts -g "Atualizar activates the new worker and reloads into the same attempt"`
 
 **C30** - "Agora não" hides the prompt and does not update (POL-30, AC 3)
 Proof: run unit | ✓ UpdatePrompt > dismiss hides prompt without updating
+Proof: `npx playwright test e2e/update.spec.ts -g "Agora não hides the prompt and keeps the old version running"`
 
 **C31** - Reloading during a full exam returns to the same question, answers and remaining time (±2 s) (POL-31, AC 4)
 Proof: `npx playwright test e2e/update.spec.ts -g "reload keeps attempt"`
@@ -557,13 +565,30 @@ Proof: walk - `git log` shows no deploy commit, `git remote -v` shows no remote 
 Proof: run unit | ✓ Settings > single profile is shown selected
 
 **C37** - With IndexedDB unavailable, Home shows "Não foi possível salvar dados neste navegador. O histórico não será guardado." and stays usable (POL-37, edge)
-Proof: run unit | ✓ StorageWarning > shows warning when IndexedDB fails
+Proof: run unit | ✓ StorageWarning > Home stays usable with the warning when storage fails
 
 **C38** - Export with empty tables yields a valid backup with empty arrays (POL-38, edge)
 Proof: run unit | ✓ exportBackup > empty tables give empty arrays
 
 **C39** - Import keeps records whose `question_id` is absent from the bank (POL-39, edge)
 Proof: run unit | ✓ importBackup > keeps records for unknown questions
+Proof: run unit | ✓ Review > POL-39 shows a message and a way back when every question is absent from the bank
+
+**C40** - With IndexedDB unavailable, Configurações shows the defaults (first profile, "Sistema", 16 px) and the storage warning instead of a blank screen, and the controls still respond (POL-40, added by the fixer)
+Proof: run unit | ✓ StorageWarning > Settings shows the defaults and the warning when storage fails
+Proof: run unit | ✓ useTheme > follows the OS when storage is unavailable
+
+**C41** - With IndexedDB unavailable, tapping "Simulado completo" on Home shows "Não foi possível iniciar o simulado. Tente novamente." and keeps the start buttons enabled (POL-40, added by the fixer)
+Proof: run unit | ✓ StorageWarning > Home shows an error and keeps the buttons usable when starting fails
+
+**C42** - The new version prompt sits above the Question screen's bottom navigation without covering "Próxima" (POL-41, added by the fixer)
+Proof: `npx playwright test e2e/update.spec.ts -g "waiting worker raises the prompt above the question navigation"`
+
+**C43** - A backup saved with a byte order mark, or with an `exported_at` that carries a UTC offset, imports (POL-42, added by the fixer)
+Proof: run unit | ✓ parseBackup > accepts a file with a byte order mark and a UTC offset in exported_at
+
+**C44** - Opening the review of an attempt whose questions are all absent from the bank shows "As questões deste simulado não estão mais no banco de questões." and a "Voltar ao resultado" button that works (POL-43, added by the fixer)
+Proof: run unit | ✓ Review > POL-39 shows a message and a way back when every question is absent from the bank
 
 ---
 
@@ -571,7 +596,7 @@ Proof: run unit | ✓ importBackup > keeps records for unknown questions
 
 The feature's live state, written as it happens - a compaction gives no warning.
 
-**Settled mid-build:** none
+**Settled mid-build:** Verifier findings F1-F7 fixed by the fixer without a user decision: dark palette uses new `success`/`correct`/`wrong` tokens (light `muted-foreground` darkened to oklch 0.5 for 4.5:1); Home/Settings/Performance/theme catch a failing IndexedDB (POL-40); update prompt moved to `bottom-20` above the Question nav (POL-41); `parseBackup` strips a BOM and `exported_at` accepts a UTC offset (POL-42), other fields stay strict; review of an all-absent attempt shows a pt-BR message (POL-43); profile-change dialog keeps the spec's literal "simulado" wording; update prompt proven by a real waiting worker in `e2e/update.spec.ts` (second local server serving a byte-different `sw.js`)
 **Dispatched:** batches 1–3 returned (HEAD 5efac84); Verifier dispatched 2026-12-10 (no capture cited, no screens sub-agent)
 **Walked:** e2e-mode build on `vite preview --outDir dist-e2e --port 4180`, 390x844, real service worker (unregister/clear first). Settings: Home → "Configurações": perfil, tema (Sistema/Claro/Escuro), fonte A−/A+ (persist after reload), "Usar só questões oficiais", Backup (Exportar/Importar), "Apagar histórico" (dialog Cancelar/Apagar). Backup: export downloads `simulado-backup-<date>.json`; "Apagar histórico" → Home empty states, theme kept; import → "Importar substitui todo o histórico atual pelo do arquivo. Continuar?" → toast "Backup importado"; `{"format_version": 2}` → "Arquivo de backup inválido. Nada foi alterado." Offline: one online load, `setOffline(true)`, reload Home, run a mini exam to "Resultado do mini-simulado", deep links `/result/<id>` and `/settings` render. Update prompt: build v1, mini exam at 3 de 10, rebuild with changed stem, `registration.update()` → card "Nova versão disponível" with "Atualizar"/"Agora não"; Atualizar reloads on the same attempt at 3 de 10. Install metas present (theme-color #16a34a, apple-touch-icon). Only console errors: MCP-channel websocket failures while offline. No deploy, no remote.
 
