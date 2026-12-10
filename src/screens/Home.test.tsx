@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { db, type Attempt } from '@/db/db'
 import Home from './Home'
@@ -104,5 +104,40 @@ describe('Home', () => {
       'href',
       '/attempt/old',
     )
+  })
+
+  it('shows the practice label and resumes at the practice route', async () => {
+    await db.attempts.clear()
+    await db.attempts.add({ ...inProgress, id: 'pr', mode: 'practice' })
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    )
+
+    const card = await screen.findByRole('region', { name: 'Continuar treino' })
+    expect(card).toHaveTextContent('Treino')
+    expect(card).toHaveTextContent('1 de 2 respondidas')
+    expect(within(card).getByRole('link', { name: 'Continuar treino' })).toHaveAttribute(
+      'href',
+      '/practice/pr',
+    )
+  })
+
+  it('opens the practice setup from the Treino button', async () => {
+    await db.attempts.clear()
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/practice" element={<p>Configurar treino</p>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    await user.click(await screen.findByRole('button', { name: 'Treino' }))
+
+    expect(await screen.findByText('Configurar treino')).toBeInTheDocument()
   })
 })

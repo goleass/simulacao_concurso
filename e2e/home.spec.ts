@@ -59,7 +59,6 @@ test('continuar opens saved question', async ({ page }) => {
 test('placeholders read Em breve', async ({ page }) => {
   await openHome(page)
   const targets = [
-    { role: 'button', name: 'Treino', path: '/em-breve/practice' },
     { role: 'link', name: 'Desempenho', path: '/em-breve/performance' },
     { role: 'link', name: 'Revisão de rascunhos', path: '/em-breve/draft-review' },
   ] as const

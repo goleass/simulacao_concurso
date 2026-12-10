@@ -149,10 +149,10 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] E2E tests `STD-06 …`, `STD-10 …`, `STD-11 …`, `STD-12 …` pass
-- [ ] Playwright MCP: Home → Treino → session → reload resumes the same question, no console errors
-- [ ] Gate check passes: `npx vitest run && npx playwright test e2e/practice.spec.ts e2e/draft-review.spec.ts e2e/performance.spec.ts` (draft-review and performance specs may not exist yet; run what exists)
-- [ ] Test count: ≥ 4 new e2e tests pass
+- [x] E2E tests `STD-06 …`, `STD-10 …`, `STD-11 …`, `STD-12 …` pass
+- [x] Playwright MCP: Home → Treino → session → reload resumes the same question, no console errors
+- [x] Gate check passes: `npx vitest run && npx playwright test e2e/practice.spec.ts e2e/draft-review.spec.ts e2e/performance.spec.ts` (draft-review and performance specs may not exist yet; run what exists)
+- [x] Test count: ≥ 4 new e2e tests pass
 
 **Tests**: e2e
 **Gate**: full

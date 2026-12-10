@@ -26,11 +26,19 @@ const MODE_LABEL = {
   full: 'Simulado completo',
   mini: 'Mini-simulado',
   mistakes: 'Refazer erros',
+  practice: 'Treino',
 } as const
 
 /** The screen that resumes an in-progress attempt. */
 const resumePath = (attempt: Attempt) =>
-  attempt.mode === 'mistakes' ? `/mistakes/${attempt.id}` : `/attempt/${attempt.id}`
+  attempt.mode === 'mistakes'
+    ? `/mistakes/${attempt.id}`
+    : attempt.mode === 'practice'
+      ? `/practice/${attempt.id}`
+      : `/attempt/${attempt.id}`
+
+const resumeLabel = (attempt: Attempt) =>
+  attempt.mode === 'practice' ? 'Continuar treino' : 'Continuar simulado'
 
 const loadHome = async (): Promise<HomeData> => {
   const [settings, attempts] = await Promise.all([db.settings.get('app'), db.attempts.toArray()])
@@ -122,7 +130,7 @@ export default function Home() {
       </header>
 
       {inProgress && (
-        <Card aria-label="Continuar simulado" role="region">
+        <Card aria-label={resumeLabel(inProgress)} role="region">
           <CardHeader>
             <CardTitle>{MODE_LABEL[inProgress.mode as keyof typeof MODE_LABEL]}</CardTitle>
           </CardHeader>
@@ -133,7 +141,7 @@ export default function Home() {
             </p>
             {data.remaining !== null && <p>Tempo restante: {formatCountdown(data.remaining)}</p>}
             <Button asChild className="h-12">
-              <Link to={resumePath(inProgress)}>Continuar simulado</Link>
+              <Link to={resumePath(inProgress)}>{resumeLabel(inProgress)}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -167,7 +175,7 @@ export default function Home() {
         <Button className="h-12" disabled={busy} onClick={() => choose('mini')}>
           Mini-simulado
         </Button>
-        <Button variant="secondary" className="h-12" onClick={() => navigate('/em-breve/practice')}>
+        <Button variant="secondary" className="h-12" onClick={() => navigate('/practice')}>
           Treino
         </Button>
         <Button variant="secondary" className="h-12" onClick={() => navigate('/mistakes')}>
