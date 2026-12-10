@@ -5,11 +5,15 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  build: mode === 'e2e' ? { outDir: 'dist-e2e' } : {},
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
-      '@bank': path.resolve(import.meta.dirname, './data'),
+      '@bank': path.resolve(
+        import.meta.dirname,
+        mode === 'e2e' ? './e2e/fixtures/data' : './data',
+      ),
     },
   },
   plugins: [
@@ -35,4 +39,4 @@ export default defineConfig({
       },
     }),
   ],
-})
+}))

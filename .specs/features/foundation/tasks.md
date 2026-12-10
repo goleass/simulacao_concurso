@@ -347,9 +347,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `tests/dist/e2e-mode.test.ts` has `describe("dist")` with `e2e mode bundles the fixture bank instead of data` (builds `--mode e2e` into a temp outDir with a temporary fixture question; its id is in the bundle and no `samples.json` id is) and `production build bundles nothing from e2e/fixtures`
-- [ ] Gate check passes: `npm run build && npx vitest run tests/dist --reporter=verbose`
-- [ ] Test count: 2 new dist tests pass
+- [x] `tests/dist/e2e-mode.test.ts` has `describe("dist")` with `e2e mode bundles the fixture bank instead of data` (builds `--mode e2e` into a temp outDir with a temporary fixture question; its id is in the bundle and no `samples.json` id is) and `production build bundles nothing from e2e/fixtures`
+- [x] Gate check passes: `npm run build && npx vitest run tests/dist --reporter=verbose`
+- [x] Test count: 2 new dist tests pass
 
 **Tests**: integration
 **Gate**: full
