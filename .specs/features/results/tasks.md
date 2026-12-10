@@ -266,10 +266,10 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `src/screens/Mistakes.test.tsx` asserts: count and per-subject counts; empty state text and disabled button; starting creates a mistakes attempt with up to 10 notebook questions only; ineligible notebook entries excluded; with an attempt in progress the dialog shows "Descartar o simulado em andamento?" and nothing starts until confirmed
-- [ ] Playwright MCP: open the notebook at 390×844 with and without entries, check snapshots, no console errors, pt-BR text
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 5 tests pass in `src/screens/Mistakes.test.tsx`
+- [x] `src/screens/Mistakes.test.tsx` asserts: count and per-subject counts; empty state text and disabled button; starting creates a mistakes attempt with up to 10 notebook questions only; ineligible notebook entries excluded; with an attempt in progress the dialog shows "Descartar o simulado em andamento?" and nothing starts until confirmed
+- [x] Playwright MCP: open the notebook at 390×844 with and without entries, check snapshots, no console errors, pt-BR text
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 5 tests pass in `src/screens/Mistakes.test.tsx`
 
 **Tests**: component
 **Gate**: quick

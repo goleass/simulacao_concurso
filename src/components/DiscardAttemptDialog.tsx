@@ -13,14 +13,15 @@ interface Props {
   open: boolean
   onOpenChange: (open: boolean) => void
   onConfirm: () => void
+  title?: string
 }
 
-export function DiscardAttemptDialog({ open, onOpenChange, onConfirm }: Props) {
+export function DiscardAttemptDialog({ open, onOpenChange, onConfirm, title = 'Simulado em andamento' }: Props) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Simulado em andamento</AlertDialogTitle>
+          <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>
             Você tem um simulado em andamento. Começar outro vai descartá-lo.
           </AlertDialogDescription>
