@@ -85,9 +85,9 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Unit tests (fake-indexeddb) named `STD-02 …`, `STD-03 …`, `STD-04 …`, `STD-05 …`, `STD-07 …`, `STD-10 …`, `STD-12 …` pass, one per AC
-- [ ] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
-- [ ] Test count: ≥ 7 new tests pass (no silent deletions)
+- [x] Unit tests (fake-indexeddb) named `STD-02 …`, `STD-03 …`, `STD-04 …`, `STD-05 …`, `STD-07 …`, `STD-10 …`, `STD-12 …` pass, one per AC
+- [x] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
+- [x] Test count: ≥ 7 new tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick

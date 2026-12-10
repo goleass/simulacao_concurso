@@ -4,11 +4,13 @@ import type { Question } from '../schemas/question'
 import type { Attempt } from './db'
 
 /**
- * The items that count for score and stats: a `mistakes` attempt counts only answered items
- * (she skipped the rest by ending early); every other mode counts all of them.
+ * The items that count for score and stats: a `mistakes` or `practice` attempt counts only answered
+ * items (she skipped the rest by ending early); every other mode counts all of them.
  */
 export const countedItems = (attempt: Attempt) =>
-  attempt.mode === 'mistakes' ? attempt.items.filter((i) => i.response !== null) : attempt.items
+  attempt.mode === 'mistakes' || attempt.mode === 'practice'
+    ? attempt.items.filter((i) => i.response !== null)
+    : attempt.items
 
 /**
  * New `stats` rows for the counted items of a finished attempt. A `mistakes` attempt counts only
