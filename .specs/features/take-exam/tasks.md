@@ -206,10 +206,10 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/services/finishAttempt.test.ts` has `finishAttempt > stores result finished_at and remaining_s`, `finishAttempt > finishing twice stores one result`, `finishAttempt > finishes expired attempt with remaining_s 0`, `finishAttempt > finishes mini attempt with result`
-- [ ] Two concurrent calls (`Promise.all`) leave one `finished_at` and one `result`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 4 tests pass (no silent deletions)
+- [x] `src/services/finishAttempt.test.ts` has `finishAttempt > stores result finished_at and remaining_s`, `finishAttempt > finishing twice stores one result`, `finishAttempt > finishes expired attempt with remaining_s 0`, `finishAttempt > finishes mini attempt with result`
+- [x] Two concurrent calls (`Promise.all`) leave one `finished_at` and one `result`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 4 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
