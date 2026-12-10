@@ -15,4 +15,10 @@ describe('repo', () => {
     expect(readdirSync('exams/_raw')).toHaveLength(16)
     expect(existsSync('docs/_raw')).toBe(false)
   })
+
+  it('shadcn is initialised', () => {
+    expect(existsSync('components.json')).toBe(true)
+    expect(existsSync('src/components/ui/button.tsx')).toBe(true)
+    expect(readFileSync('src/lib/utils.ts', 'utf8')).toMatch(/export (\{ cn \}|function cn)/)
+  })
 })

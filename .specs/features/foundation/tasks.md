@@ -178,10 +178,10 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `src/App.test.tsx` has `describe("App")` with `renders the Começar button`
-- [ ] `tests/unit/repo.test.ts` adds `shadcn is initialised` (`components.json`, `src/components/ui/button.tsx`, `cn` exported from `src/lib/utils.ts`)
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 4 tests pass
+- [x] `src/App.test.tsx` has `describe("App")` with `renders the Começar button`
+- [x] `tests/unit/repo.test.ts` adds `shadcn is initialised` (`components.json`, `src/components/ui/button.tsx`, `cn` exported from `src/lib/utils.ts`)
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 4 tests pass
 
 **Tests**: unit
 **Gate**: quick
