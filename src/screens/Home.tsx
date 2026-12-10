@@ -41,6 +41,8 @@ const resumePath = (attempt: Attempt) =>
 const resumeLabel = (attempt: Attempt) =>
   attempt.mode === 'practice' ? 'Continuar treino' : 'Continuar simulado'
 
+const START_FAILED_ERROR = 'Não foi possível iniciar o simulado. Tente novamente.'
+
 const loadHome = async (): Promise<HomeData> => {
   const [settings, attempts] = await Promise.all([db.settings.get('app'), db.attempts.toArray()])
   const profile = profiles.find((p) => p.id === settings?.active_profile_id) ?? profiles[0]
@@ -107,14 +109,20 @@ export default function Home() {
   const start = async (mode: 'full' | 'mini', size?: 10 | 20) => {
     setBusy(true)
     setError(null)
-    const result = await startAttempt(mode, size, { replaceInProgress: inProgress !== null })
-    if ('error' in result) {
-      setError(result.error)
-      setData(await loadHome())
+    try {
+      const result = await startAttempt(mode, size, { replaceInProgress: inProgress !== null })
+      if ('error' in result) {
+        setError(result.error)
+        setData(await loadHome())
+        setBusy(false)
+        return
+      }
+      navigate(`/attempt/${result.id}`)
+    } catch {
+      // storage unavailable: keep Home and its buttons usable
+      setError(START_FAILED_ERROR)
       setBusy(false)
-      return
     }
-    navigate(`/attempt/${result.id}`)
   }
 
   const choose = (mode: 'full' | 'mini') => {

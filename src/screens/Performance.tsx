@@ -44,11 +44,17 @@ export default function Performance() {
 
   useEffect(() => {
     let cancelled = false
-    Promise.all([db.settings.get('app'), db.stats.toArray(), db.attempts.toArray()]).then(
-      ([settings, stats, attempts]) => {
-        if (!cancelled) setData({ stats, attempts, profileId: settings?.active_profile_id ?? '' })
-      },
-    )
+    Promise.all([db.settings.get('app'), db.stats.toArray(), db.attempts.toArray()])
+      .then(([settings, stats, attempts]): Data => ({
+        stats,
+        attempts,
+        profileId: settings?.active_profile_id ?? '',
+      }))
+      // storage unavailable: show the screen with no history
+      .catch((): Data => ({ stats: [], attempts: [], profileId: '' }))
+      .then((loaded) => {
+        if (!cancelled) setData(loaded)
+      })
     return () => {
       cancelled = true
     }

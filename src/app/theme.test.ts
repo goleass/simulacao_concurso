@@ -1,5 +1,5 @@
 import { renderHook, waitFor } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { db } from '../db/db'
 import { updateSettings } from '../db/settings'
 import { applyTheme, useTheme } from './theme'
@@ -86,5 +86,13 @@ describe('useTheme', () => {
     await updateSettings({ theme: 'dark' })
     renderHook(() => useTheme())
     await waitFor(() => expect(isDark()).toBe(true))
+  })
+
+  it('follows the OS when storage is unavailable', async () => {
+    mockOs(true)
+    vi.spyOn(db.settings, 'get').mockRejectedValue(new Error('IndexedDB is unavailable'))
+    renderHook(() => useTheme())
+    await waitFor(() => expect(isDark()).toBe(true))
+    vi.restoreAllMocks()
   })
 })

@@ -27,7 +27,8 @@ import { discardInProgress, getInProgress } from '@/db/attempts'
 import { db, type Settings as StoredSettings } from '@/db/db'
 import { BackupSection } from '@/screens/settings/BackupSection'
 import { ClearHistorySection } from '@/screens/settings/ClearHistorySection'
-import { FONT_SIZES, getSettings, stepFontSize, updateSettings } from '@/db/settings'
+import { StorageWarning } from '@/components/StorageWarning'
+import { FONT_SIZES, defaults, getSettings, stepFontSize, updateSettings } from '@/db/settings'
 
 const THEMES: { value: StoredSettings['theme']; label: string }[] = [
   { value: 'system', label: 'Sistema' },
@@ -41,9 +42,12 @@ export default function Settings() {
 
   useEffect(() => {
     let cancelled = false
-    getSettings().then((loaded) => {
-      if (!cancelled) setSettings(loaded)
-    })
+    getSettings()
+      // storage unavailable: show the defaults (StorageWarning explains why)
+      .catch(defaults)
+      .then((loaded) => {
+        if (!cancelled) setSettings(loaded)
+      })
     return () => {
       cancelled = true
     }
@@ -52,7 +56,12 @@ export default function Settings() {
   if (!settings) return null
 
   const change = async (patch: Partial<Omit<StoredSettings, 'key'>>) => {
-    setSettings(await updateSettings(patch))
+    try {
+      setSettings(await updateSettings(patch))
+    } catch {
+      // storage unavailable: keep the choice for this session only
+      setSettings({ ...settings, ...patch })
+    }
   }
   const pickProfile = async (id: string) => {
     if (id === settings.active_profile_id) return
@@ -86,6 +95,8 @@ export default function Settings() {
           Início
         </Link>
       </header>
+
+      <StorageWarning />
 
       <section className="flex flex-col gap-2">
         <Label htmlFor="profile">Perfil de prova</Label>

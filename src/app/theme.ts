@@ -32,9 +32,13 @@ export const applyTheme = (theme: Theme): void => {
 export const useTheme = (): void => {
   useEffect(() => {
     let cancelled = false
-    getSettings().then((settings) => {
-      if (!cancelled) applyTheme(settings.theme)
-    })
+    getSettings()
+      .then((settings) => settings.theme)
+      // storage unavailable: follow the OS
+      .catch((): Theme => 'system')
+      .then((theme) => {
+        if (!cancelled) applyTheme(theme)
+      })
     return () => {
       cancelled = true
     }

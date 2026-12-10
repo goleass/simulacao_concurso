@@ -5,7 +5,7 @@ export const FONT_SIZES = [14, 16, 18, 20, 22] as const
 
 const DEFAULT_FONT_SIZE = 16
 
-const defaults = (): Settings => ({
+export const defaults = (): Settings => ({
   key: 'app',
   active_profile_id: profiles[0].id,
   theme: 'system',

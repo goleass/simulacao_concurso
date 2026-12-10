@@ -82,6 +82,13 @@ beforeEach(async () => {
 })
 
 describe('Performance', () => {
+  it('POL-37 shows the empty message when storage is unavailable', async () => {
+    vi.spyOn(db.settings, 'get').mockRejectedValue(new Error('IndexedDB is unavailable'))
+    open()
+    expect(await screen.findByText('Ainda não há dados. Faça um treino ou simulado.')).toBeInTheDocument()
+    vi.restoreAllMocks()
+  })
+
   it('STD-35 empty performance message', async () => {
     open()
     expect(await screen.findByText('Ainda não há dados. Faça um treino ou simulado.')).toBeInTheDocument()
