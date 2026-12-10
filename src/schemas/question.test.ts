@@ -113,6 +113,11 @@ describe('question schema', () => {
     expect(ok({ ...valid, explanation: '' })).toBe(false)
     expect(ok({ ...valid, subject: 'history' })).toBe(false)
     expect(ok({ ...valid, passage_id: 'p1', image: 'img/a.png' })).toBe(true)
+    for (const bad of ['2026-13-45', '2026-02-30', '2026-00-10']) {
+      expect(ok({ ...valid, updated_at: bad }), bad).toBe(false)
+    }
+    expect(ok({ ...valid, updated_at: '2028-02-29' })).toBe(true)
+    expect(ok({ ...valid, image: '' })).toBe(false)
   })
 
   it('rejects a malformed updated_at', () => {
