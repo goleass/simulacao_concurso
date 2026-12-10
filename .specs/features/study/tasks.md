@@ -487,8 +487,8 @@ Proof: run unit | ✓ STD-38 stats of removed questions ignored
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (T1–T9) returned at 65a50c4; batch 2 (Phases 3–4, T10–T14) worker started 2026-12-10
-**Walked:** none
+**Dispatched:** batches 1–2 returned (HEAD 04e4278); Verifier dispatched 2026-12-10 (no capture cited, no screens sub-agent)
+**Walked:** e2e-mode build (`npm run build -- --mode e2e`, `vite preview --outDir dist-e2e --port 4180`, stale service worker unregistered), 390x844. Treino: Home → "Treino" → radio "Informática" → "Começar" → `/practice/<id>` "1 de 5" → answer shows "Errada (sua resposta)"/"Correta", "Incorreta", explanation, "Referências" → "Próxima" → "Encerrar" → summary → "Início". Revisão: Home → "Revisão de rascunhos" `/review` "4 rascunhos pendentes | 0 decisões salvas", "Exportar decisões" disabled → "Aprovar" → "Tem problema" dialog (Confirmar disabled while empty) → counters "2 rascunhos pendentes | 2 decisões salvas" → export downloads `reviews-<date>.json`. Desempenho: Home → "Desempenho" `/performance`; empty DB shows "Ainda não há dados. Faça um treino ou simulado."; with seeded stats and two finished full attempts (seed via IndexedDB) shows subject percents, weakest list, per-topic rows and a 2-point chart (42,50 and 55,25 de 80). No console errors; all pt-BR.
 
 ---
 
