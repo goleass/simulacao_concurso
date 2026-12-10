@@ -162,9 +162,9 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `src/db/mistakes.test.ts` asserts: count and per-subject count of eligible notebook questions; a missing id, a draft and a non-official with officialOnly on are excluded
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 4 tests pass in `src/db/mistakes.test.ts`
+- [x] `src/db/mistakes.test.ts` asserts: count and per-subject count of eligible notebook questions; a missing id, a draft and a non-official with officialOnly on are excluded
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 4 tests pass in `src/db/mistakes.test.ts`
 
 **Tests**: integration
 **Gate**: quick
