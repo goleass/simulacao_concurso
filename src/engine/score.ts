@@ -1,6 +1,13 @@
 import type { Profile } from '../schemas/profile'
 import type { Question } from '../schemas/question'
-import type { ComponentScore, FullScore, Item } from './types'
+import type {
+  ComponentScore,
+  FullScore,
+  Item,
+  PercentEntry,
+  PercentScore,
+  SubjectId,
+} from './types'
 
 /** pt-BR number: comma decimal, at most two decimals, at least `minDecimals`. */
 export const formatPoints = (value: number, minDecimals = 0): string => {
@@ -62,5 +69,38 @@ export const scoreFull = (
     status: reasons.length === 0 ? 'approved' : 'eliminated',
     reasons,
     missing,
+  }
+}
+
+const toEntry = (correct: number, total: number): PercentEntry => ({
+  correct,
+  total,
+  percent: total === 0 ? 0 : Math.round((correct / total) * 100),
+})
+
+/** Hit rate per subject and overall; subjects without items are omitted. */
+export const scorePercent = (
+  items: readonly Item[],
+  questions: readonly Question[],
+): PercentScore => {
+  const byId = new Map(questions.map((q) => [q.id, q]))
+  const tally = new Map<SubjectId, { correct: number; total: number }>()
+  let correct = 0
+  for (const item of items) {
+    const question = byId.get(item.question_id)
+    const hit = question !== undefined && isCorrect(item, question)
+    if (hit) correct += 1
+    if (question) {
+      const entry = tally.get(question.subject) ?? { correct: 0, total: 0 }
+      entry.total += 1
+      if (hit) entry.correct += 1
+      tally.set(question.subject, entry)
+    }
+  }
+  return {
+    subjects: Object.fromEntries(
+      [...tally].map(([subject, t]) => [subject, toEntry(t.correct, t.total)]),
+    ),
+    overall: toEntry(correct, items.length),
   }
 }

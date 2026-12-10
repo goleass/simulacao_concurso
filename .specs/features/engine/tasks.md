@@ -331,10 +331,10 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] 7 of 10 across two subjects returns the per-subject and overall percents, no status, no points
-- [ ] A subject without items is absent
-- [ ] Gate check passes: `npx vitest run src/engine --reporter=verbose`
-- [ ] Test count: 2 tests pass (no silent deletions)
+- [x] 7 of 10 across two subjects returns the per-subject and overall percents, no status, no points
+- [x] A subject without items is absent
+- [x] Gate check passes: `npx vitest run src/engine --reporter=verbose`
+- [x] Test count: 2 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Profile } from '../schemas/profile'
 import type { Question } from '../schemas/question'
 import { makeQuestion, montenegro } from './fixtures'
-import { formatPoints, scoreFull } from './score'
+import { formatPoints, scorePercent, scoreFull } from './score'
 import type { Item } from './types'
 
 const bank: Question[] = montenegro.components.flatMap((c) =>
@@ -147,5 +147,50 @@ describe('score', () => {
     }
     const score = scoreFull(strict, exam([1, 5, 10, 5, 5, 10]), bank)
     expect(score.reasons).toEqual(['Língua Portuguesa: 1 acerto, mínimo 2'])
+  })
+})
+
+describe('score percent', () => {
+  const pick = (subject: string, n: number) => bank.filter((q) => q.subject === subject).slice(0, n)
+
+  it('ENG-32 percent per subject and overall', () => {
+    // portuguese: 4 of 5 correct; computing: 3 of 5 correct -> 7 of 10
+    const questions = [...pick('portuguese', 5), ...pick('computing', 5)]
+    const items = questions.map((q, i) =>
+      item(q.id, i % 5 < (q.subject === 'portuguese' ? 4 : 3) ? 0 : null),
+    )
+    const score = scorePercent(items, bank)
+    expect(score).toEqual({
+      subjects: {
+        portuguese: { correct: 4, total: 5, percent: 80 },
+        computing: { correct: 3, total: 5, percent: 60 },
+      },
+      overall: { correct: 7, total: 10, percent: 70 },
+    })
+    expect('status' in score).toBe(false)
+    expect('total' in score).toBe(false)
+    // rounding: 1/3 -> 33, 2/3 -> 67, 1/8 = 12.5 -> 13
+    const third = scorePercent(
+      [item('portuguese-0', 0), item('portuguese-1', 1), item('portuguese-2', 1)],
+      bank,
+    )
+    expect(third.overall.percent).toBe(33)
+    const twoThirds = scorePercent(
+      [item('portuguese-0', 0), item('portuguese-1', 0), item('portuguese-2', 1)],
+      bank,
+    )
+    expect(twoThirds.overall.percent).toBe(67)
+    const eighth = scorePercent(
+      pick('specific_knowledge', 8).map((q, i) => item(q.id, i === 0 ? 0 : null)),
+      bank,
+    )
+    expect(eighth.overall).toEqual({ correct: 1, total: 8, percent: 13 })
+  })
+
+  it('ENG-33 subjects without items are omitted', () => {
+    const score = scorePercent([item('computing-0', 0)], bank)
+    expect(Object.keys(score.subjects)).toEqual(['computing'])
+    expect(score.subjects.portuguese).toBeUndefined()
+    expect('portuguese' in score.subjects).toBe(false)
   })
 })
