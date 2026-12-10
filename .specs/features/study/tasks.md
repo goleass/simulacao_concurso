@@ -489,13 +489,16 @@ Proof: run unit | ✓ STD-40 invalid question exits 1 without writing
 **C41** - `stats` rows only for questions missing from the bank, with no finished full attempt, show "Ainda não há dados. Faça um treino ou simulado." and no "sem dados" rows (STD-41, Edge 1)
 Proof: run unit | ✓ STD-41 stats of removed questions alone show the empty message
 
+**C42** - A draft decided in the review session is not shown again in it even when STD-39 makes it pending (flagged on its `updated_at` day); the next pending draft is shown, and after a reload the flagged draft is pending again (STD-42, AC 12)
+Proof: `npx playwright test e2e/draft-review.spec.ts -g "STD-42"`
+
 ---
 
 ## Handoff
 
 The feature's live state, written as it happens - a compaction gives no warning.
 
-**Settled mid-build:** (user delegated, fixer pass) a `problem`-flagged draft is pending again when `updated_at` is on or after the review date, an `approve` keeps "later than" (STD-39); `apply-reviews` validates every question of every bank file with the question schema before writing, any invalid item (null, answer out of range) exits 1 with nothing written, untouched items never dropped or reformatted (STD-40); the Performance empty message depends on stats of questions that exist in the bank (STD-41); the discard dialog says "treino" for a practice in progress; unused `ComingSoon` route removed; C33 proof moved to `e2e/performance.spec.ts` and C34 to a `Performance.test.tsx` test
+**Settled mid-build:** (user delegated, fixer pass) a draft decided in the review session is not shown again in it, the screen advances to the next pending draft not decided in the session while the counters follow the selector (STD-42, C42, e2e with a fixed clock, no new fixture so fixture counts are unchanged); a `problem`-flagged draft is pending again when `updated_at` is on or after the review date, an `approve` keeps "later than" (STD-39); `apply-reviews` validates every question of every bank file with the question schema before writing, any invalid item (null, answer out of range) exits 1 with nothing written, untouched items never dropped or reformatted (STD-40); the Performance empty message depends on stats of questions that exist in the bank (STD-41); the discard dialog says "treino" for a practice in progress; unused `ComingSoon` route removed; C33 proof moved to `e2e/performance.spec.ts` and C34 to a `Performance.test.tsx` test
 **Dispatched:** batches 1–2 returned (HEAD 04e4278); Verifier dispatched 2026-12-10 (no capture cited, no screens sub-agent)
 **Walked:** e2e-mode build (`npm run build -- --mode e2e`, `vite preview --outDir dist-e2e --port 4180`, stale service worker unregistered), 390x844. Treino: Home → "Treino" → radio "Informática" → "Começar" → `/practice/<id>` "1 de 5" → answer shows "Errada (sua resposta)"/"Correta", "Incorreta", explanation, "Referências" → "Próxima" → "Encerrar" → summary → "Início". Revisão: Home → "Revisão de rascunhos" `/review` "4 rascunhos pendentes | 0 decisões salvas", "Exportar decisões" disabled → "Aprovar" → "Tem problema" dialog (Confirmar disabled while empty) → counters "2 rascunhos pendentes | 2 decisões salvas" → export downloads `reviews-<date>.json`. Desempenho: Home → "Desempenho" `/performance`; empty DB shows "Ainda não há dados. Faça um treino ou simulado."; with seeded stats and two finished full attempts (seed via IndexedDB) shows subject percents, weakest list, per-topic rows and a 2-point chart (42,50 and 55,25 de 80). No console errors; all pt-BR.
 

@@ -49,6 +49,7 @@
 | C39 | `drafts.test.ts` `STD-39 a problem review returns the draft on the same day, an approve does not` | yes - added by the fixer |
 | C40 | `apply-reviews.test.ts` `STD-40 invalid question exits 1 without writing` | yes - added by the fixer (schema error in another file, null item) |
 | C41 | `Performance.test.tsx` `STD-41 stats of removed questions alone show the empty message` | yes - added by the fixer |
+| C42 | `e2e/draft-review.spec.ts` `STD-42 a draft decided in this session is not shown again, even when STD-39 makes it pending` | yes - added by the fixer |
 
 ## Findings
 
