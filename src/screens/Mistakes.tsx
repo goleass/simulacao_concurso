@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { profiles, questions } from '@/data/bank'
 import { getInProgress } from '@/db/attempts'
-import { db } from '@/db/db'
+import { db, type AttemptMode } from '@/db/db'
 import { getNotebook, type Notebook } from '@/db/mistakes'
 import { startAttempt } from '@/services/startAttempt'
 
@@ -16,6 +16,7 @@ export default function Mistakes() {
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [discardOpen, setDiscardOpen] = useState(false)
+  const [discardMode, setDiscardMode] = useState<AttemptMode>()
 
   useEffect(() => {
     let cancelled = false
@@ -49,8 +50,11 @@ export default function Mistakes() {
   }
 
   const choose = async () => {
-    if (await getInProgress()) setDiscardOpen(true)
-    else await start()
+    const inProgress = await getInProgress()
+    if (inProgress) {
+      setDiscardMode(inProgress.mode)
+      setDiscardOpen(true)
+    } else await start()
   }
 
   return (
@@ -92,7 +96,8 @@ export default function Mistakes() {
         open={discardOpen}
         onOpenChange={setDiscardOpen}
         onConfirm={() => void start()}
-        title="Descartar o simulado em andamento?"
+        inProgressMode={discardMode}
+        title={`Descartar o ${discardMode === 'practice' ? 'treino' : 'simulado'} em andamento?`}
       />
     </main>
   )

@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { profiles, topics } from '@/data/bank'
 import { getInProgress } from '@/db/attempts'
-import { db } from '@/db/db'
+import { db, type AttemptMode } from '@/db/db'
 import type { SubjectId } from '@/engine/types'
 import { startPractice } from '@/study/practice'
 
@@ -21,6 +21,7 @@ export default function PracticeSetup() {
   const [empty, setEmpty] = useState(false)
   const [busy, setBusy] = useState(false)
   const [discardOpen, setDiscardOpen] = useState(false)
+  const [discardMode, setDiscardMode] = useState<AttemptMode>()
 
   useEffect(() => {
     let cancelled = false
@@ -57,8 +58,11 @@ export default function PracticeSetup() {
   }
 
   const choose = async () => {
-    if (await getInProgress()) setDiscardOpen(true)
-    else await start()
+    const inProgress = await getInProgress()
+    if (inProgress) {
+      setDiscardMode(inProgress.mode)
+      setDiscardOpen(true)
+    } else await start()
   }
 
   return (
@@ -121,6 +125,7 @@ export default function PracticeSetup() {
         open={discardOpen}
         onOpenChange={setDiscardOpen}
         onConfirm={() => void start()}
+        inProgressMode={discardMode}
       />
     </main>
   )

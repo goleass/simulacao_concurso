@@ -136,6 +136,19 @@ describe('PracticeSetup', () => {
     expect(attempts[0].mode).toBe('practice')
   })
 
+  it('STD-11 the dialog calls a practice in progress a treino', async () => {
+    await db.attempts.add({ ...inProgress, mode: 'practice' })
+    show()
+    await userEvent.click(await screen.findByRole('radio', { name: 'Informática' }))
+
+    await userEvent.click(screen.getByRole('button', { name: 'Começar' }))
+
+    const dialog = await screen.findByRole('alertdialog')
+    expect(dialog).toHaveTextContent('Treino em andamento')
+    expect(dialog).toHaveTextContent('Você tem um treino em andamento. Começar outro vai descartá-lo.')
+    expect(dialog).not.toHaveTextContent('simulado')
+  })
+
   it('STD-11 cancelling keeps the attempt in progress', async () => {
     await db.attempts.add(inProgress)
     show()

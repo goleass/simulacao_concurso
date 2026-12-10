@@ -196,6 +196,7 @@ export default function Home() {
         open={discardOpen}
         onOpenChange={setDiscardOpen}
         onConfirm={confirmDiscard}
+        inProgressMode={inProgress?.mode}
       />
       <MiniSizeDialog open={sizeOpen} onOpenChange={setSizeOpen} onPick={pickSize} />
     </main>

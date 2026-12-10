@@ -19,6 +19,19 @@ describe('DiscardAttemptDialog', () => {
     expect(screen.getByRole('button', { name: 'Cancelar' })).toBeInTheDocument()
   })
 
+  it('names a practice in progress a treino and keeps simulado for the others', () => {
+    const { unmount } = render(
+      <DiscardAttemptDialog open onOpenChange={vi.fn()} onConfirm={vi.fn()} inProgressMode="practice" />,
+    )
+    expect(screen.getByText('Treino em andamento')).toBeInTheDocument()
+    expect(
+      screen.getByText('Você tem um treino em andamento. Começar outro vai descartá-lo.'),
+    ).toBeInTheDocument()
+    unmount()
+    render(<DiscardAttemptDialog open onOpenChange={vi.fn()} onConfirm={vi.fn()} inProgressMode="mini" />)
+    expect(screen.getByText('Simulado em andamento')).toBeInTheDocument()
+  })
+
   it('Cancelar closes without discarding', async () => {
     const onConfirm = vi.fn()
     render(<Harness onConfirm={onConfirm} />)
