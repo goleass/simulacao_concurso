@@ -547,12 +547,16 @@ Proof: run unit | ✓ countdown > remaining equals duration minus elapsed since 
 
 **C21** - Finishing twice (timer and button together) stores one result and one `finished_at` (EXAM-21, Full exam AC 6)
 Proof: run unit | ✓ finishAttempt > finishing twice stores one result
+Proof: `npx playwright test e2e/grid.spec.ts -g "countdown reaching zero on the grid finishes once and opens result"`
+Proof: `npx playwright test e2e/question.spec.ts -g "timer reaching zero opens result"`
 
 **C22** - Opening a finished attempt's question route lands on `/result/:id` (EXAM-22, Full exam AC 8)
 Proof: `npx playwright test e2e/grid.spec.ts -g "finished attempt question route opens result"`
 
 **C23** - An expired in-progress full attempt finishes with `remaining_s` 0 (EXAM-23, Full exam AC 7)
 Proof: run unit | ✓ finishAttempt > finishes expired attempt with remaining_s 0
+Proof: `npx playwright test e2e/home.spec.ts -g "opening the app after expiry finishes the attempt and opens result"`
+Proof: `npx playwright test e2e/grid.spec.ts -g "expired attempt on the grid opens result"`
 
 **C24** - "A+"/"A−" move the font one step within 14–22 px and save `settings.font_size` (EXAM-24, Question AC 11)
 Proof: run unit | ✓ QuestionTopBar > A+ and A− step font within 14 to 22

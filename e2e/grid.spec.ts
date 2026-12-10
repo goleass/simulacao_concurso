@@ -211,3 +211,35 @@ test('mini exam finishes without a countdown', async ({ page }) => {
   expect(attempt.remaining_s).toBe(0)
   expect(attempt.result).not.toBeNull()
 })
+
+const T0 = 1_800_000_000_000
+const FULL = { mode: 'full', started_at: T0, remaining_s: 12600 } as const
+
+test('expired attempt on the grid opens result', async ({ page }) => {
+  await page.clock.install({ time: T0 })
+  await seedAndOpenHome(page, seedAttempt(40, FULL))
+  await page.clock.setSystemTime(T0 + 211 * 60 * 1000)
+
+  await page.goto(`/attempt/${ID}/grid`)
+
+  await expect(page).toHaveURL(`/result/${ID}`)
+  const [attempt] = await readAttempts(page)
+  expect(attempt.finished_at).not.toBeNull()
+  expect(attempt.remaining_s).toBe(0)
+  expect(attempt.result).not.toBeNull()
+})
+
+test('countdown reaching zero on the grid finishes once and opens result', async ({ page }) => {
+  await page.clock.install({ time: T0 })
+  await openGrid(page, seedAttempt(40, FULL))
+  await expect(page.getByRole('heading', { name: 'Grade de questões' })).toBeVisible()
+
+  await page.clock.fastForward((210 * 60 + 2) * 1000)
+
+  await expect(page).toHaveURL(`/result/${ID}`)
+  const attempts = await readAttempts(page)
+  expect(attempts).toHaveLength(1)
+  expect(attempts[0].finished_at).not.toBeNull()
+  expect(attempts[0].remaining_s).toBe(0)
+  expect(attempts[0].result).not.toBeNull()
+})

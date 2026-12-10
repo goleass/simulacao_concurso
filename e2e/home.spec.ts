@@ -153,3 +153,21 @@ test('mini size dialog starts a 10 question mini', async ({ page }) => {
   expect(attempts[0].mode).toBe('mini')
   expect(attempts[0].items).toHaveLength(10)
 })
+
+test('opening the app after expiry finishes the attempt and opens result', async ({ page }) => {
+  const started = 1_800_000_000_000
+  await page.clock.install({ time: started })
+  await seedAndOpenHome(
+    page,
+    seedAttempt(40, { mode: 'full', started_at: started, remaining_s: 12600 }),
+  )
+  await page.clock.setSystemTime(started + 211 * 60 * 1000)
+
+  await page.goto('/')
+
+  await expect(page).toHaveURL('/result/seeded-attempt')
+  const [attempt] = await readAttempts(page)
+  expect(attempt.finished_at).not.toBeNull()
+  expect(attempt.remaining_s).toBe(0)
+  expect(attempt.result).not.toBeNull()
+})

@@ -10,6 +10,7 @@ import { discardInProgress } from '@/db/attempts'
 import { db, type Attempt } from '@/db/db'
 import { formatCountdown, remainingSeconds } from '@/lib/countdown'
 import { lastGrade, weakestSubject, type LastGrade } from '@/services/homeSummary'
+import { finishIfExpired } from '@/services/finishIfExpired'
 import { startAttempt } from '@/services/startAttempt'
 
 interface HomeData {
@@ -19,6 +20,8 @@ interface HomeData {
   remaining: number | null
   grade: LastGrade | null
   weakest: string | null
+  /** Set when the in-progress full attempt ran out of time and was just finished. */
+  expiredId: string | null
 }
 
 const MODE_LABEL = { full: 'Simulado completo', mini: 'Mini-simulado' } as const
@@ -27,6 +30,16 @@ const loadHome = async (): Promise<HomeData> => {
   const [settings, attempts] = await Promise.all([db.settings.get('app'), db.attempts.toArray()])
   const profile = profiles.find((p) => p.id === settings?.active_profile_id) ?? profiles[0]
   const inProgress = attempts.find((a) => a.finished_at === null) ?? null
+  if (inProgress && (await finishIfExpired(inProgress, Date.now()))) {
+    return {
+      profileName: profile.name,
+      inProgress: null,
+      remaining: null,
+      grade: null,
+      weakest: null,
+      expiredId: inProgress.id,
+    }
+  }
   return {
     profileName: profile.name,
     inProgress,
@@ -36,6 +49,7 @@ const loadHome = async (): Promise<HomeData> => {
         : null,
     grade: lastGrade(attempts, profile),
     weakest: weakestSubject(attempts, profile, questions),
+    expiredId: null,
   }
 }
 
@@ -52,12 +66,14 @@ export default function Home() {
   useEffect(() => {
     let cancelled = false
     loadHome().then((loaded) => {
-      if (!cancelled) setData(loaded)
+      if (cancelled) return
+      if (loaded.expiredId) navigate(`/result/${loaded.expiredId}`, { replace: true })
+      else setData(loaded)
     })
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [navigate])
 
   if (!data) return null
   if (notice) {

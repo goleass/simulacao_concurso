@@ -70,8 +70,9 @@ describe('finishAttempt', () => {
     expect(saved.finished_at).toBe(first.finished_at)
     expect(second.finished_at).toBe(first.finished_at)
     expect(later).toEqual(saved)
-    expect([START + 1000, START + 2000]).toContain(saved.finished_at)
-    expect(saved.remaining_s).toBe(12600 - (saved.finished_at! - START) / 1000)
+    // the first transaction wins, so the second call changes nothing
+    expect(saved.finished_at).toBe(START + 1000)
+    expect(saved.remaining_s).toBe(12599)
     expect((saved.result as FullScore).total).toBe(3)
   })
 

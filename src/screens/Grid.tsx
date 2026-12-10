@@ -17,6 +17,7 @@ import { getAttempt, saveCurrentIndex } from '@/db/attempts'
 import type { Attempt } from '@/db/db'
 import { cn } from '@/lib/utils'
 import { finishAttempt } from '@/services/finishAttempt'
+import { finishIfExpired, isExpired } from '@/services/finishIfExpired'
 
 export default function Grid() {
   const { id = '' } = useParams()
@@ -27,15 +28,33 @@ export default function Grid() {
 
   useEffect(() => {
     let cancelled = false
-    getAttempt(id).then((found) => {
+    getAttempt(id).then(async (found) => {
       if (cancelled) return
-      if (found) setAttempt(found)
-      else setMissing(true)
+      if (!found) {
+        setMissing(true)
+        return
+      }
+      if (await finishIfExpired(found, Date.now())) {
+        if (!cancelled) navigate(`/result/${id}`, { replace: true })
+        return
+      }
+      if (!cancelled) setAttempt(found)
     })
     return () => {
       cancelled = true
     }
-  }, [id])
+  }, [id, navigate])
+
+  // The countdown reaching 0 on the grid finishes the attempt; finishAttempt is idempotent.
+  useEffect(() => {
+    if (!attempt || attempt.mode !== 'full') return
+    const timer = setInterval(() => {
+      if (!isExpired(attempt, Date.now())) return
+      clearInterval(timer)
+      void finishAttempt(id, Date.now()).then(() => navigate(`/result/${id}`, { replace: true }))
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [attempt, id, navigate])
 
   if (missing) return <Navigate to="/" replace />
   if (!attempt) return null
