@@ -230,56 +230,56 @@ She needs to sit a mock exam on her phone that behaves like the real FUNDATEC te
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| EXAM-01 | P1: On-device database | Tasks | Pending |
-| EXAM-02 | P1: On-device database | Tasks | Pending |
-| EXAM-03 | P1: On-device database | Tasks | Pending |
-| EXAM-04 | P1: Home | Tasks | Pending |
-| EXAM-05 | P1: Home | Tasks | Pending |
-| EXAM-06 | P1: Single in-progress attempt | Tasks | Pending |
-| EXAM-07 | P1: Single in-progress attempt | Tasks | Pending |
-| EXAM-08 | P1: Home | Tasks | Pending |
-| EXAM-09 | P1: Home | Tasks | Pending |
-| EXAM-10 | P1: Home | Tasks | Pending |
-| EXAM-11 | P1: Home | Tasks | Pending |
-| EXAM-12 | P1: Home | Tasks | Pending |
-| EXAM-13 | P1: Home | Tasks | Pending |
-| EXAM-14 | P1: Single in-progress attempt | Tasks | Pending |
-| EXAM-15 | P1: Single in-progress attempt | Tasks | Pending |
-| EXAM-16 | P1: Full exam | Tasks | Pending |
-| EXAM-17 | P1: Full exam | Tasks | Pending |
-| EXAM-18 | P1: Full exam | Tasks | Pending |
-| EXAM-19 | P1: Full exam | Tasks | Pending |
-| EXAM-20 | P1: Full exam | Tasks | Pending |
-| EXAM-21 | P1: Full exam | Tasks | Pending |
-| EXAM-22 | P1: Full exam | Tasks | Pending |
-| EXAM-23 | P1: Full exam | Tasks | Pending |
-| EXAM-24 | P1: Question screen | Tasks | Pending |
-| EXAM-25 | P1: Question screen | Tasks | Pending |
-| EXAM-26 | P1: Mini exam | Tasks | Pending |
-| EXAM-27 | P1: Question screen | Tasks | Pending |
-| EXAM-28 | P1: Question screen | Tasks | Pending |
-| EXAM-29 | P1: Question screen | Tasks | Pending |
-| EXAM-30 | P1: Question screen | Tasks | Pending |
-| EXAM-31 | P1: Question screen | Tasks | Pending |
-| EXAM-32 | P1: Question screen | Tasks | Pending |
-| EXAM-33 | P1: Question screen | Tasks | Pending |
-| EXAM-34 | P1: Question screen | Tasks | Pending |
-| EXAM-35 | P1: Question screen | Tasks | Pending |
-| EXAM-36 | P1: Question screen | Tasks | Pending |
-| EXAM-37 | P1: Question screen | Tasks | Pending |
-| EXAM-38 | P1: Question screen | Tasks | Pending |
-| EXAM-39 | P1: Grid and finishing | Tasks | Pending |
-| EXAM-40 | P1: Grid and finishing | Tasks | Pending |
-| EXAM-41 | P1: Grid and finishing | Tasks | Pending |
-| EXAM-42 | P1: Grid and finishing | Tasks | Pending |
-| EXAM-43 | P1: Grid and finishing | Tasks | Pending |
-| EXAM-44 | P1: Resume | Tasks | Pending |
-| EXAM-45 | P1: Resume | Tasks | Pending |
-| EXAM-46 | P1: Mini exam | Tasks | Pending |
-| EXAM-47 | P1: Mini exam | Tasks | Pending |
-| EXAM-48 | P1: Mini exam | Tasks | Pending |
-| EXAM-49 | P1: On-device database | Tasks | Pending |
-| EXAM-50 | P1: Grid and finishing | Tasks | Pending |
+| EXAM-01 | P1: On-device database | Tasks | Verified |
+| EXAM-02 | P1: On-device database | Tasks | Verified |
+| EXAM-03 | P1: On-device database | Tasks | Verified |
+| EXAM-04 | P1: Home | Tasks | Verified |
+| EXAM-05 | P1: Home | Tasks | Verified |
+| EXAM-06 | P1: Single in-progress attempt | Tasks | Verified |
+| EXAM-07 | P1: Single in-progress attempt | Tasks | Verified |
+| EXAM-08 | P1: Home | Tasks | Verified |
+| EXAM-09 | P1: Home | Tasks | Verified |
+| EXAM-10 | P1: Home | Tasks | Verified |
+| EXAM-11 | P1: Home | Tasks | Verified |
+| EXAM-12 | P1: Home | Tasks | Verified |
+| EXAM-13 | P1: Home | Tasks | Verified |
+| EXAM-14 | P1: Single in-progress attempt | Tasks | Verified |
+| EXAM-15 | P1: Single in-progress attempt | Tasks | Verified |
+| EXAM-16 | P1: Full exam | Tasks | Verified |
+| EXAM-17 | P1: Full exam | Tasks | Verified |
+| EXAM-18 | P1: Full exam | Tasks | Verified |
+| EXAM-19 | P1: Full exam | Tasks | Verified |
+| EXAM-20 | P1: Full exam | Tasks | Verified |
+| EXAM-21 | P1: Full exam | Tasks | Verified |
+| EXAM-22 | P1: Full exam | Tasks | Verified |
+| EXAM-23 | P1: Full exam | Tasks | Verified |
+| EXAM-24 | P1: Question screen | Tasks | Verified |
+| EXAM-25 | P1: Question screen | Tasks | Verified |
+| EXAM-26 | P1: Mini exam | Tasks | Verified |
+| EXAM-27 | P1: Question screen | Tasks | Verified |
+| EXAM-28 | P1: Question screen | Tasks | Verified |
+| EXAM-29 | P1: Question screen | Tasks | Verified |
+| EXAM-30 | P1: Question screen | Tasks | Verified |
+| EXAM-31 | P1: Question screen | Tasks | Verified |
+| EXAM-32 | P1: Question screen | Tasks | Verified |
+| EXAM-33 | P1: Question screen | Tasks | Verified |
+| EXAM-34 | P1: Question screen | Tasks | Verified |
+| EXAM-35 | P1: Question screen | Tasks | Verified |
+| EXAM-36 | P1: Question screen | Tasks | Verified |
+| EXAM-37 | P1: Question screen | Tasks | Verified |
+| EXAM-38 | P1: Question screen | Tasks | Verified |
+| EXAM-39 | P1: Grid and finishing | Tasks | Verified |
+| EXAM-40 | P1: Grid and finishing | Tasks | Verified |
+| EXAM-41 | P1: Grid and finishing | Tasks | Verified |
+| EXAM-42 | P1: Grid and finishing | Tasks | Verified |
+| EXAM-43 | P1: Grid and finishing | Tasks | Verified |
+| EXAM-44 | P1: Resume | Tasks | Verified |
+| EXAM-45 | P1: Resume | Tasks | Verified |
+| EXAM-46 | P1: Mini exam | Tasks | Verified |
+| EXAM-47 | P1: Mini exam | Tasks | Verified |
+| EXAM-48 | P1: Mini exam | Tasks | Verified |
+| EXAM-49 | P1: On-device database | Tasks | Verified |
+| EXAM-50 | P1: Grid and finishing | Tasks | Verified |
 
 **Coverage:** 48 total, 0 mapped to tasks, 48 unmapped ⚠️ (tasks not written yet)
 

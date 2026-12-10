@@ -56,6 +56,8 @@
 | C46 | `startAttempt.test.ts `creates mini attempt with chosen size`` | no - sizes only; EXAM-17/18 applied to mini not asserted |
 | C47 | `QuestionTopBar.test.tsx `mini mode shows no countdown`` | yes |
 | C48 | `finishAttempt.test.ts `finishes mini attempt with result`` | yes (service) |
+| C49 | `e2e/question.spec.ts `shuffled options store the original index and score correct`` | yes - added by the fixer for EXAM-49, awaiting the verifier's re-judgement |
+| C50 | `e2e/grid.spec.ts `finalizar dialog wording for 1, 3 and 0 blanks`` | yes - added by the fixer for EXAM-50, awaiting the verifier's re-judgement |
 
 ## Findings
 
