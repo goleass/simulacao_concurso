@@ -1,0 +1,58 @@
+import { render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { db, type Attempt } from '@/db/db'
+import Home from './Home'
+
+// A bank with no questions makes assemble return zero items.
+vi.mock('@/data/bank', async (importActual) => ({
+  ...(await importActual<typeof import('@/data/bank')>()),
+  questions: [],
+}))
+
+const inProgress: Attempt = {
+  id: 'old',
+  profile_id: 'montenegro-2026-nutritionist',
+  mode: 'mini',
+  started_at: Date.now(),
+  finished_at: null,
+  remaining_s: 0,
+  items: [
+    { question_id: 'q1', option_order: [0, 1, 2, 3], response: 0, flagged: false },
+    { question_id: 'q2', option_order: [0, 1, 2, 3], response: null, flagged: false },
+  ],
+  current_index: 1,
+  warnings: [],
+  result: null,
+}
+
+beforeEach(async () => {
+  await db.delete()
+  await db.open()
+  await db.attempts.add(inProgress)
+})
+
+describe('Home', () => {
+  it('zero questions shows the error and keeps the in-progress attempt', async () => {
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    )
+    await user.click(await screen.findByRole('button', { name: 'Simulado completo' }))
+    await user.click(screen.getByRole('button', { name: 'Descartar e começar' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Não há questões disponíveis para este perfil.',
+    )
+    const saved = await db.attempts.toArray()
+    expect(saved).toEqual([inProgress])
+    await waitFor(() =>
+      expect(screen.getByRole('region', { name: 'Continuar simulado' })).toHaveTextContent(
+        '1 de 2 respondidas',
+      ),
+    )
+  })
+})

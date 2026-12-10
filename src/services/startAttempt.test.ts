@@ -86,4 +86,23 @@ describe('startAttempt', () => {
     if ('error' in ten) throw new Error(ten.error)
     expect((await db.attempts.get(ten.id))!.items).toHaveLength(10)
   })
+
+  it('replaces the in-progress attempt only after assemble succeeds', async () => {
+    const old = await startAttempt('mini', 10, deps(bank(12)))
+    if ('error' in old) throw new Error(old.error)
+
+    const failed = await startAttempt('full', undefined, {
+      ...deps([]),
+      replaceInProgress: true,
+    })
+    expect(failed).toEqual({ error: 'Não há questões disponíveis para este perfil.' })
+    expect((await db.attempts.toArray()).map((a) => a.id)).toEqual([old.id])
+
+    const next = await startAttempt('full', undefined, {
+      ...deps(bank(12)),
+      replaceInProgress: true,
+    })
+    if ('error' in next) throw new Error(next.error)
+    expect((await db.attempts.toArray()).map((a) => a.id)).toEqual([next.id])
+  })
 })

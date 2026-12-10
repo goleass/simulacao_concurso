@@ -1,4 +1,4 @@
-import { createAttempt } from '../db/attempts'
+import { createAttempt, discardInProgress } from '../db/attempts'
 import { db, type Attempt } from '../db/db'
 import { assembleFull, assembleMini, formatShortage } from '../engine/assemble'
 import { defaultRng } from '../engine/shuffle'
@@ -14,6 +14,8 @@ interface Deps {
   questions?: readonly Question[]
   now?: number
   rng?: Rng
+  /** Deletes the in-progress attempt together with creating the new one, only once assemble succeeded. */
+  replaceInProgress?: boolean
 }
 
 export type StartResult = { id: string; warnings: string[] } | { error: string }
@@ -53,6 +55,9 @@ export const startAttempt = async (
     warnings,
     result: null,
   }
-  await createAttempt(attempt)
+  await db.transaction('rw', db.attempts, async () => {
+    if (deps.replaceInProgress) await discardInProgress()
+    await createAttempt(attempt)
+  })
   return { id: attempt.id, warnings }
 }

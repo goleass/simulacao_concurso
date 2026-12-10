@@ -538,6 +538,7 @@ Proof: `npx playwright test e2e/home.spec.ts -g "shortage notice lists warnings 
 
 **C18** - Zero eligible questions creates no attempt and returns "Não há questões disponíveis para este perfil." (EXAM-18, Full exam AC 3)
 Proof: run unit | ✓ startAttempt > creates no attempt when assemble returns zero questions
+Proof: run unit | ✓ Home > zero questions shows the error and keeps the in-progress attempt
 
 **C19** - In a full attempt the top bar shows `H:MM:SS`, "<n> de <total>" and the subject (EXAM-19, Full exam AC 4)
 Proof: run unit | ✓ QuestionTopBar > full mode shows countdown position and subject

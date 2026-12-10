@@ -6,7 +6,6 @@ import { ShortageNotice } from '@/components/ShortageNotice'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { profiles, questions } from '@/data/bank'
-import { discardInProgress } from '@/db/attempts'
 import { db, type Attempt } from '@/db/db'
 import { formatCountdown, remainingSeconds } from '@/lib/countdown'
 import { lastGrade, weakestSubject, type LastGrade } from '@/services/homeSummary'
@@ -91,8 +90,7 @@ export default function Home() {
   const start = async (mode: 'full' | 'mini', size?: 10 | 20) => {
     setBusy(true)
     setError(null)
-    if (inProgress) await discardInProgress()
-    const result = await startAttempt(mode, size)
+    const result = await startAttempt(mode, size, { replaceInProgress: inProgress !== null })
     if ('error' in result) {
       setError(result.error)
       setData(await loadHome())
