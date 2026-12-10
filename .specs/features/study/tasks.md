@@ -311,9 +311,9 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Unit tests `STD-30 …`, `STD-31 …`, `STD-32 …` (including the tie rule), `STD-33 …`, `STD-34 …`, `STD-38 …` pass
-- [ ] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
-- [ ] Test count: ≥ 7 new tests pass
+- [x] Unit tests `STD-30 …`, `STD-31 …`, `STD-32 …` (including the tie rule), `STD-33 …`, `STD-34 …`, `STD-38 …` pass
+- [x] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
+- [x] Test count: ≥ 7 new tests pass
 
 **Tests**: unit
 **Gate**: quick
