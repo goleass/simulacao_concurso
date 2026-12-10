@@ -157,9 +157,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `tests/dist/build.test.ts` has `describe("dist")` with `contains index.html, manifest and service worker`, `index.html is pt-BR and titled Simulados Nutri`, `manifest is named Simulados Nutri` and `bundles nothing from exams or data/sources`
-- [ ] Gate check passes: `npm run build && npx vitest run tests/dist --reporter=verbose`
-- [ ] Test count: 4 tests pass
+- [x] `tests/dist/build.test.ts` has `describe("dist")` with `contains index.html, manifest and service worker`, `index.html is pt-BR and titled Simulados Nutri`, `manifest is named Simulados Nutri` and `bundles nothing from exams or data/sources`
+- [x] Gate check passes: `npm run build && npx vitest run tests/dist --reporter=verbose`
+- [x] Test count: 4 tests pass
 
 **Tests**: integration
 **Gate**: full
