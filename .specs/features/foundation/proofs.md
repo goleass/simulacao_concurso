@@ -1,6 +1,6 @@
 # foundation proofs
 
-**HEAD**: 10cea3e
+**HEAD**: 33edb78
 **Tree**: clean
 **Shell**: /bin/sh
 **Result**: 52 pass, 0 fail
@@ -65,19 +65,19 @@
 `Run unit` - exit 0
 
 ```
- ✓ scripts/lib/read-bank.test.ts > read bank > reports invalid JSON with the file name 4ms
- ✓ scripts/lib/read-bank.test.ts > read bank > reports a file that is not a list 1ms
- ✓ tests/unit/single-source.test.ts > single source > no zod schema defined outside src/schemas 5ms
  ✓ src/schemas/passage.test.ts > passage schema > accepts a valid passage 4ms
  ✓ src/schemas/passage.test.ts > passage schema > rejects empty content and missing fields 1ms
- ✓ src/data/bank.test.ts > bank > loads every question, passage and profile file 4ms
+ ✓ tests/unit/repo.test.ts > repo > gitignore excludes node_modules, dist and exam PDFs 3ms
+ ✓ tests/unit/repo.test.ts > repo > raw PDFs moved to exams/_raw 1ms
+ ✓ tests/unit/repo.test.ts > repo > shadcn is initialised 1ms
+ ✓ src/data/bank.test.ts > bank > loads every question, passage and profile file 5ms
 
  Test Files  16 passed (16)
       Tests  51 passed (51)
-   Start at  23:27:03
-   Duration  14.19s (environment 65%, tests 15%, setup 11%, import 8%, transform 1%, worker 1%)
+   Start at  23:27:49
+   Duration  15.97s (environment 65%, tests 14%, setup 12%, import 8%, transform 1%, worker 1%)
 
-Environment  jsdom was created 16 times · 8.01s total, 65% of tracked time
+Environment  jsdom was created 16 times · 8.99s total, 65% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 ```
@@ -85,9 +85,9 @@ Environment  jsdom was created 16 times · 8.01s total, 65% of tracked time
 `Run dist` - exit 0
 
 ```
- ✓ tests/dist/e2e-mode.test.ts > dist > e2e mode bundles the fixture bank instead of data 2254ms
- ✓ tests/dist/e2e-mode.test.ts > dist > production build bundles nothing from e2e/fixtures 2224ms
- ✓ tests/dist/new-file.test.ts > dist > new question file is bundled without code change 2207ms
+ ✓ tests/dist/e2e-mode.test.ts > dist > e2e mode bundles the fixture bank instead of data 2219ms
+ ✓ tests/dist/e2e-mode.test.ts > dist > production build bundles nothing from e2e/fixtures 2284ms
+ ✓ tests/dist/new-file.test.ts > dist > new question file is bundled without code change 2332ms
  ✓ tests/dist/build.test.ts > dist > contains index.html, manifest and service worker 2ms
  ✓ tests/dist/build.test.ts > dist > index.html is pt-BR and titled Simulados Nutri 1ms
  ✓ tests/dist/build.test.ts > dist > manifest is named Simulados Nutri 0ms
@@ -95,11 +95,11 @@ Environment  jsdom was created 16 times · 8.01s total, 65% of tracked time
 
  Test Files  3 passed (3)
       Tests  7 passed (7)
-   Start at  23:27:23
-   Duration  8.95s (tests 78%, environment 18%, setup 3%)
+   Start at  23:28:13
+   Duration  9.41s (tests 76%, environment 21%, setup 3%)
 
-    Isolate  3 workers spawned · ~640ms startup each (spawn + environment, per file)
-             at least ~1.28s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  3 workers spawned · ~734ms startup each (spawn + environment, per file)
+             at least ~1.47s faster with isolate: false — reuses workers across files instead of one per file
 ```
 
 `Run e2e` - exit 0
@@ -107,8 +107,8 @@ Environment  jsdom was created 16 times · 8.01s total, 65% of tracked time
 ```
 Running 2 tests using 1 worker
 
-  ✓  1 [mobile] › e2e/placeholder.spec.ts:3:1 › shows the Começar button (243ms)
-  ✓  2 [mobile] › e2e/placeholder.spec.ts:20:1 › shows app name and question count (174ms)
+  ✓  1 [mobile] › e2e/placeholder.spec.ts:3:1 › shows the Começar button (263ms)
+  ✓  2 [mobile] › e2e/placeholder.spec.ts:20:1 › shows app name and question count (182ms)
 
   2 passed (5.0s)
 ```
