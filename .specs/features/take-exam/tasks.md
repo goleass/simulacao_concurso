@@ -247,9 +247,9 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/store/attemptStore.test.ts` has `attemptStore > answer persists response before resolving`, `attemptStore > tapping selected option clears response`, `attemptStore > failed write shows error and keeps previous response`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 3 tests pass (no silent deletions)
+- [x] `src/store/attemptStore.test.ts` has `attemptStore > answer persists response before resolving`, `attemptStore > tapping selected option clears response`, `attemptStore > failed write shows error and keeps previous response`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 3 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
