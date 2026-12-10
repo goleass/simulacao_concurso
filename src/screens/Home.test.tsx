@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -71,5 +71,38 @@ describe('Home', () => {
       'Não há questões disponíveis para este perfil.',
     )
     expect(await db.attempts.toArray()).toEqual([inProgress])
+  })
+
+  it('shows the mistakes label and resumes at the mistakes route', async () => {
+    await db.attempts.clear()
+    await db.attempts.add({ ...inProgress, id: 'm', mode: 'mistakes' })
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    )
+
+    const card = await screen.findByRole('region', { name: 'Continuar simulado' })
+    expect(card).toHaveTextContent('Refazer erros')
+    expect(card).toHaveTextContent('1 de 2 respondidas')
+    expect(within(card).getByRole('link', { name: 'Continuar simulado' })).toHaveAttribute(
+      'href',
+      '/mistakes/m',
+    )
+  })
+
+  it('resumes a full or mini attempt at the exam route', async () => {
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    )
+
+    const card = await screen.findByRole('region', { name: 'Continuar simulado' })
+    expect(card).toHaveTextContent('Mini-simulado')
+    expect(within(card).getByRole('link', { name: 'Continuar simulado' })).toHaveAttribute(
+      'href',
+      '/attempt/old',
+    )
   })
 })

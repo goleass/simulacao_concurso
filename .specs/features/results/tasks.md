@@ -447,6 +447,9 @@ Proof: run unit | ✓ Result > shows the real item count of a short subject
 **C42** - A notebook question answered correctly inside a full attempt advances its streak toward leaving the notebook (RES-42, edge case 3)
 Proof: run unit | ✓ computeAttemptStats > advances the streak of a notebook question in a full attempt
 
+**C43** - Home with a mistakes attempt in progress titles the card "Refazer erros" and resumes at /mistakes/:id (RES-43)
+Proof: run unit | ✓ Home > shows the mistakes label and resumes at the mistakes route
+
 ---
 
 ## Handoff

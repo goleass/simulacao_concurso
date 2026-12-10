@@ -159,6 +159,13 @@ After a full exam she needs to know, in the official format, whether she would p
 - IF the bank had too few questions so a subject has fewer items than the profile THEN the Result screen SHALL show that subject's real item count and the engine's verdict <!-- RES-41 -->
 - WHEN a question appears in a `full` attempt while already in the notebook and is answered correctly THEN its streak SHALL count toward leaving the notebook <!-- RES-42 -->
 
+## Added after verification
+
+Requirements appended by the fixer for verification findings; the approved criteria above are unchanged.
+
+- WHILE a `mistakes` attempt is in progress the Home card SHALL be titled "Refazer erros" and "Continuar simulado" SHALL open `/mistakes/:id` <!-- RES-43 -->
+<!-- ADDED-END -->
+
 ---
 
 ## Requirement Traceability
@@ -207,6 +214,7 @@ After a full exam she needs to know, in the official format, whether she would p
 | RES-40 | Edge cases | Tasks | Pending |
 | RES-41 | Edge cases | Tasks | Pending |
 | RES-42 | Edge cases | Tasks | Pending |
+| RES-43 | Added after verification | Tasks | Verified |
 
 **Coverage:** 42 total, 0 mapped to tasks, 42 unmapped ⚠️ (tasks not written yet)
 

@@ -22,7 +22,15 @@ interface HomeData {
   expiredId: string | null
 }
 
-const MODE_LABEL = { full: 'Simulado completo', mini: 'Mini-simulado' } as const
+const MODE_LABEL = {
+  full: 'Simulado completo',
+  mini: 'Mini-simulado',
+  mistakes: 'Refazer erros',
+} as const
+
+/** The screen that resumes an in-progress attempt. */
+const resumePath = (attempt: Attempt) =>
+  attempt.mode === 'mistakes' ? `/mistakes/${attempt.id}` : `/attempt/${attempt.id}`
 
 const loadHome = async (): Promise<HomeData> => {
   const [settings, attempts] = await Promise.all([db.settings.get('app'), db.attempts.toArray()])
@@ -116,7 +124,7 @@ export default function Home() {
       {inProgress && (
         <Card aria-label="Continuar simulado" role="region">
           <CardHeader>
-            <CardTitle>{MODE_LABEL[inProgress.mode as 'full' | 'mini']}</CardTitle>
+            <CardTitle>{MODE_LABEL[inProgress.mode as keyof typeof MODE_LABEL]}</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
             <p>
@@ -125,7 +133,7 @@ export default function Home() {
             </p>
             {data.remaining !== null && <p>Tempo restante: {formatCountdown(data.remaining)}</p>}
             <Button asChild className="h-12">
-              <Link to={`/attempt/${inProgress.id}`}>Continuar simulado</Link>
+              <Link to={resumePath(inProgress)}>Continuar simulado</Link>
             </Button>
           </CardContent>
         </Card>
