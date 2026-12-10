@@ -88,6 +88,14 @@ IndexedDB tables: `tentativas`→`attempts` { `id`, `profile_id`, `modo`→`mode
 - **Date**: 2026-12-10
 - **Status**: active
 
+### AD-007
+- **Decision**: The dark theme is disabled until its contrast bugs are reviewed. The app always renders the light theme: the Settings theme control is hidden, `useTheme` ignores any stored or system preference (including a `dark`/`system` value restored from a backup), and the `dark` class is never applied. The dark palette, the theme controller and the `theme` setting stay in the code behind one flag so re-enabling is a one-line change.
+- **Reason**: User reported unreadable text in dark mode on 2026-12-10 ("oculte a opção de tema dark ... deixe padrão claro ... depois a gente revisa").
+- **Trade-off**: POL-01..POL-04 style theme criteria are suspended, not removed; their tests are gated by the flag.
+- **Scope**: `polish` (theme), `src/app/theme*`, `src/screens/Settings.tsx`, `src/index.css`
+- **Date**: 2026-12-10
+- **Status**: active (temporary)
+
 ## Handoff
 
 - **Feature**: all six features DONE (foundation, engine, take-exam, results, study, polish); each closed with `validate_verification.py` exit 0 and its Verifier findings fixed.
