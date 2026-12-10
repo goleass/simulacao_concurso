@@ -1,0 +1,139 @@
+[
+  {
+    "id": "c-official",
+    "family": "c-official",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Qual alternativa está correta?",
+    "image": null,
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A alternativa B está correta.",
+    "references": [
+      "Gramática"
+    ],
+    "source": {
+      "type": "official",
+      "board": "FUNDATEC",
+      "answer_key": "final"
+    },
+    "status": "official",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "c-reviewed",
+    "family": "c-reviewed",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Qual alternativa está correta?",
+    "image": null,
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A alternativa B está correta.",
+    "references": [
+      "Gramática"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "reviewed",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "c-draft",
+    "family": "c-draft",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Qual alternativa está correta?",
+    "image": null,
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A alternativa B está correta.",
+    "references": [
+      "Gramática"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "c-voided",
+    "family": "c-voided",
+    "subject": "portuguese",
+    "topic": "syntax",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Qual alternativa está correta?",
+    "image": null,
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A alternativa B está correta.",
+    "references": [
+      "Gramática"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "voided",
+    "updated_at": "2026-12-09"
+  },
+  {
+    "id": "c-mail-draft",
+    "family": "c-mail-draft",
+    "subject": "computing",
+    "topic": "email",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Qual alternativa está correta?",
+    "image": null,
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "A alternativa B está correta.",
+    "references": [
+      "Gramática"
+    ],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-09"
+  }
+]

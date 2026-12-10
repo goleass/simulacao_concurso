@@ -454,9 +454,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `scripts/lib/coverage.test.ts` has `describe("coverage")` with `prints six subject rows with eligible, minimum and goal`, `counts only official and reviewed as eligible` and `lists every topic with eligible and draft counts, zeros included`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 3 new tests pass
+- [x] `scripts/lib/coverage.test.ts` has `describe("coverage")` with `prints six subject rows with eligible, minimum and goal`, `counts only official and reviewed as eligible` and `lists every topic with eligible and draft counts, zeros included`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 3 new tests pass
 
 **Tests**: unit
 **Gate**: quick
