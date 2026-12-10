@@ -309,11 +309,11 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Three hand-calculated fixtures: approved; eliminated `Conhecimentos Específicos: 4 acertos, mínimo 5`; eliminated `Total 38,25, mínimo 40`
-- [ ] Blank counts as wrong with no deduction; multiple reasons in profile order, total last
-- [ ] Voided at scoring time counts correct; unknown id counts blank and appears in `missing`; `1 acerto` singular
-- [ ] Gate check passes: `npx vitest run src/engine --reporter=verbose`
-- [ ] Test count: 9 tests pass (no silent deletions)
+- [x] Three hand-calculated fixtures: approved; eliminated `Conhecimentos Específicos: 4 acertos, mínimo 5`; eliminated `Total 38,25, mínimo 40`
+- [x] Blank counts as wrong with no deduction; multiple reasons in profile order, total last
+- [x] Voided at scoring time counts correct; unknown id counts blank and appears in `missing`; `1 acerto` singular
+- [x] Gate check passes: `npx vitest run src/engine --reporter=verbose`
+- [x] Test count: 9 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
