@@ -3,6 +3,7 @@ import Grid from '@/screens/Grid'
 import Home from '@/screens/Home'
 import Mistakes from '@/screens/Mistakes'
 import MistakesSession from '@/screens/MistakesSession'
+import PracticeSession from '@/screens/PracticeSession'
 import PracticeSetup from '@/screens/PracticeSetup'
 import Question from '@/screens/Question'
 import Result from '@/screens/Result'
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="/mistakes" element={<Mistakes />} />
         <Route path="/mistakes/:id" element={<MistakesSession />} />
         <Route path="/practice" element={<PracticeSetup />} />
+        <Route path="/practice/:id" element={<PracticeSession />} />
         <Route path="/em-breve/:section" element={<ComingSoon />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
