@@ -284,9 +284,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `src/schemas/topic.test.ts` has `describe("topics")` with `lists exactly the approved slugs per subject` and `every name is non-empty`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 2 new tests pass
+- [x] `src/schemas/topic.test.ts` has `describe("topics")` with `lists exactly the approved slugs per subject` and `every name is non-empty`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 2 new tests pass
 
 **Tests**: unit
 **Gate**: quick

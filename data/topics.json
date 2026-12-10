@@ -1,0 +1,297 @@
+[
+  {
+    "subject": "specific_knowledge",
+    "topic": "pnae",
+    "name": "PNAE e alimentação escolar"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "food_guides",
+    "name": "Guias alimentares"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "pnan_plansan_sisvan",
+    "name": "PNAN, PLANSAN, SISVAN e programas do Ministério da Saúde"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "health_programs",
+    "name": "Programas de saúde e carências nutricionais"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "nutrients_dris",
+    "name": "Nutrientes e DRIs"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "life_cycles",
+    "name": "Ciclos da vida"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "nutritional_assessment",
+    "name": "Avaliação e diagnóstico nutricional"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "diet_therapy",
+    "name": "Dietoterapia e condutas por patologia"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "food_safety_regulation",
+    "name": "BPF, APPCC e RDCs da Anvisa"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "microbiology_foodborne_disease",
+    "name": "Microbiologia e doenças transmitidas por alimentos"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "purchasing_storage",
+    "name": "Compras, recebimento e armazenamento"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "food_composition_technique",
+    "name": "Composição dos alimentos e técnica dietética"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "cfn_ethics",
+    "name": "Código de Ética do CFN"
+  },
+  {
+    "subject": "specific_knowledge",
+    "topic": "sustainability",
+    "name": "Sustentabilidade"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "federal_constitution",
+    "name": "Constituição Federal de 1988"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "rs_constitution",
+    "name": "Constituição do Rio Grande do Sul"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "eca",
+    "name": "Estatuto da Criança e do Adolescente"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "elderly_statute",
+    "name": "Estatuto da Pessoa Idosa"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "disability_statute",
+    "name": "Estatuto da Pessoa com Deficiência"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "racial_equality_statutes",
+    "name": "Estatutos da Igualdade Racial (federal e RS)"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "maria_da_penha",
+    "name": "Lei Maria da Penha"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "decree_rs_48598",
+    "name": "Decreto RS 48.598/2011"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "crimes_against_administration",
+    "name": "Crimes contra a Administração Pública"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "administrative_improbity",
+    "name": "Improbidade administrativa"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "lai",
+    "name": "Lei de Acesso à Informação"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "law_13460",
+    "name": "Lei 13.460/2017"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "lgpd",
+    "name": "Lei Geral de Proteção de Dados"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "ombudsman",
+    "name": "Ouvidorias"
+  },
+  {
+    "subject": "specific_law",
+    "topic": "public_ethics_service",
+    "name": "Ética, atendimento ao público e governança pública"
+  },
+  {
+    "subject": "municipal_law_montenegro",
+    "topic": "organic_law",
+    "name": "Lei Orgânica de Montenegro"
+  },
+  {
+    "subject": "municipal_law_montenegro",
+    "topic": "lc_2635_1990",
+    "name": "LC 2.635/1990 (regime jurídico)"
+  },
+  {
+    "subject": "municipal_law_montenegro",
+    "topic": "lc_6228_2015",
+    "name": "LC 6.228/2015 (plano de carreira)"
+  },
+  {
+    "subject": "municipal_law_montenegro",
+    "topic": "lc_7533_2026",
+    "name": "LC 7.533/2026 (Código de Posturas)"
+  },
+  {
+    "subject": "portuguese",
+    "topic": "reading_comprehension",
+    "name": "Interpretação de texto"
+  },
+  {
+    "subject": "portuguese",
+    "topic": "text_genres",
+    "name": "Tipos e gêneros textuais"
+  },
+  {
+    "subject": "portuguese",
+    "topic": "cohesion_coherence",
+    "name": "Coesão e coerência"
+  },
+  {
+    "subject": "portuguese",
+    "topic": "semantics",
+    "name": "Semântica"
+  },
+  {
+    "subject": "portuguese",
+    "topic": "spelling_accentuation",
+    "name": "Ortografia e acentuação"
+  },
+  {
+    "subject": "portuguese",
+    "topic": "morphology",
+    "name": "Morfologia"
+  },
+  {
+    "subject": "portuguese",
+    "topic": "syntax",
+    "name": "Sintaxe"
+  },
+  {
+    "subject": "portuguese",
+    "topic": "regency_crase",
+    "name": "Regência e crase"
+  },
+  {
+    "subject": "portuguese",
+    "topic": "agreement",
+    "name": "Concordância"
+  },
+  {
+    "subject": "portuguese",
+    "topic": "pronoun_placement",
+    "name": "Colocação pronominal"
+  },
+  {
+    "subject": "portuguese",
+    "topic": "punctuation",
+    "name": "Pontuação"
+  },
+  {
+    "subject": "computing",
+    "topic": "windows",
+    "name": "Windows 10/11"
+  },
+  {
+    "subject": "computing",
+    "topic": "word_processor",
+    "name": "Word e Writer"
+  },
+  {
+    "subject": "computing",
+    "topic": "spreadsheet",
+    "name": "Excel e Calc"
+  },
+  {
+    "subject": "computing",
+    "topic": "presentation",
+    "name": "PowerPoint e Impress"
+  },
+  {
+    "subject": "computing",
+    "topic": "email",
+    "name": "Outlook e Gmail"
+  },
+  {
+    "subject": "computing",
+    "topic": "browsers",
+    "name": "Navegadores"
+  },
+  {
+    "subject": "computing",
+    "topic": "digital_security",
+    "name": "Segurança digital"
+  },
+  {
+    "subject": "computing",
+    "topic": "artificial_intelligence",
+    "name": "Fundamentos e uso ético de IA"
+  },
+  {
+    "subject": "logical_reasoning",
+    "topic": "propositions_connectives",
+    "name": "Proposições e conectivos"
+  },
+  {
+    "subject": "logical_reasoning",
+    "topic": "truth_tables",
+    "name": "Tabelas-verdade"
+  },
+  {
+    "subject": "logical_reasoning",
+    "topic": "equivalences_de_morgan",
+    "name": "Equivalências e De Morgan"
+  },
+  {
+    "subject": "logical_reasoning",
+    "topic": "quantifiers",
+    "name": "Quantificadores"
+  },
+  {
+    "subject": "logical_reasoning",
+    "topic": "arguments",
+    "name": "Argumentação"
+  },
+  {
+    "subject": "logical_reasoning",
+    "topic": "sequences",
+    "name": "Sequências"
+  },
+  {
+    "subject": "logical_reasoning",
+    "topic": "logic_diagrams",
+    "name": "Diagramas lógicos"
+  }
+]
