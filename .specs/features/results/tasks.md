@@ -456,6 +456,9 @@ Proof: run unit | ✓ Result > shows only the answered items of an ended mistake
 **C45** - Home weakest subject ignores the items skipped in an ended mistakes attempt (RES-45)
 Proof: run unit | ✓ homeSummary > weakest subject ignores the items skipped in an ended mistakes attempt
 
+**C46** - The mistakes summary reads "0 de 1 acerto" and "1 de 1 acerto" for one answered item and "2 de 2 acertos" for two (RES-46)
+Proof: run unit | ✓ MistakesSession > words the summary in singular for one answered item and plural otherwise
+
 ---
 
 ## Handoff

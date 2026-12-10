@@ -166,6 +166,7 @@ Requirements appended by the fixer for verification findings; the approved crite
 - WHILE a `mistakes` attempt is in progress the Home card SHALL be titled "Refazer erros" and "Continuar simulado" SHALL open `/mistakes/:id` <!-- RES-43 -->
 - WHEN a `mistakes` attempt is finished THEN its Result screen SHALL be titled "Resultado de Refazer erros" and SHALL count only the answered items ("<n> de <m>" with m = answered items); skipped items are not wrong <!-- RES-44 -->
 - The Home "matéria mais fraca" SHALL ignore the items a `mistakes` attempt left unanswered <!-- RES-45 -->
+- The `mistakes` summary SHALL write "<n> de <m> acerto" when m is 1 and "<n> de <m> acertos" otherwise (singular is correct pt-BR); this refines the wording of RES-36 without changing it <!-- RES-46 -->
 <!-- ADDED-END -->
 
 ---
@@ -219,6 +220,7 @@ Requirements appended by the fixer for verification findings; the approved crite
 | RES-43 | Added after verification | Tasks | Verified |
 | RES-44 | Added after verification | Tasks | Verified |
 | RES-45 | Added after verification | Tasks | Verified |
+| RES-46 | Added after verification | Tasks | Verified |
 
 **Coverage:** 42 total, 0 mapped to tasks, 42 unmapped ⚠️ (tasks not written yet)
 

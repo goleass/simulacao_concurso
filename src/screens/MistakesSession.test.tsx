@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -118,5 +118,30 @@ describe('MistakesSession', () => {
     expect(await screen.findByText('1 de 2 acertos')).toBeInTheDocument()
     expect((await db.stats.toArray()).map((s) => s.question_id).sort()).toEqual(['q0', 'q1'])
     expect((await db.attempts.get('m'))!.finished_at).not.toBeNull()
+  })
+
+  it('words the summary in singular for one answered item and plural otherwise', async () => {
+    const end = () => userEvent.click(screen.getByRole('button', { name: 'Encerrar' }))
+    await show(3)
+    await tap(1)
+    await end()
+    expect(await screen.findByText('0 de 1 acerto')).toBeInTheDocument()
+    expect(screen.queryByText(/acertos/)).not.toBeInTheDocument()
+
+    cleanup()
+    await db.attempts.clear()
+    await show(3)
+    await tap(2)
+    await end()
+    expect(await screen.findByText('1 de 1 acerto')).toBeInTheDocument()
+
+    cleanup()
+    await db.attempts.clear()
+    await show(3)
+    await tap(2)
+    await next()
+    await tap(2)
+    await end()
+    expect(await screen.findByText('2 de 2 acertos')).toBeInTheDocument()
   })
 })
