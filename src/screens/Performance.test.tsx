@@ -1,0 +1,177 @@
+import { render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { db, type Attempt } from '@/db/db'
+import { makeQuestion, makeStats } from '@/engine/fixtures'
+import type { FullScore } from '@/engine/types'
+import Performance from './Performance'
+
+vi.mock('@/data/bank', () => {
+  const q = (id: string, subject: 'portuguese' | 'computing', topic: string) =>
+    makeQuestion({ id, subject, topic })
+  return {
+    questions: [
+      q('p1', 'portuguese', 'syntax'),
+      q('p2', 'portuguese', 'syntax'),
+      q('p3', 'portuguese', 'punctuation'),
+      q('c1', 'computing', 'email'),
+    ],
+    passages: [],
+    topics: [
+      { subject: 'portuguese', topic: 'syntax', name: 'Sintaxe' },
+      { subject: 'portuguese', topic: 'punctuation', name: 'Pontuação' },
+      { subject: 'computing', topic: 'email', name: 'E-mail' },
+    ],
+    profiles: [
+      {
+        id: 'p',
+        name: 'Perfil',
+        board: 'B',
+        duration_min: 60,
+        min_total_points: 1,
+        components: [
+          { subject: 'portuguese', name: 'Língua Portuguesa', questions: 5, points: 1.5, min_correct: 1 },
+          { subject: 'computing', name: 'Informática', questions: 5, points: 0.75, min_correct: 1 },
+        ],
+      },
+    ],
+  }
+})
+
+// recharts' ResponsiveContainer needs ResizeObserver, which jsdom lacks
+vi.stubGlobal(
+  'ResizeObserver',
+  class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  },
+)
+
+const full = (total: number): FullScore => ({
+  components: [],
+  total,
+  status: 'approved',
+  reasons: [],
+  missing: [],
+})
+const finishedFull = (id: string, finished_at: number, total: number): Attempt => ({
+  id,
+  profile_id: 'p',
+  mode: 'full',
+  started_at: 0,
+  finished_at,
+  remaining_s: 0,
+  items: [],
+  current_index: 0,
+  warnings: [],
+  result: full(total),
+})
+
+const open = () =>
+  render(
+    <MemoryRouter>
+      <Performance />
+    </MemoryRouter>,
+  )
+
+beforeEach(async () => {
+  await db.delete()
+  await db.open()
+  await db.settings.update('app', { active_profile_id: 'p' })
+})
+
+describe('Performance', () => {
+  it('STD-35 empty performance message', async () => {
+    open()
+    expect(await screen.findByText('Ainda não há dados. Faça um treino ou simulado.')).toBeInTheDocument()
+    expect(screen.queryByText('Nenhum simulado completo finalizado.')).not.toBeInTheDocument()
+    expect(screen.queryByText('Língua Portuguesa')).not.toBeInTheDocument()
+  })
+
+  it('STD-36 weakest list hidden below three answers', async () => {
+    await db.stats.bulkAdd([makeStats('p1', { correct: 1, wrong: 1 })])
+    open()
+    expect(
+      await screen.findByText('Responda mais questões para ver os tópicos mais fracos.'),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('list', { name: 'Tópicos mais fracos' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Ainda não há dados. Faça um treino ou simulado.')).not.toBeInTheDocument()
+  })
+
+  it('STD-37 grades line replaced without full attempts', async () => {
+    await db.stats.bulkAdd([makeStats('p1', { correct: 1, wrong: 1 })])
+    open()
+    expect(await screen.findByText('Nenhum simulado completo finalizado.')).toBeInTheDocument()
+    expect(screen.queryByRole('list', { name: 'Notas dos simulados completos' })).not.toBeInTheDocument()
+  })
+
+  it('STD-35 a finished full attempt alone shows the screen instead of the empty message', async () => {
+    await db.attempts.add(finishedFull('f1', new Date(2026, 11, 5, 12).getTime(), 42))
+    open()
+    const grades = await screen.findByRole('list', { name: 'Notas dos simulados completos' })
+    expect(within(grades).getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      '05/12/2026: 42,00 de 11,25 pontos',
+    ])
+    expect(screen.queryByText('Ainda não há dados. Faça um treino ou simulado.')).not.toBeInTheDocument()
+  })
+
+  it('STD-30 shows each subject with percent and sem dados', async () => {
+    await db.stats.bulkAdd([
+      makeStats('p1', { correct: 1, wrong: 1 }),
+      makeStats('p2', { correct: 1, wrong: 0 }),
+    ])
+    open()
+    const list = await screen.findByRole('list', { name: 'Desempenho por matéria' })
+    const rows = within(list).getAllByRole('listitem')
+    expect(rows.map((r) => r.textContent)).toEqual([
+      'Língua Portuguesa67%3 respostas',
+      'Informáticasem dados',
+    ])
+  })
+
+  it('STD-31 shows each topic with percent and answer count', async () => {
+    await db.stats.bulkAdd([
+      makeStats('p1', { correct: 3, wrong: 1 }),
+      makeStats('p3', { correct: 0, wrong: 1 }),
+    ])
+    open()
+    const list = await screen.findByRole('list', { name: 'Desempenho por tópico' })
+    expect(within(list).getAllByRole('listitem').map((r) => r.textContent)).toEqual([
+      'Sintaxe75%4 respostas',
+      'Pontuação0%1 resposta',
+      'E-mailsem dados',
+    ])
+  })
+
+  it('STD-32 lists the weakest topics from lowest percent', async () => {
+    await db.stats.bulkAdd([
+      makeStats('p1', { correct: 3, wrong: 1 }),
+      makeStats('p3', { correct: 1, wrong: 2 }),
+      makeStats('c1', { correct: 0, wrong: 1 }),
+    ])
+    open()
+    const list = await screen.findByRole('list', { name: 'Tópicos mais fracos' })
+    expect(within(list).getAllByRole('listitem').map((r) => r.textContent)).toEqual([
+      'Pontuação33%3 respostas',
+      'Sintaxe75%4 respostas',
+    ])
+    expect(
+      screen.queryByText('Responda mais questões para ver os tópicos mais fracos.'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('STD-33 lists full-exam grades in finished order', async () => {
+    await db.attempts.bulkAdd([
+      finishedFull('late', new Date(2026, 11, 8, 12).getTime(), 5.5),
+      finishedFull('early', new Date(2026, 11, 2, 12).getTime(), 3),
+    ])
+    open()
+    const list = await screen.findByRole('list', { name: 'Notas dos simulados completos' })
+    expect(within(list).getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      '02/12/2026: 3,00 de 11,25 pontos',
+      '08/12/2026: 5,50 de 11,25 pontos',
+    ])
+    expect(screen.queryByText('Nenhum simulado completo finalizado.')).not.toBeInTheDocument()
+  })
+})
