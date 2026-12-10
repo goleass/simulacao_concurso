@@ -101,9 +101,9 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `src/lib/sourceLine.test.ts` covers the three source types with the exact strings above
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 3 tests pass in `src/lib/sourceLine.test.ts`
+- [x] `src/lib/sourceLine.test.ts` covers the three source types with the exact strings above
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 3 tests pass in `src/lib/sourceLine.test.ts`
 
 **Tests**: unit
 **Gate**: quick
