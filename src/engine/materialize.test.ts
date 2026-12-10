@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { makeQuestion } from './fixtures'
 import { correctLetter, materialize } from './materialize'
 import type { Item } from './types'
@@ -41,8 +41,17 @@ describe('materialize', () => {
     expect(first.map((d) => d.question.id)).toEqual(['five', 'four'])
     expect(first[0].options.map((o) => o.text)).toEqual(['o3', 'o1', 'o4', 'o0', 'o2'])
     expect(first[1].options.map((o) => o.text)).toEqual(['o1', 'o3', 'o0', 'o2'])
-    expect(materialize(items, bank)).toEqual(first)
-    // takes only (items, questions): no rng parameter
+    // takes only (items, questions) and consumes no randomness at all
     expect(materialize.length).toBe(2)
+    const random = vi.spyOn(Math, 'random')
+    const crypto = vi.spyOn(globalThis.crypto, 'getRandomValues')
+    try {
+      expect(materialize(items, bank)).toEqual(first)
+      expect(random).not.toHaveBeenCalled()
+      expect(crypto).not.toHaveBeenCalled()
+    } finally {
+      random.mockRestore()
+      crypto.mockRestore()
+    }
   })
 })
