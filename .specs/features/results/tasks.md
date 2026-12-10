@@ -477,7 +477,7 @@ Proof: run unit | ✓ MistakesSession > marks a voided question as Anulada and c
 
 The feature's live state, written as it happens - a compaction gives no warning.
 
-**Settled mid-build:** none
+**Settled mid-build:** verification fixes decided by the user's delegation 2026-12-10 - F3: the singular "1 de 1 acerto" / "0 de 1 acerto" stays (RES-46, C46); F4: the last mistakes answer shows its correction first and the summary comes from an explicit "Ver resumo" button, "Encerrar" still ends early (RES-47, C47); F5: a voided question counts as correct and shows "Anulada — conta como acerto" in review and session (RES-48, RES-49, C49, C50); F1/F2 added RES-43 to RES-45 (C43 to C45); approved criteria untouched
 **Dispatched:** batches 1–2 returned (HEAD 58ae5fa); Verifier dispatched 2026-12-10 (no capture cited, no screens sub-agent)
 **Walked:** e2e-mode build (`npm run build -- --mode e2e`, `vite preview --outDir dist-e2e --port 4180`, unregister stale service worker), 390x844. Full exam: Home → "Simulado completo" → "Começar" on the shortage notice → answer 27 of 40 → grid → "Finalizar" (13 em branco) → `/result/<id>` shows "Eliminada", "12,00 de 80,00", 4 reasons, 6-row table → "Revisar questões" steps 40 questions → "Voltar ao resultado". Mini: Home → "Mini-simulado" → 10 questões → finish → "Resultado do mini-simulado" with percent per subject, no status. Notebook: Home → "Refazer erros" → `/mistakes` "35 questões no caderno de erros" → "Refazer erros" session of 10 → feedback shows at once → "Encerrar" → "0 de 2 acertos". No console errors; all pt-BR. Empty notebook state is covered by e2e only.
 
