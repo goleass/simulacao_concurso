@@ -61,4 +61,19 @@ describe('getNotebook', () => {
     expect(notebook.count).toBe(1)
     expect(notebook.bySubject).toEqual({ portuguese: 1 })
   })
+
+  it('excludes missing and ineligible questions', async () => {
+    // gone: missing from the bank; c2: draft; p2: reviewed (ineligible when only official is on)
+    await inNotebook('p1', 'p2', 'c1', 'c2', 'gone')
+
+    const all = await getNotebook(bank, { officialOnly: false })
+    expect(all.questions.map((q) => q.id).sort()).toEqual(['c1', 'p1', 'p2'])
+    expect(all.count).toBe(3)
+    expect(all.bySubject).toEqual({ portuguese: 2, computing: 1 })
+
+    const official = await getNotebook(bank, { officialOnly: true })
+    expect(official.questions.map((q) => q.id).sort()).toEqual(['c1', 'p1'])
+    expect(official.count).toBe(2)
+    expect(official.bySubject).toEqual({ portuguese: 1, computing: 1 })
+  })
 })
