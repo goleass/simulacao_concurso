@@ -1,0 +1,161 @@
+{
+  "exams": [
+    {
+      "folder": "agua-doce-sc-2026",
+      "board": "Fundatec",
+      "agency": "Água Doce",
+      "uf": "SC",
+      "year": 2026,
+      "role": "Nutricionista (processo seletivo, cargo 30)",
+      "questionCount": 40,
+      "hasAnswerKey": true,
+      "answerKeyKind": "preliminary",
+      "files": {
+        "exam": "exam.pdf",
+        "answerKey": "answer-key.pdf"
+      },
+      "source": {
+        "exam": "nutricionista_processo_seletivo.pdf",
+        "answerKey": "gabarito.pdf"
+      }
+    },
+    {
+      "folder": "araquari-sc-2026",
+      "board": "Fundatec",
+      "agency": "Araquari",
+      "uf": "SC",
+      "year": 2026,
+      "role": "Nutricionista (processo seletivo temporário, cargo 17)",
+      "questionCount": 50,
+      "hasAnswerKey": true,
+      "answerKeyKind": "preliminary",
+      "files": {
+        "exam": "exam.pdf",
+        "answerKey": "answer-key.pdf"
+      },
+      "source": {
+        "exam": "nutricionista (3).pdf",
+        "answerKey": "gabarito (3).pdf"
+      }
+    },
+    {
+      "folder": "bom-jesus-rs-2026",
+      "board": "Fundatec",
+      "agency": "Bom Jesus",
+      "uf": "RS",
+      "year": 2026,
+      "role": "Nutricionista (cargo 07)",
+      "questionCount": 40,
+      "hasAnswerKey": true,
+      "answerKeyKind": "preliminary",
+      "files": {
+        "exam": "exam.pdf",
+        "answerKey": "answer-key.pdf"
+      },
+      "source": {
+        "exam": "nutricionista (2).pdf",
+        "answerKey": "gabarito (2).pdf"
+      }
+    },
+    {
+      "folder": "cerro-grande-rs-2025",
+      "board": "Fundatec",
+      "agency": "Cerro Grande",
+      "uf": "RS",
+      "year": 2025,
+      "role": "Nutricionista (cargo 11)",
+      "questionCount": 40,
+      "hasAnswerKey": true,
+      "answerKeyKind": "preliminary",
+      "files": {
+        "exam": "exam.pdf",
+        "answerKey": "answer-key.pdf"
+      },
+      "source": {
+        "exam": "34627519_nutricionista.pdf",
+        "answerKey": "gabarito (5).pdf"
+      }
+    },
+    {
+      "folder": "estrela-velha-rs-2026",
+      "board": "Fundatec",
+      "agency": "Estrela Velha",
+      "uf": "RS",
+      "year": 2026,
+      "role": "Nutricionista (cargo 04)",
+      "questionCount": 40,
+      "hasAnswerKey": true,
+      "answerKeyKind": "final",
+      "files": {
+        "exam": "exam.pdf",
+        "answerKey": "answer-key.pdf"
+      },
+      "source": {
+        "exam": "nutricionista.pdf",
+        "answerKey": "gabarito_definitivo.pdf"
+      }
+    },
+    {
+      "folder": "pinheiro-preto-sc-2026-education",
+      "board": "Fundatec",
+      "agency": "Pinheiro Preto",
+      "uf": "SC",
+      "year": 2026,
+      "role": "Nutricionista (Educação) (cargo 12)",
+      "questionCount": 40,
+      "hasAnswerKey": true,
+      "answerKeyKind": "preliminary",
+      "files": {
+        "exam": "exam.pdf",
+        "answerKey": "answer-key.pdf"
+      },
+      "source": {
+        "exam": "pinheiro-preto-sc-2026-educacao_prova.pdf",
+        "answerKey": "gabarito (4).pdf"
+      },
+      "note": "Same exam as nutricionista (4).pdf, which is a PCI Concursos copy with an extra answer-sheet page; the cleaner file was kept."
+    },
+    {
+      "folder": "pinheiro-preto-sc-2026-health",
+      "board": "Fundatec",
+      "agency": "Pinheiro Preto",
+      "uf": "SC",
+      "year": 2026,
+      "role": "Nutricionista (Secretaria de Saúde) (cargo 08, processo seletivo simplificado 04/2026)",
+      "questionCount": 30,
+      "hasAnswerKey": false,
+      "answerKeyKind": "none",
+      "files": {
+        "exam": "exam.pdf"
+      },
+      "source": {
+        "exam": "nutricionista_secretaria_de_saude.pdf"
+      }
+    },
+    {
+      "folder": "pontao-rs-2026",
+      "board": "Fundatec",
+      "agency": "Pontão",
+      "uf": "RS",
+      "year": 2026,
+      "role": "Nutricionista (cargo 17)",
+      "questionCount": 40,
+      "hasAnswerKey": true,
+      "answerKeyKind": "final",
+      "files": {
+        "exam": "exam.pdf",
+        "answerKey": "answer-key.pdf"
+      },
+      "source": {
+        "exam": "nutricionista (1).pdf",
+        "answerKey": "gabarito (1).pdf"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "file": "nutricionista (4).pdf",
+      "reason": "duplicate of pinheiro-preto-sc-2026-education/exam.pdf (same exam, PCI copy with extra answer-sheet page)"
+    }
+  ]
+}
