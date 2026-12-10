@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
+      'virtual:pwa-register/react': path.resolve(import.meta.dirname, './vitest.pwa-stub.ts'),
       '@': path.resolve(import.meta.dirname, './src'),
       '@bank': path.resolve(import.meta.dirname, './data'),
     },

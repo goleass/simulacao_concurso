@@ -413,11 +413,11 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/components/UpdatePrompt.test.tsx` (hook mocked) has the tests named in C28, C29, C30
-- [ ] `e2e/update.spec.ts` has the test named in C31: answer 3 questions of a full exam, reload the page, the same question, answers and remaining time (±2 s) are shown
-- [ ] Playwright MCP: prompt text and buttons in pt-BR (force `needRefresh` via a dev query flag or a rebuilt preview)
-- [ ] Gate check passes: `npx vitest run && npm run build && npx playwright test`
-- [ ] Test count: at least 3 tests in `UpdatePrompt.test.tsx` and 1 in `e2e/update.spec.ts` pass
+- [x] `src/components/UpdatePrompt.test.tsx` (hook mocked) has the tests named in C28, C29, C30
+- [x] `e2e/update.spec.ts` has the test named in C31: answer 3 questions of a full exam, reload the page, the same question, answers and remaining time (±2 s) are shown
+- [x] Playwright MCP: prompt text and buttons in pt-BR (force `needRefresh` via a dev query flag or a rebuilt preview)
+- [x] Gate check passes: `npx vitest run && npm run build && npx playwright test`
+- [x] Test count: at least 3 tests in `UpdatePrompt.test.tsx` and 1 in `e2e/update.spec.ts` pass
 
 **Tests**: e2e
 **Gate**: full
