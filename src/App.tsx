@@ -2,6 +2,8 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import Grid from '@/screens/Grid'
 import Home from '@/screens/Home'
 import Question from '@/screens/Question'
+import Result from '@/screens/Result'
+import Review from '@/screens/Review'
 
 // Placeholder for `results`/`study` screens and for the exam screens until they are built.
 function ComingSoon() {
@@ -19,7 +21,8 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/attempt/:id" element={<Question />} />
         <Route path="/attempt/:id/grid" element={<Grid />} />
-        <Route path="/result/:id" element={<ComingSoon />} />
+        <Route path="/result/:id" element={<Result />} />
+        <Route path="/result/:id/review/:index" element={<Review />} />
         <Route path="/em-breve/:section" element={<ComingSoon />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

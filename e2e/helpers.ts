@@ -8,6 +8,7 @@ interface BankQuestion {
   status: string
   stem: string
   options: string[]
+  answer: number
 }
 
 export const PROFILE_NAME = 'Montenegro/RS 2026 — Nutricionista'

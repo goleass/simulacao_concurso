@@ -245,10 +245,10 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `e2e/results.spec.ts` covers: finishing a full exam lands on its result; reload keeps the same result; an unknown attempt id redirects to Início; "Revisar questões" opens question 1; "Voltar ao resultado" returns
-- [ ] Playwright MCP walk of finish → result → review → back at 390×844, no console errors, pt-BR text
-- [ ] Gate check passes: `npx vitest run --reporter=verbose && npx playwright test`
-- [ ] Test count: 5 tests pass in `e2e/results.spec.ts`
+- [x] `e2e/results.spec.ts` covers: finishing a full exam lands on its result; reload keeps the same result; an unknown attempt id redirects to Início; "Revisar questões" opens question 1; "Voltar ao resultado" returns
+- [x] Playwright MCP walk of finish → result → review → back at 390×844, no console errors, pt-BR text
+- [x] Gate check passes: `npx vitest run --reporter=verbose && npx playwright test`
+- [x] Test count: 5 tests pass in `e2e/results.spec.ts`
 
 **Tests**: e2e
 **Gate**: full
