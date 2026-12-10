@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { DiscardAttemptDialog } from '@/components/DiscardAttemptDialog'
 import { MiniSizeDialog } from '@/components/MiniSizeDialog'
-import { ShortageNotice } from '@/components/ShortageNotice'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { profiles, questions } from '@/data/bank'
@@ -60,7 +59,6 @@ export default function Home() {
   const [discardOpen, setDiscardOpen] = useState(false)
   const [pendingMode, setPendingMode] = useState<'full' | 'mini'>('full')
   const [sizeOpen, setSizeOpen] = useState(false)
-  const [notice, setNotice] = useState<{ id: string; warnings: string[] } | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -75,16 +73,6 @@ export default function Home() {
   }, [navigate])
 
   if (!data) return null
-  if (notice) {
-    return (
-      <main className="mx-auto flex max-w-md flex-col gap-4 p-4">
-        <ShortageNotice
-          warnings={notice.warnings}
-          onStart={() => navigate(`/attempt/${notice.id}`)}
-        />
-      </main>
-    )
-  }
   const { inProgress } = data
 
   const start = async (mode: 'full' | 'mini', size?: 10 | 20) => {
@@ -94,11 +82,6 @@ export default function Home() {
     if ('error' in result) {
       setError(result.error)
       setData(await loadHome())
-      setBusy(false)
-      return
-    }
-    if (result.warnings.length > 0) {
-      setNotice(result)
       setBusy(false)
       return
     }

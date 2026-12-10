@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { QuestionBody } from '@/components/QuestionBody'
 import { QuestionTopBar } from '@/components/QuestionTopBar'
+import { ShortageNotice } from '@/components/ShortageNotice'
 import { Button } from '@/components/ui/button'
 import { passages, profiles, questions } from '@/data/bank'
 import { getAttempt, saveCurrentIndex, toggleFlag } from '@/db/attempts'
@@ -23,6 +24,7 @@ export default function Question() {
   const [missing, setMissing] = useState(false)
   const [index, setIndex] = useState(0)
   const [fontSize, setFontSize] = useState(16)
+  const [noticeDone, setNoticeDone] = useState(false)
   const swipeStart = useRef<{ x: number; y: number } | null>(null)
 
   const profile = profiles.find((p) => p.id === attempt?.profile_id)
@@ -77,6 +79,20 @@ export default function Question() {
 
   if (missing) return <Navigate to="/" replace />
   if (!ready || !attempt || attempt.id !== id || !profile) return null
+
+  // The stored shortage warnings show before question 1 until something is answered.
+  const showNotice =
+    !noticeDone &&
+    attempt.warnings.length > 0 &&
+    index === 0 &&
+    attempt.items.every((i) => i.response === null)
+  if (showNotice) {
+    return (
+      <main className="mx-auto flex max-w-md flex-col gap-4 p-4">
+        <ShortageNotice warnings={attempt.warnings} onStart={() => setNoticeDone(true)} />
+      </main>
+    )
+  }
 
   const total = attempt.items.length
   const item = attempt.items[index]

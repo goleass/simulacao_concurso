@@ -89,14 +89,44 @@ test('shortage notice lists warnings before question 1', async ({ page }) => {
     'Faltam 9 questões de Conhecimentos Específicos',
   ]
   await expect(page.getByRole('listitem')).toHaveText(warnings)
-  await expect(page).toHaveURL('/')
   const [attempt] = await readAttempts(page)
+  await expect(page).toHaveURL(`/attempt/${attempt.id}`)
   expect(attempt.warnings).toEqual(warnings)
   expect(attempt.items).toHaveLength(1)
+  await expect(page.getByText('1 de 1', { exact: true })).toHaveCount(0)
 
   await page.getByRole('button', { name: 'Começar' }).click()
 
-  await expect(page).toHaveURL(`/attempt/${attempt.id}`)
+  await expect(page.getByText('1 de 1', { exact: true })).toBeVisible()
+  await expect(page.getByRole('listitem')).toHaveCount(0)
+})
+
+test('shortage notice survives reload and leaves once a question is answered', async ({
+  page,
+}) => {
+  await openHome(page)
+  await updateSettings(page, { official_only: true })
+  await page.getByRole('button', { name: 'Mini-simulado' }).click()
+  await page.getByRole('button', { name: '10 questões' }).click()
+  await expect(page.getByRole('button', { name: 'Começar' })).toBeVisible()
+
+  const [attempt] = await readAttempts(page)
+  expect(attempt.mode).toBe('mini')
+  expect(attempt.warnings.length).toBeGreaterThan(0)
+  await expect(page.getByRole('listitem')).toHaveText(attempt.warnings)
+
+  await page.reload()
+  await expect(page.getByRole('listitem')).toHaveText(attempt.warnings)
+
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Continuar simulado' }).click()
+  await expect(page.getByRole('listitem')).toHaveText(attempt.warnings)
+
+  await page.getByRole('button', { name: 'Começar' }).click()
+  await page.getByTestId('options').getByRole('button').first().click()
+  await page.reload()
+  await expect(page.getByText(`1 de ${attempt.items.length}`, { exact: true })).toBeVisible()
+  await expect(page.getByRole('listitem')).toHaveCount(0)
 })
 
 test('cancel keeps the in-progress attempt', async ({ page }) => {

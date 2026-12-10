@@ -535,6 +535,7 @@ Proof: run unit | ✓ startAttempt > creates and saves full attempt before retur
 
 **C17** - Shortage warnings like "Faltam 3 questões de Legislação Municipal" appear before question 1 with "Começar" (EXAM-17, Full exam AC 2)
 Proof: `npx playwright test e2e/home.spec.ts -g "shortage notice lists warnings before question 1"`
+Proof: `npx playwright test e2e/home.spec.ts -g "shortage notice survives reload and leaves once a question is answered"`
 
 **C18** - Zero eligible questions creates no attempt and returns "Não há questões disponíveis para este perfil." (EXAM-18, Full exam AC 3)
 Proof: run unit | ✓ startAttempt > creates no attempt when assemble returns zero questions
