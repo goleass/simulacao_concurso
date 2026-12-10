@@ -74,7 +74,7 @@ const hasUnique = (keys: string[]) => new Set(keys).size === keys.length
 export const backupSchema = z
   .strictObject({
     format_version: z.literal(1),
-    exported_at: z.iso.datetime(),
+    exported_at: z.iso.datetime({ offset: true }),
     app_version: z.string().min(1),
     attempts: z.array(attempt),
     stats: z.array(stats),

@@ -55,6 +55,11 @@ describe('parseBackup', () => {
     expect(await snapshot()).toEqual(before)
   })
 
+  it('accepts a file with a byte order mark and a UTC offset in exported_at', () => {
+    const backup = { ...validBackup(), exported_at: '2026-12-10T09:30:00-03:00' }
+    expect(parseBackup('\uFEFF' + JSON.stringify(backup))).toEqual({ ok: true, backup })
+  })
+
   it('returns the validated backup for a valid file', () => {
     const backup = validBackup()
     expect(parseBackup(JSON.stringify(backup))).toEqual({ ok: true, backup })

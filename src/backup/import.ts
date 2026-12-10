@@ -7,7 +7,8 @@ export type ParseResult = { ok: true; backup: Backup } | { ok: false; error: 'in
 export const parseBackup = (text: string): ParseResult => {
   let json: unknown
   try {
-    json = JSON.parse(text)
+    // editors and some file apps prepend a byte order mark
+    json = JSON.parse(text.replace(/^\uFEFF/, ''))
   } catch {
     return { ok: false, error: 'invalid' }
   }
