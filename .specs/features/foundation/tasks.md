@@ -200,9 +200,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `npx playwright install chromium` done
-- [ ] Gate check passes: `npx vitest run --reporter=verbose && npm run build && npx playwright test --reporter=list`
-- [ ] Test count: 1 e2e test passes
+- [x] `npx playwright install chromium` done
+- [x] Gate check passes: `npx vitest run --reporter=verbose && npm run build && npx playwright test --reporter=list`
+- [x] Test count: 1 e2e test passes
 
 **Tests**: e2e
 **Gate**: build
