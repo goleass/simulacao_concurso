@@ -475,9 +475,9 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `scripts/validate.test.ts` has `describe("validate cli")` with `exits 0 on a clean fixture bank`, `exits 1 and names the item on a broken fixture bank`, `exits 0 when every subject is below its minimum` and `passes on the e2e fixture bank`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 4 new tests pass
+- [x] `scripts/validate.test.ts` has `describe("validate cli")` with `exits 0 on a clean fixture bank`, `exits 1 and names the item on a broken fixture bank`, `exits 0 when every subject is below its minimum` and `passes on the e2e fixture bank`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 4 new tests pass
 
 **Tests**: unit
 **Gate**: quick
