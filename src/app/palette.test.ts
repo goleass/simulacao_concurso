@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const css = readFileSync('src/index.css', 'utf8')
@@ -70,6 +70,17 @@ const PAIRS: [string, string][] = [
   ['primary-foreground', 'primary'],
   ['secondary-foreground', 'secondary'],
   ['muted-foreground', 'background'],
+  ['muted-foreground', 'muted'],
+  ['muted-foreground', 'secondary'],
+  ['muted-foreground', 'card'],
+  ['destructive', 'background'],
+  ['destructive', 'card'],
+  ['success', 'background'],
+  ['success', 'card'],
+  ['foreground', 'correct'],
+  ['foreground', 'wrong'],
+  ['card-foreground', 'correct'],
+  ['card-foreground', 'wrong'],
   ['destructive-foreground', 'destructive'],
   ['accent-foreground', 'accent'],
   ['popover-foreground', 'popover'],
@@ -93,6 +104,20 @@ describe('palette', () => {
         const ratio = contrast(palette[foreground], palette[background])
         expect(ratio, `${name}: ${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5)
       }
+    }
+  })
+
+  it('screens and components use palette tokens, not light-only colours', () => {
+    const files = ['src/components', 'src/screens'].flatMap((dir) =>
+      (readdirSync(dir, { recursive: true }) as string[])
+        .filter((f) => f.endsWith('.tsx') && !f.endsWith('.test.tsx') && !f.startsWith('ui/'))
+        .map((f) => `${dir}/${f}`),
+    )
+    expect(files.length).toBeGreaterThan(10)
+    // amber-500 is the decorative flag marker on the grid (a graphic, 3:1 rule), not text.
+    const hardCoded = /\b(?:bg|text|border|ring)-(?:red|green|blue|yellow|orange|emerald|slate|gray|zinc|neutral|white|black)\b-?\d*/
+    for (const file of files) {
+      expect(readFileSync(file, 'utf8'), file).not.toMatch(hardCoded)
     }
   })
 })

@@ -18,8 +18,8 @@ export function OptionCard({ letter, text, selected, onSelect, review }: Props) 
       className={cn(
         'p-0 text-[length:inherit]',
         selected && 'bg-primary/10 ring-2 ring-primary',
-        review?.status === 'correct' && 'bg-green-100 ring-2 ring-green-600',
-        review?.status === 'wrong' && 'bg-red-100 ring-2 ring-red-600',
+        review?.status === 'correct' && 'bg-correct ring-2 ring-success',
+        review?.status === 'wrong' && 'bg-wrong ring-2 ring-destructive',
       )}
     >
       <button

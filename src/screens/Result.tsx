@@ -57,7 +57,7 @@ export default function Result() {
     <main className="mx-auto flex max-w-md flex-col gap-4 p-4">
       <header className="flex flex-col gap-1">
         <p className="text-sm text-muted-foreground">Resultado do simulado completo</p>
-        <h1 className={approved ? 'text-4xl font-bold text-green-700' : 'text-4xl font-bold text-destructive'}>
+        <h1 className={approved ? 'text-4xl font-bold text-success' : 'text-4xl font-bold text-destructive'}>
           {approved ? 'Aprovada' : 'Eliminada'}
         </h1>
         <p className="text-xl">{formatGrade(result.total, maxPoints)}</p>

@@ -40,7 +40,7 @@ export function QuestionBody({ question, passage, item, fontSize, onSelect, revi
         <img src={question.image} alt="Imagem da questão" className="max-w-full" />
       )}
       {review && question.status === 'voided' && (
-        <p className="font-semibold text-green-700">{VOIDED_NOTE}</p>
+        <p className="font-semibold text-success">{VOIDED_NOTE}</p>
       )}
       <div className="flex flex-col gap-2" data-testid="options">
         {item.option_order.map((original, displayed) => (
