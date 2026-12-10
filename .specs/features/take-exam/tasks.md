@@ -124,10 +124,10 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/db/db.test.ts` (fake-indexeddb) has the tests `db schema > opens simulado with four tables`, `db schema > stores attempt with every field`, `db schema > creates default settings row on first open`
-- [ ] Default row: `active_profile_id` "montenegro-2026-nutritionist", `theme` "system", `font_size` 16, `official_only` false
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 3 tests pass (no silent deletions)
+- [x] `src/db/db.test.ts` (fake-indexeddb) has the tests `db schema > opens simulado with four tables`, `db schema > stores attempt with every field`, `db schema > creates default settings row on first open`
+- [x] Default row: `active_profile_id` "montenegro-2026-nutritionist", `theme` "system", `font_size` 16, `official_only` false
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 3 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
