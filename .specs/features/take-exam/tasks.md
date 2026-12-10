@@ -326,9 +326,9 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/components/ShortageNotice.test.tsx` has `ShortageNotice > lists each warning`, `ShortageNotice > Começar starts the exam`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 2 tests pass (no silent deletions)
+- [x] `src/components/ShortageNotice.test.tsx` has `ShortageNotice > lists each warning`, `ShortageNotice > Começar starts the exam`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 2 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
