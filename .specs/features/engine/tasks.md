@@ -92,8 +92,8 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Types exported, field names per AD-001 (`question_id`, `option_order`, `in_mistakes`, `correct_streak`, `last_seen_at`)
-- [ ] `npm run build` passes
+- [x] Types exported, field names per AD-001 (`question_id`, `option_order`, `in_mistakes`, `correct_streak`, `last_seen_at`)
+- [x] `npm run build` passes
 
 **Tests**: none
 **Gate**: build
