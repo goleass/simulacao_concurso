@@ -685,7 +685,7 @@ Proof: run unit | ✓ validate cli > passes on the e2e fixture bank
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (T1–T6) returned at e762bae; batch 2 (Phases 2+3, T7–T15) worker started 2026-12-09
+**Dispatched:** batch 1 (T1–T6) returned at e762bae; batch 2 (T7–T15) returned at 7ec8278; batch 3 (Phase 4, T16–T21) worker started 2026-12-09
 **Walked:** none
 
 ---
