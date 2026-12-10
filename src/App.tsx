@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import DraftReview from '@/screens/DraftReview'
 import Grid from '@/screens/Grid'
 import Home from '@/screens/Home'
 import Mistakes from '@/screens/Mistakes'
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/mistakes/:id" element={<MistakesSession />} />
         <Route path="/practice" element={<PracticeSetup />} />
         <Route path="/practice/:id" element={<PracticeSession />} />
+        <Route path="/review" element={<DraftReview />} />
         <Route path="/em-breve/:section" element={<ComingSoon />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

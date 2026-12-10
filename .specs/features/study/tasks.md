@@ -210,11 +210,11 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Component tests `STD-13 …`, `STD-16 …`, `STD-19 …`, `STD-20 …`, `STD-22 …` pass
-- [ ] Playwright MCP: one draft approved, one flagged with a comment, empty state seen, no console errors
-- [ ] All visible text is pt-BR
-- [ ] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
-- [ ] Test count: ≥ 5 new tests pass
+- [x] Component tests `STD-13 …`, `STD-16 …`, `STD-19 …`, `STD-20 …`, `STD-22 …` pass
+- [x] Playwright MCP: one draft approved, one flagged with a comment, empty state seen, no console errors
+- [x] All visible text is pt-BR
+- [x] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
+- [x] Test count: ≥ 5 new tests pass
 
 **Tests**: unit
 **Gate**: quick
