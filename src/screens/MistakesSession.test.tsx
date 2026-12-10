@@ -89,13 +89,14 @@ describe('MistakesSession', () => {
     expect((await db.attempts.get('m'))!.items[0].response).toBe(1)
   })
 
-  it('finishes with the answered summary', async () => {
+  it('finishes with the answered summary after the last question', async () => {
     await show(3)
     await tap(2)
     await next()
     await tap(1)
     await next()
     await tap(2)
+    await userEvent.click(screen.getByRole('button', { name: 'Ver resumo' }))
 
     expect(await screen.findByText('2 de 3 acertos')).toBeInTheDocument()
     const saved = (await db.attempts.get('m'))!
@@ -105,6 +106,44 @@ describe('MistakesSession', () => {
       ['q1', true],
       ['q2', false],
     ])
+  })
+
+  it('shows the last correction before the summary', async () => {
+    await show(2)
+    await tap(2)
+    await next()
+    expect(screen.getByRole('button', { name: 'Ver resumo' })).toBeDisabled()
+
+    await tap(1)
+
+    expect(await screen.findByText('Explicação 1')).toBeInTheDocument()
+    expect(screen.getByText('Incorreta')).toBeInTheDocument()
+    expect(options().map((b) => b.getAttribute('data-status'))).toEqual([null, 'wrong', 'correct', null])
+    expect(screen.queryByText('Sessão encerrada')).not.toBeInTheDocument()
+    expect((await db.attempts.get('m'))!.finished_at).toBeNull()
+    expect(screen.getByRole('button', { name: 'Ver resumo' })).toBeEnabled()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Ver resumo' }))
+
+    expect(await screen.findByText('1 de 2 acertos')).toBeInTheDocument()
+    expect((await db.attempts.get('m'))!.finished_at).not.toBeNull()
+  })
+
+  it('reopens on the last item with its correction when every item was answered', async () => {
+    await db.attempts.add({
+      ...attemptOf(2),
+      items: attemptOf(2).items.map((it) => ({ ...it, response: 2 })),
+    })
+    render(
+      <MemoryRouter initialEntries={['/mistakes/m']}>
+        <Routes>
+          <Route path="/mistakes/:id" element={<MistakesSession />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(await screen.findByText('Explicação 1')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Ver resumo' })).toBeEnabled()
   })
 
   it('finishes with the answered summary when ending early', async () => {

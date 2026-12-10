@@ -167,6 +167,7 @@ Requirements appended by the fixer for verification findings; the approved crite
 - WHEN a `mistakes` attempt is finished THEN its Result screen SHALL be titled "Resultado de Refazer erros" and SHALL count only the answered items ("<n> de <m>" with m = answered items); skipped items are not wrong <!-- RES-44 -->
 - The Home "matéria mais fraca" SHALL ignore the items a `mistakes` attempt left unanswered <!-- RES-45 -->
 - The `mistakes` summary SHALL write "<n> de <m> acerto" when m is 1 and "<n> de <m> acertos" otherwise (singular is correct pt-BR); this refines the wording of RES-36 without changing it <!-- RES-46 -->
+- WHEN she answers the last question of a `mistakes` attempt THEN the system SHALL keep the attempt open and show that item's correction and explanation (RES-34), and SHALL finish and show the summary only on "Ver resumo"; "Encerrar" still ends early <!-- RES-47 -->
 <!-- ADDED-END -->
 
 ---
@@ -221,6 +222,7 @@ Requirements appended by the fixer for verification findings; the approved crite
 | RES-44 | Added after verification | Tasks | Verified |
 | RES-45 | Added after verification | Tasks | Verified |
 | RES-46 | Added after verification | Tasks | Verified |
+| RES-47 | Added after verification | Tasks | Verified |
 
 **Coverage:** 42 total, 0 mapped to tasks, 42 unmapped ⚠️ (tasks not written yet)
 

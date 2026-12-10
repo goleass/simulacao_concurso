@@ -65,6 +65,10 @@ test('a session drills only notebook questions and ends with the summary', async
   await expect(page.getByText('Incorreta', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Próxima' }).click()
   await answerCurrent(page)
+  // the last correction shows first; the summary waits for "Ver resumo"
+  await expect(page.getByText('Correta', { exact: true })).toBeVisible()
+  await expect(page.getByText('2 de 3 acertos', { exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Ver resumo' }).click()
 
   await expect(page.getByText('2 de 3 acertos', { exact: true })).toBeVisible()
   const stats = await readStats(page)
@@ -79,6 +83,7 @@ test('a question answered right in two consecutive sessions leaves the notebook'
   await seedNotebook(page, ['e2e-pt-3'])
   await startFromHome(page)
   await answerCurrent(page)
+  await page.getByRole('button', { name: 'Ver resumo' }).click()
   await expect(page.getByText('1 de 1 acerto', { exact: true })).toBeVisible()
   expect((await readStats(page))[0]).toMatchObject({ correct_streak: 1, in_mistakes: true })
 
@@ -86,6 +91,7 @@ test('a question answered right in two consecutive sessions leaves the notebook'
   await expect(page.getByText('1 questão no caderno de erros', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Refazer erros' }).click()
   await answerCurrent(page)
+  await page.getByRole('button', { name: 'Ver resumo' }).click()
   await expect(page.getByText('1 de 1 acerto', { exact: true })).toBeVisible()
   expect((await readStats(page))[0]).toMatchObject({ correct_streak: 2, in_mistakes: false })
 

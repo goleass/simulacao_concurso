@@ -38,7 +38,9 @@ export default function MistakesSession() {
         return
       }
       setFontSize(settings?.font_size ?? 16)
-      setIndex(Math.max(0, found.items.findIndex((i) => i.response === null)))
+      // every item answered but not finished yet: reopen on the last one, next to "Ver resumo"
+      const firstOpen = found.items.findIndex((i) => i.response === null)
+      setIndex(firstOpen === -1 ? found.items.length - 1 : firstOpen)
       setAttempt(found)
     })()
     return () => {
@@ -95,7 +97,6 @@ export default function MistakesSession() {
     setError(null)
     const items = attempt.items.map((it, i) => (i === index ? { ...it, response } : it))
     setAttempt({ ...attempt, items })
-    if (index === total - 1) await finish()
   }
 
   return (
@@ -149,9 +150,15 @@ export default function MistakesSession() {
         <Button variant="outline" className="h-12" onClick={() => void finish()}>
           Encerrar
         </Button>
-        <Button className="h-12" disabled={index === total - 1} onClick={() => setIndex(index + 1)}>
-          Próxima
-        </Button>
+        {index === total - 1 ? (
+          <Button className="h-12" disabled={!answered} onClick={() => void finish()}>
+            Ver resumo
+          </Button>
+        ) : (
+          <Button className="h-12" onClick={() => setIndex(index + 1)}>
+            Próxima
+          </Button>
+        )}
       </footer>
     </div>
   )

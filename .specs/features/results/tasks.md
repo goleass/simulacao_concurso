@@ -426,8 +426,11 @@ Proof: run unit | ✓ MistakesSession > shows the correction right after answeri
 **C35** - After correction the response cannot change (RES-35, AC 5)
 Proof: run unit | ✓ MistakesSession > locks the response after correction
 
-**C36** - Answering the last question or "Encerrar" finishes and shows "<n> de <m> acertos" with m = answered items (RES-36, AC 6)
-Proof: run unit | ✓ MistakesSession > finishes with the answered summary
+**C36** - Answering the last question and then "Ver resumo" finishes and shows "<n> de <m> acertos" with m = answered items (RES-36, AC 6)
+Proof: run unit | ✓ MistakesSession > finishes with the answered summary after the last question
+
+**C48** - "Encerrar" with unanswered items finishes and shows "<n> de <m> acertos" with m = answered items (RES-36, AC 6)
+Proof: run unit | ✓ MistakesSession > finishes with the answered summary when ending early
 
 **C37** - Unanswered items of an ended mistakes session change no stats (RES-37, AC 7)
 Proof: run unit | ✓ computeAttemptStats > skips unanswered items of a mistakes attempt
@@ -458,6 +461,9 @@ Proof: run unit | ✓ homeSummary > weakest subject ignores the items skipped in
 
 **C46** - The mistakes summary reads "0 de 1 acerto" and "1 de 1 acerto" for one answered item and "2 de 2 acertos" for two (RES-46)
 Proof: run unit | ✓ MistakesSession > words the summary in singular for one answered item and plural otherwise
+
+**C47** - Answering the last mistakes question shows its correction and explanation first and the summary only after "Ver resumo" (RES-47)
+Proof: run unit | ✓ MistakesSession > shows the last correction before the summary
 
 ---
 
