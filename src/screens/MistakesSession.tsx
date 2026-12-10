@@ -84,6 +84,14 @@ export default function MistakesSession() {
   if (!question) return <Navigate to="/" replace />
   const passage = passages.find((p) => p.id === question.passage_id)
   const answered = item.response !== null
+  const voided = question.status === 'voided'
+  const correct = isCorrect(attempt, index)
+  const alertTitle = voided ? 'Anulada' : correct ? 'Correta' : 'Incorreta'
+  const alertText = voided
+    ? 'Questões anuladas contam como acerto.'
+    : correct
+      ? 'Você acertou esta questão.'
+      : 'A alternativa correta está destacada.'
 
   const answer = async (displayed: number) => {
     if (answered) return
@@ -124,11 +132,9 @@ export default function MistakesSession() {
         />
         {answered && (
           <>
-            <Alert variant={isCorrect(attempt, index) ? 'default' : 'destructive'}>
-              <AlertTitle>{isCorrect(attempt, index) ? 'Correta' : 'Incorreta'}</AlertTitle>
-              <AlertDescription>
-                {isCorrect(attempt, index) ? 'Você acertou esta questão.' : 'A alternativa correta está destacada.'}
-              </AlertDescription>
+            <Alert variant={correct ? 'default' : 'destructive'}>
+              <AlertTitle>{alertTitle}</AlertTitle>
+              <AlertDescription>{alertText}</AlertDescription>
             </Alert>
             <Card>
               <CardContent style={{ fontSize }}>

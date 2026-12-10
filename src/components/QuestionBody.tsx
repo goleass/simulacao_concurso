@@ -18,7 +18,11 @@ interface Props {
   review?: boolean
 }
 
-const reviewOf = (original: number, response: number | null, answer: number) => {
+/** A voided question counts as correct (as the score does), so no option is marked right or wrong. */
+const VOIDED_NOTE = 'Anulada — conta como acerto'
+
+const reviewOf = (original: number, response: number | null, answer: number, voided: boolean) => {
+  if (voided) return { status: null, label: null }
   const chosen = response === original
   if (original === answer) return { status: 'correct' as const, label: chosen ? 'Correta (sua resposta)' : 'Correta' }
   if (chosen) return { status: 'wrong' as const, label: 'Errada (sua resposta)' }
@@ -35,6 +39,9 @@ export function QuestionBody({ question, passage, item, fontSize, onSelect, revi
       {question.image && (
         <img src={question.image} alt="Imagem da questão" className="max-w-full" />
       )}
+      {review && question.status === 'voided' && (
+        <p className="font-semibold text-green-700">{VOIDED_NOTE}</p>
+      )}
       <div className="flex flex-col gap-2" data-testid="options">
         {item.option_order.map((original, displayed) => (
           <OptionCard
@@ -43,7 +50,7 @@ export function QuestionBody({ question, passage, item, fontSize, onSelect, revi
             text={question.options[original]}
             selected={item.response === original}
             onSelect={() => onSelect?.(displayed)}
-            review={review ? reviewOf(original, item.response, question.answer) : undefined}
+            review={review ? reviewOf(original, item.response, question.answer, question.status === 'voided') : undefined}
           />
         ))}
       </div>

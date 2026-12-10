@@ -465,6 +465,12 @@ Proof: run unit | ✓ MistakesSession > words the summary in singular for one an
 **C47** - Answering the last mistakes question shows its correction and explanation first and the summary only after "Ver resumo" (RES-47)
 Proof: run unit | ✓ MistakesSession > shows the last correction before the summary
 
+**C49** - The review of a voided question shows "Anulada — conta como acerto" and no right or wrong mark, for a chosen option, a blank item and the stored answer (RES-48)
+Proof: run unit | ✓ Review > marks a voided question as Anulada instead of right or wrong
+
+**C50** - The mistakes session marks a voided question "Anulada — conta como acerto", not Correta/Incorreta, and counts it as a hit (RES-49)
+Proof: run unit | ✓ MistakesSession > marks a voided question as Anulada and counts it as a hit
+
 ---
 
 ## Handoff

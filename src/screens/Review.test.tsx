@@ -26,6 +26,7 @@ vi.mock('@/data/bank', async (importActual) => {
         status: 'official',
       }),
       makeQuestion({ id: 'q-wrong', stem: 'Enunciado da segunda', options: opts('q-wrong'), answer: 2, explanation: 'Explicação da segunda' }),
+      makeQuestion({ id: 'q-void', stem: 'Enunciado da anulada', options: opts('q-void'), answer: 2, explanation: 'Explicação da anulada', status: 'voided' }),
       makeQuestion({ id: 'q-blank', stem: 'Enunciado da terceira', options: opts('q-blank'), answer: 3, explanation: 'Explicação da terceira', source: { type: 'variation', of: 'x' } }),
     ],
   }
@@ -168,6 +169,35 @@ describe('Review', () => {
     await stem('Enunciado da segunda')
     swipe(100, 300)
     await stem('Enunciado da primeira')
+  })
+
+  it('marks a voided question as Anulada instead of right or wrong', async () => {
+    await db.attempts.add({
+      ...attempt,
+      id: 'v',
+      items: [
+        // chose a different option than the stored answer (original 2)
+        { question_id: 'q-void', option_order: [0, 1, 2, 3], response: 0, flagged: false },
+        { question_id: 'q-void', option_order: [0, 1, 2, 3], response: null, flagged: false },
+        { question_id: 'q-void', option_order: [0, 1, 2, 3], response: 2, flagged: false },
+      ],
+    })
+    for (const index of [0, 1, 2]) {
+      cleanup()
+      render(
+        <MemoryRouter initialEntries={[`/result/v/review/${index}`]}>
+          <Routes>
+            <Route path="/result/:id/review/:index" element={<Review />} />
+          </Routes>
+        </MemoryRouter>,
+      )
+
+      await screen.findByTestId('stem')
+      expect(screen.getByText('Anulada — conta como acerto')).toBeInTheDocument()
+      expect(options().map((b) => b.getAttribute('data-status'))).toEqual([null, null, null, null])
+      expect(screen.queryByText(/Errada/)).not.toBeInTheDocument()
+      expect(screen.queryByText(/Correta/)).not.toBeInTheDocument()
+    }
   })
 
   it('goes back to the result of the same attempt', async () => {

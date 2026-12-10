@@ -168,6 +168,8 @@ Requirements appended by the fixer for verification findings; the approved crite
 - The Home "matéria mais fraca" SHALL ignore the items a `mistakes` attempt left unanswered <!-- RES-45 -->
 - The `mistakes` summary SHALL write "<n> de <m> acerto" when m is 1 and "<n> de <m> acertos" otherwise (singular is correct pt-BR); this refines the wording of RES-36 without changing it <!-- RES-46 -->
 - WHEN she answers the last question of a `mistakes` attempt THEN the system SHALL keep the attempt open and show that item's correction and explanation (RES-34), and SHALL finish and show the summary only on "Ver resumo"; "Encerrar" still ends early <!-- RES-47 -->
+- IF a question in the review is `voided` THEN the review SHALL show "Anulada — conta como acerto" and SHALL mark no option as right or wrong, whatever she chose or left blank (a voided question counts as correct, as the score does) <!-- RES-48 -->
+- IF a `mistakes` item is a `voided` question THEN the session SHALL show "Anulada — conta como acerto" with no right or wrong mark, count it as a hit in the summary, and not show "Correta" or "Incorreta" <!-- RES-49 -->
 <!-- ADDED-END -->
 
 ---
@@ -223,6 +225,8 @@ Requirements appended by the fixer for verification findings; the approved crite
 | RES-45 | Added after verification | Tasks | Verified |
 | RES-46 | Added after verification | Tasks | Verified |
 | RES-47 | Added after verification | Tasks | Verified |
+| RES-48 | Added after verification | Tasks | Verified |
+| RES-49 | Added after verification | Tasks | Verified |
 
 **Coverage:** 42 total, 0 mapped to tasks, 42 unmapped ⚠️ (tasks not written yet)
 

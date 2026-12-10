@@ -10,15 +10,25 @@ vi.mock('@/data/bank', async (importActual) => {
   const { makeQuestion } = await import('@/engine/fixtures')
   return {
     ...(await importActual<typeof import('@/data/bank')>()),
-    questions: [0, 1, 2, 3, 4].map((i) =>
+    questions: [
+      ...[0, 1, 2, 3, 4].map((i) =>
+        makeQuestion({
+          id: `q${i}`,
+          stem: `Enunciado ${i}`,
+          options: [`Zero ${i}`, `Um ${i}`, `Dois ${i}`, `Três ${i}`],
+          answer: 2,
+          explanation: `Explicação ${i}`,
+        }),
+      ),
       makeQuestion({
-        id: `q${i}`,
-        stem: `Enunciado ${i}`,
-        options: [`Zero ${i}`, `Um ${i}`, `Dois ${i}`, `Três ${i}`],
+        id: 'qv',
+        stem: 'Enunciado anulada',
+        options: ['Zero v', 'Um v', 'Dois v', 'Três v'],
         answer: 2,
-        explanation: `Explicação ${i}`,
+        explanation: 'Explicação anulada',
+        status: 'voided',
       }),
-    ),
+    ],
   }
 })
 
@@ -87,6 +97,32 @@ describe('MistakesSession', () => {
     expect(options().every((b) => b.hasAttribute('disabled'))).toBe(true)
     expect(options().map((b) => b.getAttribute('data-status'))).toEqual([null, 'wrong', 'correct', null])
     expect((await db.attempts.get('m'))!.items[0].response).toBe(1)
+  })
+
+  it('marks a voided question as Anulada and counts it as a hit', async () => {
+    await db.attempts.add({
+      ...attemptOf(1),
+      items: [{ question_id: 'qv', option_order: [0, 1, 2, 3], response: null, flagged: false }],
+    })
+    render(
+      <MemoryRouter initialEntries={['/mistakes/m']}>
+        <Routes>
+          <Route path="/mistakes/:id" element={<MistakesSession />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    await screen.findByTestId('stem')
+
+    await tap(0)
+
+    expect(await screen.findByText('Anulada — conta como acerto')).toBeInTheDocument()
+    expect(screen.getByText('Anulada')).toBeInTheDocument()
+    expect(screen.queryByText('Incorreta')).not.toBeInTheDocument()
+    expect(screen.queryByText('Correta')).not.toBeInTheDocument()
+    expect(options().map((b) => b.getAttribute('data-status'))).toEqual([null, null, null, null])
+
+    await userEvent.click(screen.getByRole('button', { name: 'Ver resumo' }))
+    expect(await screen.findByText('1 de 1 acerto')).toBeInTheDocument()
   })
 
   it('finishes with the answered summary after the last question', async () => {
