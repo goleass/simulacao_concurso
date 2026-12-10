@@ -182,10 +182,10 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `src/screens/Result.test.tsx` covers every requirement above with seeded attempts: aprovada; eliminada by Conhecimentos Específicos ("Conhecimentos Específicos: 4 acertos, mínimo 5"); eliminada by total ("Total 38,25, mínimo 40"); component rows in profile order; below-minimum row marked; time spent; timed-out duration; stored result shown even after the bank changes; missing/unfinished attempt redirects; zero answers shows "0,00 de 80,00"; a short subject shows its real item count
-- [ ] Playwright MCP: open a finished attempt's result at 390×844, check the snapshot, no console errors, all visible text in pt-BR
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 12 tests pass in `src/screens/Result.test.tsx`
+- [x] `src/screens/Result.test.tsx` covers every requirement above with seeded attempts: aprovada; eliminada by Conhecimentos Específicos ("Conhecimentos Específicos: 4 acertos, mínimo 5"); eliminada by total ("Total 38,25, mínimo 40"); component rows in profile order; below-minimum row marked; time spent; timed-out duration; stored result shown even after the bank changes; missing/unfinished attempt redirects; zero answers shows "0,00 de 80,00"; a short subject shows its real item count
+- [x] Playwright MCP: open a finished attempt's result at 390×844, check the snapshot, no console errors, all visible text in pt-BR
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 12 tests pass in `src/screens/Result.test.tsx`
 
 **Tests**: component
 **Gate**: quick
