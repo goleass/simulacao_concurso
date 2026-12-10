@@ -661,7 +661,7 @@ Proof: `npx playwright test e2e/grid.spec.ts -g "finalizar dialog wording for 1,
 
 The feature's live state, written as it happens - a compaction gives no warning.
 
-**Settled mid-build:** none
+**Settled mid-build:** EXAM-02's "displayed index" is superseded by EXAM-49: the stored `response` is the original option index (engine convention; `option_order[displayed]`), approved text of EXAM-02 untouched. EXAM-50: one blank reads "1 questão em branco" (singular is correct pt-BR), other n read "<n> questões".
 **Dispatched:** batches 1–3 returned (HEAD 2952e95); Verifier dispatched 2026-12-10 (no capture cited, no screens sub-agent)
 **Walked:** e2e-mode build (`npm run build -- --mode e2e`, `vite preview --outDir dist-e2e --port 4180`; clear any stale service worker). Home 390x844 fresh state: profile name, 6 buttons, "Nenhum simulado completo ainda", "Sem dados ainda". Mini-simulado → "10 questões" → back → "Continuar simulado" card "Mini-simulado, 0 de 10 respondidas". Question 360x800: Marcar, answer, A+, Próxima, swipe left to "3 de 10", reload keeps state. Grid: 3 states, Finalizar dialog "Você deixou 3 questões em branco.", confirm → `/result/<id>` ("Em breve", the results feature owns it). Full exam: "1 de 40", 3:30:00 countdown, finish → Home "1,50 de 80 (Eliminada)". No console errors; all text pt-BR.
 
