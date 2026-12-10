@@ -351,10 +351,10 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `e2e/pwa.spec.ts` has the tests named in C23, C24
-- [ ] `npm run build` emits `dist/index.html`, `dist/manifest.webmanifest`, `dist/sw.js` (C34)
-- [ ] Gate check passes: `npx vitest run && npm run build && npx playwright test`
-- [ ] Test count: at least 2 tests in `e2e/pwa.spec.ts` pass
+- [x] `e2e/pwa.spec.ts` has the tests named in C23, C24
+- [x] `npm run build` emits `dist/index.html`, `dist/manifest.webmanifest`, `dist/sw.js` (C34)
+- [x] Gate check passes: `npx vitest run && npm run build && npx playwright test`
+- [x] Test count: at least 2 tests in `e2e/pwa.spec.ts` pass
 
 **Tests**: e2e
 **Gate**: full
