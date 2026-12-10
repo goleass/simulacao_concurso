@@ -12,7 +12,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Status**: Approved
 **Approved**: 2026-12-09 - user: "aprovado, pode começar pela foundation"
 **Build**: `npm run build; npm run lint`
-**Run unit**: `npx vitest run src/db/settings.test.ts src/db/clearHistory.test.ts src/app src/screens/Settings.test.tsx src/screens/settings src/backup src/components/StorageWarning.test.tsx src/components/UpdatePrompt.test.tsx scripts/vercel-config.test.ts --reporter=verbose`
+**Run unit**: `npx vitest run src/db/settings.test.ts src/db/clearHistory.test.ts src/db/assemblyOptions.test.ts src/app src/screens/Settings.test.tsx src/screens/settings src/backup src/components/StorageWarning.test.tsx src/components/UpdatePrompt.test.tsx scripts/vercel-config.test.ts --reporter=verbose`
 
 **Preconditions**: `foundation` and `take-exam` are executed: the Dexie schema with `attempts`, `stats`, `reviews`, `settings` (row key `app`: `active_profile_id`, `theme`, `font_size`, `official_only`) exists in `src/db/db.ts`; the Question screen reads `settings.font_size`; Vitest, Playwright and shadcn/ui are configured. `results` and `study` may or may not be executed; nothing here depends on them.
 
