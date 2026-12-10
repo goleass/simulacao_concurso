@@ -132,10 +132,10 @@ T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] A bank with one question per status and two subjects returns only `official`/`reviewed` of the requested subject
-- [ ] With `officialOnly` true only `official` returns
-- [ ] Gate check passes: `npx vitest run src/engine --reporter=verbose`
-- [ ] Test count: 2 tests pass (no silent deletions)
+- [x] A bank with one question per status and two subjects returns only `official`/`reviewed` of the requested subject
+- [x] With `officialOnly` true only `official` returns
+- [x] Gate check passes: `npx vitest run src/engine --reporter=verbose`
+- [x] Test count: 2 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
