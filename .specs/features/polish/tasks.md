@@ -392,10 +392,10 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `e2e/offline.spec.ts` has the tests named in C25, C26
-- [ ] Playwright MCP: offline mode in the browser, Home renders, a mini exam reaches its result
-- [ ] Gate check passes: `npx vitest run && npm run build && npx playwright test`
-- [ ] Test count: at least 2 tests in `e2e/offline.spec.ts` pass
+- [x] `e2e/offline.spec.ts` has the tests named in C25, C26
+- [x] Playwright MCP: offline mode in the browser, Home renders, a mini exam reaches its result
+- [x] Gate check passes: `npx vitest run && npm run build && npx playwright test`
+- [x] Test count: at least 2 tests in `e2e/offline.spec.ts` pass
 
 **Tests**: e2e
 **Gate**: full
