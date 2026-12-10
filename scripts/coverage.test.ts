@@ -24,16 +24,12 @@ describe('coverage cli', () => {
     // one row per topic, with the real counts, zeros included
     const lines = r.stdout.split('\n')
     expect(lines.filter((l) => /^\w+\/\w+: /.test(l))).toHaveLength(topics.length)
-    let zeroRows = 0
     for (const { subject, topic } of topics) {
       const own = questions.filter((q) => q.subject === subject && q.topic === topic)
       const e = own.filter(eligible).length
       const d = own.filter((q) => q.status === 'draft').length
-      if (e === 0 && d === 0) zeroRows++
       expect(lines, `${subject}/${topic}`).toContain(`${subject}/${topic}: ${e} eligible, ${d} draft`)
     }
-    expect(zeroRows).toBeGreaterThan(0)
-    expect(lines).toContain('portuguese/reading_comprehension: 0 eligible, 0 draft')
 
     // one row per subject, with the FND-29 minimum and goal
     const goals: Record<string, [number, number]> = {

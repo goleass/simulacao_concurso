@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 describe("repo", () => {
@@ -11,27 +11,12 @@ describe("repo", () => {
     expect(lines).toContain("exams/**/*.pdf");
   });
 
-  it("raw PDFs moved to exams/_raw", () => {
-    expect(readdirSync("exams/_raw").sort()).toEqual(
-      [
-        "34627519_nutricionista.pdf",
-        "gabarito (1).pdf",
-        "gabarito (2).pdf",
-        "gabarito (3).pdf",
-        "gabarito (4).pdf",
-        "gabarito (5).pdf",
-        "gabarito_definitivo.pdf",
-        "gabarito.pdf",
-        "nutricionista (1).pdf",
-        "nutricionista (2).pdf",
-        "nutricionista (3).pdf",
-        "nutricionista (4).pdf",
-        "nutricionista.pdf",
-        "nutricionista_processo_seletivo.pdf",
-        "nutricionista_secretaria_de_saude.pdf",
-        "pinheiro-preto-sc-2026-educacao_prova.pdf",
-      ].sort(),
-    );
+  it("exam PDFs are organised under exams/ with an index", () => {
+    // PDFs are git-ignored; the tracked index lists each organised exam folder
+    const index = JSON.parse(readFileSync("exams/index.json", "utf8")) as {
+      exams: { folder: string }[];
+    };
+    expect(index.exams.length).toBeGreaterThan(0);
     expect(existsSync("docs/_raw")).toBe(false);
   });
 
