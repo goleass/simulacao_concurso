@@ -1,0 +1,23 @@
+{
+  "id": "bad-profile",
+  "name": "Perfil de teste",
+  "board": "FUNDATEC",
+  "duration_min": 60,
+  "min_total_points": 1,
+  "components": [
+    {
+      "subject": "portuguese",
+      "name": "Língua Portuguesa",
+      "questions": 1,
+      "points": 1,
+      "min_correct": 5
+    },
+    {
+      "subject": "computing",
+      "name": "Informática",
+      "questions": 1,
+      "points": 1,
+      "min_correct": 0
+    }
+  ]
+}

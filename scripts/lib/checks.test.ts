@@ -12,6 +12,15 @@ describe('checks', () => {
     expect(errors[0]).toContain('data/questions/bank.json')
     expect(errors[0]).toContain('bad-1')
     expect(errors[0]).toContain('answer')
+
+    // passage, profile and topic entries fail the same way
+    const others = errorsOf('schema-failure-other')
+    expect(others).toHaveLength(3)
+    // topics have no id: the locator is the position in the file (second entry)
+    expect(others.find((e) => e.includes('data/topics.json'))).toContain('topic #2: name')
+    expect(others.find((e) => e.includes('data/passages/bank.json'))).toContain('p-bad: content')
+    const profile = others.find((e) => e.includes('data/profiles/profile.json'))
+    expect(profile).toContain('bad-profile: components.0.min_correct')
   })
 
   it('reports duplicated id with both files', () => {
