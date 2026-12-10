@@ -190,6 +190,9 @@ export default function Home() {
         <Link to="/review" className="flex min-h-12 items-center underline">
           Revisão de rascunhos
         </Link>
+        <Link to="/settings" className="flex min-h-12 items-center underline">
+          Configurações
+        </Link>
       </nav>
 
       <DiscardAttemptDialog

@@ -140,4 +140,21 @@ describe('Home', () => {
 
     expect(await screen.findByText('Configurar treino')).toBeInTheDocument()
   })
+
+  it('opens the settings screen from the Configurações link', async () => {
+    await db.attempts.clear()
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/settings" element={<p>Tela de configurações</p>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    await user.click(await screen.findByRole('link', { name: 'Configurações' }))
+
+    expect(await screen.findByText('Tela de configurações')).toBeInTheDocument()
+  })
 })

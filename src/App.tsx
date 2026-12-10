@@ -11,6 +11,7 @@ import PracticeSetup from '@/screens/PracticeSetup'
 import Question from '@/screens/Question'
 import Result from '@/screens/Result'
 import Review from '@/screens/Review'
+import Settings from '@/screens/Settings'
 
 export default function App() {
   useTheme()
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/practice/:id" element={<PracticeSession />} />
         <Route path="/performance" element={<Performance />} />
         <Route path="/review" element={<DraftReview />} />
+        <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

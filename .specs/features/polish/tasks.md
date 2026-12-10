@@ -140,12 +140,12 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/screens/Settings.test.tsx` has the tests named in C1, C2, C3, C36 and the screen-level test in C6
-- [ ] Route `/settings` registered and linked from Home with the label "Configurações"
-- [ ] Playwright MCP: open `/settings` at 390×844, change each control, reload, values persist; snapshot shows no console errors
-- [ ] Every visible text on the screen is pt-BR
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: at least 6 tests in `src/screens/Settings.test.tsx` pass
+- [x] `src/screens/Settings.test.tsx` has the tests named in C1, C2, C3, C36 and the screen-level test in C6
+- [x] Route `/settings` registered and linked from Home with the label "Configurações"
+- [x] Playwright MCP: open `/settings` at 390×844, change each control, reload, values persist; snapshot shows no console errors
+- [x] Every visible text on the screen is pt-BR
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: at least 6 tests in `src/screens/Settings.test.tsx` pass
 
 **Tests**: component
 **Gate**: quick
