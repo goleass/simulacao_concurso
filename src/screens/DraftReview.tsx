@@ -41,6 +41,8 @@ export default function DraftReview() {
   const [problemOpen, setProblemOpen] = useState(false)
   const [comment, setComment] = useState('')
   const [error, setError] = useState<string | null>(null)
+  // Drafts decided in this session are not shown again, even if the selector makes them pending.
+  const [decided, setDecided] = useState<ReadonlySet<string>>(new Set())
 
   useEffect(() => {
     let cancelled = false
@@ -53,12 +55,13 @@ export default function DraftReview() {
   }, [])
 
   if (!reviews) return null
-  const draft = pendingDrafts(questions, reviews)[0]
+  const draft = pendingDrafts(questions, reviews).find((q) => !decided.has(q.id))
   const counts = reviewCounts(questions, reviews)
 
   const decide = async (decision: Review['decision'], text: string) => {
     try {
       await saveReview(draft.id, decision, text)
+      setDecided((ids) => new Set(ids).add(draft.id))
       setReviews(await listReviews())
       setError(null)
       setProblemOpen(false)

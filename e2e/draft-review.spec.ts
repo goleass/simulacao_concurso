@@ -97,3 +97,30 @@ test('STD-21 export downloads the decisions as reviews-YYYY-MM-DD.json', async (
   ])
   expect(errors).toEqual([])
 })
+
+test('STD-42 a draft decided in this session is not shown again, even when STD-39 makes it pending', async ({
+  page,
+}) => {
+  const errors = trackErrors(page)
+  // Every fixture draft has updated_at 2026-12-09, so a same-day problem review makes it pending again.
+  await page.clock.setFixedTime(new Date(2026, 11, 9, 12, 0, 0))
+  await openReview(page)
+  const stem = page.getByTestId('stem')
+  await expect(stem).toHaveText('Questão de teste e2e-draft-1: qual é a alternativa correta?')
+
+  await page.getByRole('button', { name: 'Tem problema' }).click()
+  await page.getByRole('dialog').getByRole('textbox', { name: 'Comentário' }).fill('Gabarito errado')
+  await page.getByRole('dialog').getByRole('button', { name: 'Confirmar' }).click()
+
+  await expect(page.getByText('1 decisão salva', { exact: true })).toBeVisible()
+  await expect(page.getByText('4 rascunhos pendentes', { exact: true })).toBeVisible()
+  await expect(stem).toHaveText('Questão de teste e2e-draft-2: qual é a alternativa correta?')
+
+  await page.getByRole('button', { name: 'Aprovar' }).click()
+  await expect(stem).toHaveText('Questão de teste e2e-draft-3: qual é a alternativa correta?')
+
+  await page.reload()
+  await expect(page.getByText('3 rascunhos pendentes', { exact: true })).toBeVisible()
+  await expect(stem).toHaveText('Questão de teste e2e-draft-1: qual é a alternativa correta?')
+  expect(errors).toEqual([])
+})
