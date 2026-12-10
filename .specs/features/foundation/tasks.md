@@ -411,10 +411,10 @@ T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `scripts/lib/read-bank.test.ts` has `describe("read bank")` with `reports invalid JSON with the file name` and `reports a file that is not a list`
-- [ ] `tests/unit/single-source.test.ts` has `describe("single source")` with `no zod schema defined outside src/schemas`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 3 new tests pass
+- [x] `scripts/lib/read-bank.test.ts` has `describe("read bank")` with `reports invalid JSON with the file name` and `reports a file that is not a list`
+- [x] `tests/unit/single-source.test.ts` has `describe("single source")` with `no zod schema defined outside src/schemas`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 3 new tests pass
 
 **Tests**: unit
 **Gate**: quick
