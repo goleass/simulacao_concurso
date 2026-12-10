@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { QuestionBody } from '@/components/QuestionBody'
 import { QuestionTopBar } from '@/components/QuestionTopBar'
@@ -8,10 +8,9 @@ import { passages, profiles, questions } from '@/data/bank'
 import { getAttempt, saveCurrentIndex, toggleFlag } from '@/db/attempts'
 import { db } from '@/db/db'
 import { remainingSeconds } from '@/lib/countdown'
+import { useSwipe } from '@/lib/useSwipe'
 import { finishAttempt } from '@/db/finishAttempt'
 import { useAttemptStore } from '@/store/attemptStore'
-
-const SWIPE_MIN_PX = 60
 
 export default function Question() {
   const { id = '' } = useParams()
@@ -25,7 +24,7 @@ export default function Question() {
   const [index, setIndex] = useState(0)
   const [fontSize, setFontSize] = useState(16)
   const [noticeDone, setNoticeDone] = useState(false)
-  const swipeStart = useRef<{ x: number; y: number } | null>(null)
+  const swipe = useSwipe()
 
   const profile = profiles.find((p) => p.id === attempt?.profile_id)
   const mode = attempt?.mode
@@ -115,22 +114,11 @@ export default function Question() {
     if (fresh) load(fresh)
   }
 
-  const onPointerDown = (e: PointerEvent) => {
-    swipeStart.current = { x: e.clientX, y: e.clientY }
-  }
-  const onPointerUp = (e: PointerEvent) => {
-    const start = swipeStart.current
-    swipeStart.current = null
-    if (!start) return
-    const dx = e.clientX - start.x
-    const dy = e.clientY - start.y
-    if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) <= Math.abs(dy)) return
-    if (dx < 0 && index < total - 1) goTo(index + 1)
-    else if (dx > 0) previous()
-  }
-
   return (
-    <div className="touch-pan-y" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
+    <div
+      className="touch-pan-y"
+      {...swipe(() => index < total - 1 && goTo(index + 1), previous)}
+    >
       <QuestionTopBar
         mode={attempt.mode}
         startedAt={attempt.started_at}

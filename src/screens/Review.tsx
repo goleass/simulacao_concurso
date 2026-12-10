@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Navigate, useNavigate, useParams } from 'react-router'
@@ -10,8 +10,7 @@ import { getAttempt } from '@/db/attempts'
 import { db, type Attempt } from '@/db/db'
 import { materialize } from '@/engine'
 import { sourceLine } from '@/lib/sourceLine'
-
-const SWIPE_MIN_PX = 60
+import { useSwipe } from '@/lib/useSwipe'
 
 export default function Review() {
   const { id = '', index: indexParam = '0' } = useParams()
@@ -19,7 +18,7 @@ export default function Review() {
   const [attempt, setAttempt] = useState<Attempt | null>(null)
   const [missing, setMissing] = useState(false)
   const [fontSize, setFontSize] = useState(16)
-  const swipeStart = useRef<{ x: number; y: number } | null>(null)
+  const swipe = useSwipe()
 
   useEffect(() => {
     let cancelled = false
@@ -52,26 +51,11 @@ export default function Review() {
   const previous = () => index > 0 && goTo(index - 1)
   const next = () => index < displayed.length - 1 && goTo(index + 1)
 
-  const onPointerDown = (e: PointerEvent) => {
-    swipeStart.current = { x: e.clientX, y: e.clientY }
-  }
-  const onPointerUp = (e: PointerEvent) => {
-    const start = swipeStart.current
-    swipeStart.current = null
-    if (!start) return
-    const dx = e.clientX - start.x
-    const dy = e.clientY - start.y
-    if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) <= Math.abs(dy)) return
-    if (dx < 0) next()
-    else previous()
-  }
-
   return (
     <div
       data-testid="review-area"
       className="touch-pan-y"
-      onPointerDown={onPointerDown}
-      onPointerUp={onPointerUp}
+      {...swipe(next, previous)}
     >
       <main className="mx-auto flex min-h-screen max-w-md flex-col gap-4 px-4 pt-4 pb-28">
         <header className="flex items-center justify-between">
