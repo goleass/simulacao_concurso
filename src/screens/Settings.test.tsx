@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { db } from '@/db/db'
+import { db, type Attempt } from '@/db/db'
 import { getSettings, updateSettings } from '@/db/settings'
 import Home from './Home'
 import Settings from './Settings'
@@ -24,6 +24,22 @@ const useProfiles = (count: 1 | 2) => {
     bank.profiles.push({ ...bank.profiles[0], id: 'second-profile', name: SECOND })
   }
 }
+
+const inProgress: Attempt = {
+  id: 'open-attempt',
+  profile_id: 'montenegro-2026-nutritionist',
+  mode: 'mini',
+  started_at: 1_700_000_000_000,
+  finished_at: null,
+  remaining_s: 0,
+  items: [{ question_id: 'q1', option_order: [0, 1, 2, 3], response: 0, flagged: false }],
+  current_index: 0,
+  warnings: [],
+  result: null,
+}
+
+const DIALOG_TEXT =
+  'Há um simulado em andamento. Trocar de perfil descarta esse simulado. Continuar?'
 
 const renderSettings = () =>
   render(
@@ -155,5 +171,43 @@ describe('Settings', () => {
     expect(screen.getByRole('radio', { name: 'Escuro' })).toBeChecked()
     expect(screen.getByLabelText('Tamanho atual')).toHaveTextContent('20 px')
     expect(screen.getByRole('switch', { name: 'Usar só questões oficiais' })).toBeChecked()
+  })
+
+  it('confirms profile change and discards attempt', async () => {
+    await db.attempts.add(inProgress)
+    const stats = [{ question_id: 'q1', seen: 1, correct: 1, wrong: 0, last_seen_at: 1, correct_streak: 1, in_mistakes: false }]
+    await db.stats.bulkAdd(stats)
+    const user = userEvent.setup()
+    renderSettings()
+    await user.click(await screen.findByRole('combobox', { name: 'Perfil de prova' }))
+    await user.click(await screen.findByRole('option', { name: SECOND }))
+
+    const dialog = await screen.findByRole('alertdialog')
+    expect(within(dialog).getByText(DIALOG_TEXT)).toBeVisible()
+    // nothing changes before the user decides
+    expect((await getSettings()).active_profile_id).toBe('montenegro-2026-nutritionist')
+    expect(await db.attempts.count()).toBe(1)
+
+    await user.click(within(dialog).getByRole('button', { name: 'Trocar perfil' }))
+    await waitFor(async () => expect((await getSettings()).active_profile_id).toBe('second-profile'))
+    expect(await db.attempts.count()).toBe(0)
+    expect(await db.stats.toArray()).toEqual(stats)
+    expect(screen.getByRole('combobox', { name: 'Perfil de prova' })).toHaveTextContent(SECOND)
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+  })
+
+  it('keeps profile and attempt when the profile change is cancelled', async () => {
+    await db.attempts.add(inProgress)
+    const user = userEvent.setup()
+    renderSettings()
+    await user.click(await screen.findByRole('combobox', { name: 'Perfil de prova' }))
+    await user.click(await screen.findByRole('option', { name: SECOND }))
+    const dialog = await screen.findByRole('alertdialog')
+    await user.click(within(dialog).getByRole('button', { name: 'Cancelar' }))
+
+    await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument())
+    expect((await getSettings()).active_profile_id).toBe('montenegro-2026-nutritionist')
+    expect(await db.attempts.toArray()).toEqual([inProgress])
+    expect(screen.getByRole('combobox', { name: 'Perfil de prova' })).toHaveTextContent(FIRST)
   })
 })

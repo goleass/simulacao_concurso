@@ -163,10 +163,10 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/screens/Settings.test.tsx` has the two tests named in C4
-- [ ] Playwright MCP: start a mini exam, open Configurações, change profile, see the dialog in pt-BR, confirm, Home shows no "Continuar"
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: Settings tests from T4 still pass plus 2 new
+- [x] `src/screens/Settings.test.tsx` has the two tests named in C4
+- [x] Playwright MCP: start a mini exam, open Configurações, change profile, see the dialog in pt-BR, confirm, Home shows no "Continuar"
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: Settings tests from T4 still pass plus 2 new
 
 **Tests**: component
 **Gate**: quick

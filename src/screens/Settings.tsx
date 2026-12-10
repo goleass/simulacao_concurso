@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { applyTheme } from '@/app/theme'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
@@ -13,7 +23,8 @@ import {
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { profiles } from '@/data/bank'
-import type { Settings as StoredSettings } from '@/db/db'
+import { discardInProgress, getInProgress } from '@/db/attempts'
+import { db, type Settings as StoredSettings } from '@/db/db'
 import { FONT_SIZES, getSettings, stepFontSize, updateSettings } from '@/db/settings'
 
 const THEMES: { value: StoredSettings['theme']; label: string }[] = [
@@ -24,6 +35,7 @@ const THEMES: { value: StoredSettings['theme']; label: string }[] = [
 
 export default function Settings() {
   const [settings, setSettings] = useState<StoredSettings | null>(null)
+  const [pendingProfile, setPendingProfile] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -39,6 +51,21 @@ export default function Settings() {
 
   const change = async (patch: Partial<Omit<StoredSettings, 'key'>>) => {
     setSettings(await updateSettings(patch))
+  }
+  const pickProfile = async (id: string) => {
+    if (id === settings.active_profile_id) return
+    if (await getInProgress()) setPendingProfile(id)
+    else await change({ active_profile_id: id })
+  }
+  const confirmProfileChange = async () => {
+    if (pendingProfile === null) return
+    // One transaction: the attempt is discarded only together with the profile change.
+    const next = await db.transaction('rw', db.attempts, db.settings, async () => {
+      await discardInProgress()
+      return updateSettings({ active_profile_id: pendingProfile })
+    })
+    setSettings(next)
+    setPendingProfile(null)
   }
   const changeTheme = async (theme: StoredSettings['theme']) => {
     await change({ theme })
@@ -60,7 +87,7 @@ export default function Settings() {
 
       <section className="flex flex-col gap-2">
         <Label htmlFor="profile">Perfil de prova</Label>
-        <Select value={profileId} onValueChange={(id) => change({ active_profile_id: id })}>
+        <Select value={profileId} onValueChange={pickProfile}>
           <SelectTrigger id="profile" className="h-12 w-full">
             <SelectValue />
           </SelectTrigger>
@@ -133,6 +160,25 @@ export default function Settings() {
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">Apagar histórico</h2>
       </section>
+      <AlertDialog
+        open={pendingProfile !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingProfile(null)
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Trocar de perfil</AlertDialogTitle>
+            <AlertDialogDescription>
+              Há um simulado em andamento. Trocar de perfil descarta esse simulado. Continuar?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmProfileChange}>Trocar perfil</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </main>
   )
 }
