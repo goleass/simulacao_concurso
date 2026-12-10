@@ -121,9 +121,9 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `src/db/applyAttemptStats.test.ts` asserts: seen+1 and last_seen_at = finished_at; correct increments correct and streak; wrong and blank set wrong+1, streak 0, in_mistakes true; streak reaching 2 sets in_mistakes false; unanswered items of a mistakes attempt produce no row; a notebook question answered correctly in a full attempt advances its streak
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 7 tests pass in `src/db/applyAttemptStats.test.ts`
+- [x] `src/db/applyAttemptStats.test.ts` asserts: seen+1 and last_seen_at = finished_at; correct increments correct and streak; wrong and blank set wrong+1, streak 0, in_mistakes true; streak reaching 2 sets in_mistakes false; unanswered items of a mistakes attempt produce no row; a notebook question answered correctly in a full attempt advances its streak
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 7 tests pass in `src/db/applyAttemptStats.test.ts`
 
 **Tests**: unit
 **Gate**: quick
