@@ -170,9 +170,9 @@ T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Unit tests `STD-14 …` (no review, older review, newer review, non-draft excluded) and `STD-19 …` pass
-- [ ] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
-- [ ] Test count: ≥ 5 new tests pass
+- [x] Unit tests `STD-14 …` (no review, older review, newer review, non-draft excluded) and `STD-19 …` pass
+- [x] Gate check passes: `npx vitest run src/study src/db/reviews.test.ts src/screens scripts/apply-reviews.test.ts`
+- [x] Test count: ≥ 5 new tests pass
 
 **Tests**: unit
 **Gate**: quick
