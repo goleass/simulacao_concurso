@@ -60,3 +60,16 @@ test('service worker precaches shell data and images', async ({ request }) => {
   for (const question of bank) expect(code).toContain(question.id)
   expect(code).toContain('montenegro-2026-nutritionist')
 })
+
+test('install metas present', async ({ page, request }) => {
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
+  await expect(page).toHaveTitle('Simulados Nutri')
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#16a34a')
+  await expect(page.locator('meta[name="apple-mobile-web-app-capable"]')).toHaveAttribute('content', 'yes')
+  await expect(page.locator('meta[name="mobile-web-app-capable"]')).toHaveAttribute('content', 'yes')
+  const touchIcon = page.locator('link[rel="apple-touch-icon"]')
+  await expect(touchIcon).toHaveAttribute('href', '/icons/icon-192.png')
+  expect((await request.get('/icons/icon-192.png')).status()).toBe(200)
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.webmanifest')
+})

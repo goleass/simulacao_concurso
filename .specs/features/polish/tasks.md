@@ -372,9 +372,9 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `e2e/pwa.spec.ts` has the test named in C27
-- [ ] Gate check passes: `npx vitest run && npm run build && npx playwright test`
-- [ ] Test count: e2e tests from T14 still pass plus 1 new
+- [x] `e2e/pwa.spec.ts` has the test named in C27
+- [x] Gate check passes: `npx vitest run && npm run build && npx playwright test`
+- [x] Test count: e2e tests from T14 still pass plus 1 new
 
 **Tests**: e2e
 **Gate**: full
