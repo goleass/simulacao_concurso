@@ -205,9 +205,9 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/db/clearHistory.test.ts` has the test named in C11
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: at least 1 test in `src/db/clearHistory.test.ts` passes
+- [x] `src/db/clearHistory.test.ts` has the test named in C11
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: at least 1 test in `src/db/clearHistory.test.ts` passes
 
 **Tests**: unit
 **Gate**: quick
