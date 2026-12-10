@@ -141,6 +141,49 @@ export const putAttempt = (page: Page, attempt: SeedAttempt) =>
     attempt,
   )
 
+export interface SeedStats {
+  question_id: string
+  seen: number
+  correct: number
+  wrong: number
+  last_seen_at: number
+  correct_streak: number
+  in_mistakes: boolean
+}
+
+/** A question the notebook holds: wrong once, streak 0. */
+export const notebookStats = (question_id: string): SeedStats => ({
+  question_id,
+  seen: 1,
+  correct: 0,
+  wrong: 1,
+  last_seen_at: 1_700_000_000_000,
+  correct_streak: 0,
+  in_mistakes: true,
+})
+
+export const putStats = (page: Page, rows: SeedStats[]) =>
+  withDb<void>(
+    page,
+    `(database, rows) => new Promise((resolve, reject) => {
+      const tx = database.transaction('stats', 'readwrite')
+      rows.forEach((row) => tx.objectStore('stats').put(row))
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+    })`,
+    rows,
+  )
+
+export const readStats = (page: Page) =>
+  withDb<SeedStats[]>(
+    page,
+    `(database) => new Promise((resolve, reject) => {
+      const req = database.transaction('stats').objectStore('stats').getAll()
+      req.onsuccess = () => resolve(req.result)
+      req.onerror = () => reject(req.error)
+    })`,
+  )
+
 export const updateSettings = (page: Page, patch: Record<string, unknown>) =>
   withDb<void>(
     page,

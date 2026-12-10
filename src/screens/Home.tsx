@@ -162,7 +162,7 @@ export default function Home() {
         <Button variant="secondary" className="h-12" onClick={() => navigate('/em-breve/practice')}>
           Treino
         </Button>
-        <Button variant="secondary" className="h-12" onClick={() => navigate('/em-breve/mistakes')}>
+        <Button variant="secondary" className="h-12" onClick={() => navigate('/mistakes')}>
           Refazer erros
         </Button>
       </div>

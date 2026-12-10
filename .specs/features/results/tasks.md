@@ -308,10 +308,10 @@ T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `e2e/mistakes.spec.ts` covers: Home "Refazer erros" opens the notebook; a session drills only notebook questions and ends with the summary; a question answered right in two consecutive sessions leaves the notebook
-- [ ] Playwright MCP walk Home → notebook → session → summary at 390×844, no console errors, pt-BR text
-- [ ] Gate check passes: `npx vitest run --reporter=verbose && npx playwright test`
-- [ ] Test count: 3 tests pass in `e2e/mistakes.spec.ts`
+- [x] `e2e/mistakes.spec.ts` covers: Home "Refazer erros" opens the notebook; a session drills only notebook questions and ends with the summary; a question answered right in two consecutive sessions leaves the notebook
+- [x] Playwright MCP walk Home → notebook → session → summary at 390×844, no console errors, pt-BR text
+- [x] Gate check passes: `npx vitest run --reporter=verbose && npx playwright test`
+- [x] Test count: 3 tests pass in `e2e/mistakes.spec.ts`
 
 **Tests**: e2e
 **Gate**: full

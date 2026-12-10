@@ -60,7 +60,6 @@ test('placeholders read Em breve', async ({ page }) => {
   await openHome(page)
   const targets = [
     { role: 'button', name: 'Treino', path: '/em-breve/practice' },
-    { role: 'button', name: 'Refazer erros', path: '/em-breve/mistakes' },
     { role: 'link', name: 'Desempenho', path: '/em-breve/performance' },
     { role: 'link', name: 'Revisão de rascunhos', path: '/em-breve/draft-review' },
   ] as const
