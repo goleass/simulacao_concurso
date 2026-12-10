@@ -59,6 +59,17 @@ test('service worker precaches shell data and images', async ({ request }) => {
   for (const url of scripts) code += await (await request.get(`/${url}`)).text()
   for (const question of bank) expect(code).toContain(question.id)
   expect(code).toContain('montenegro-2026-nutritionist')
+
+  // bundled passages and topics are inside the precached chunks too
+  const passages = JSON.parse(readFileSync('e2e/fixtures/data/passages/bank.json', 'utf8')) as { id: string }[]
+  expect(passages.length).toBeGreaterThan(0)
+  for (const passage of passages) expect(code).toContain(passage.id)
+  const topics = JSON.parse(readFileSync('data/topics.json', 'utf8')) as { subject: string; topic: string; name: string }[]
+  expect(topics.length).toBeGreaterThan(0)
+  for (const topic of topics) {
+    expect(code, `topic ${topic.topic}`).toContain(topic.topic)
+    expect(code, `topic name ${topic.name}`).toContain(topic.name)
+  }
 })
 
 test('install metas present', async ({ page, request }) => {
