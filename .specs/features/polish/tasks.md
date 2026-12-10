@@ -435,10 +435,10 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `scripts/vercel-config.test.ts` has the tests named in C32, C33
-- [ ] No `vercel deploy`, `vercel --prod`, `git push` or `gh repo create` was run (C35)
-- [ ] Gate check passes: `npm run build && npm run lint && npx vitest run && npx playwright test`
-- [ ] Test count: at least 2 tests in `scripts/vercel-config.test.ts` pass
+- [x] `scripts/vercel-config.test.ts` has the tests named in C32, C33
+- [x] No `vercel deploy`, `vercel --prod`, `git push` or `gh repo create` was run (C35)
+- [x] Gate check passes: `npm run build && npm run lint && npx vitest run && npx playwright test`
+- [x] Test count: at least 2 tests in `scripts/vercel-config.test.ts` pass
 
 **Tests**: unit
 **Gate**: build
