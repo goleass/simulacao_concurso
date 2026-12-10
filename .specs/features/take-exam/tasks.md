@@ -366,9 +366,9 @@ T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/components/PassagePanel.test.tsx` has `PassagePanel > toggles Mostrar texto and Ocultar texto`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 1 test passes (no silent deletions)
+- [x] `src/components/PassagePanel.test.tsx` has `PassagePanel > toggles Mostrar texto and Ocultar texto`
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 1 test passes (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
