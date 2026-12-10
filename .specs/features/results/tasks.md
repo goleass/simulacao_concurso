@@ -454,8 +454,8 @@ Proof: run unit | ✓ computeAttemptStats > advances the streak of a notebook qu
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (T1–T5) returned at 0c63e15; batch 2 (Phases 2–3, T6–T12) worker started 2026-12-10
-**Walked:** none
+**Dispatched:** batches 1–2 returned (HEAD 58ae5fa); Verifier dispatched 2026-12-10 (no capture cited, no screens sub-agent)
+**Walked:** e2e-mode build (`npm run build -- --mode e2e`, `vite preview --outDir dist-e2e --port 4180`, unregister stale service worker), 390x844. Full exam: Home → "Simulado completo" → "Começar" on the shortage notice → answer 27 of 40 → grid → "Finalizar" (13 em branco) → `/result/<id>` shows "Eliminada", "12,00 de 80,00", 4 reasons, 6-row table → "Revisar questões" steps 40 questions → "Voltar ao resultado". Mini: Home → "Mini-simulado" → 10 questões → finish → "Resultado do mini-simulado" with percent per subject, no status. Notebook: Home → "Refazer erros" → `/mistakes` "35 questões no caderno de erros" → "Refazer erros" session of 10 → feedback shows at once → "Encerrar" → "0 de 2 acertos". No console errors; all pt-BR. Empty notebook state is covered by e2e only.
 
 ---
 
