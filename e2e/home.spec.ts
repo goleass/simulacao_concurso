@@ -123,7 +123,9 @@ test('shortage notice survives reload and leaves once a question is answered', a
   await expect(page.getByRole('listitem')).toHaveText(attempt.warnings)
 
   await page.getByRole('button', { name: 'Começar' }).click()
-  await page.getByTestId('options').getByRole('button').first().click()
+  const firstOption = page.getByTestId('options').getByRole('button').first()
+  await firstOption.click()
+  await expect(firstOption).toHaveAttribute('aria-pressed', 'true')
   await page.reload()
   await expect(page.getByText(`1 de ${attempt.items.length}`, { exact: true })).toBeVisible()
   await expect(page.getByRole('listitem')).toHaveCount(0)
