@@ -247,9 +247,9 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/backup/schema.test.ts` has the tests named in C17 (non-JSON handled in T11; here: wrong shape and `format_version` 2 rejected, valid accepted)
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: at least 3 tests in `src/backup/schema.test.ts` pass
+- [x] `src/backup/schema.test.ts` has the tests named in C17 (non-JSON handled in T11; here: wrong shape and `format_version` 2 rejected, valid accepted)
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: at least 3 tests in `src/backup/schema.test.ts` pass
 
 **Tests**: unit
 **Gate**: quick
