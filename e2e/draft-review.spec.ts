@@ -54,6 +54,16 @@ test('STD-13 shows a draft with options in file order and the passage of a later
   await expect(page.getByText('Texto de teste', { exact: true })).toBeVisible()
   await expect(page.getByText(/Este é o texto de apoio/)).toBeVisible()
   await expect(options(page).nth(2)).toHaveAttribute('data-status', 'correct')
+  await expect(page.getByRole('img', { name: 'Imagem da questão' })).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Aprovar' }).click()
+  await expect(page.getByText('1 rascunho pendente', { exact: true })).toBeVisible()
+  await expect(page.getByTestId('stem')).toHaveText(
+    'Questão de teste e2e-draft-4: qual é a alternativa correta?',
+  )
+  const image = page.getByRole('img', { name: 'Imagem da questão' })
+  await expect(image).toBeVisible()
+  await expect(image).toHaveAttribute('src', '/favicon.svg')
   expect(errors).toEqual([])
 })
 
