@@ -120,9 +120,9 @@ T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `src/app/palette.test.ts` has the test named in C22, covering every pair listed above in both palettes
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: at least 2 tests in `src/app/palette.test.ts` pass
+- [x] `src/app/palette.test.ts` has the test named in C22, covering every pair listed above in both palettes
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: at least 2 tests in `src/app/palette.test.ts` pass
 
 **Tests**: unit
 **Gate**: quick
