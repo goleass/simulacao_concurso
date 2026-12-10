@@ -636,7 +636,7 @@ Proof: run unit | ✓ finishAttempt > finishes mini attempt with result
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (T1–T7) returned at ff96304; batch 2 (Phase 2, T8–T15) worker started 2026-12-10
+**Dispatched:** batches 1–2 returned (T1–T15, 4ea91ad); batch 3 (Phase 3, T16–T18) worker started 2026-12-10
 **Walked:** none
 
 ---
