@@ -487,7 +487,7 @@ Proof: run unit | ✓ STD-38 stats of removed questions ignored
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** batch 1 (Phases 1–2, T1–T9) worker started 2026-12-10
 **Walked:** none
 
 ---
