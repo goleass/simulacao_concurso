@@ -1,0 +1,502 @@
+[
+  {
+    "id": "generated-computing-q01",
+    "family": "generated-computing-q01",
+    "subject": "computing",
+    "topic": "windows",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "No Explorador de Arquivos do Windows, um usuário arrasta um arquivo, apenas com o mouse e sem pressionar nenhuma tecla, de uma pasta para outra pasta localizada no mesmo disco (C:). O resultado dessa ação é:",
+    "image": null,
+    "options": [
+      "O arquivo é copiado, permanecendo também na pasta de origem.",
+      "O arquivo é movido para a pasta de destino, deixando de existir na pasta de origem.",
+      "É criado na pasta de destino um atalho para o arquivo original.",
+      "O arquivo é enviado para a Lixeira e substituído por uma cópia."
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Questão gerada: no Windows, arrastar um item entre pastas do mesmo disco, sem teclas auxiliares, move o arquivo. A cópia ocorre por padrão apenas quando a origem e o destino estão em unidades diferentes, o que torna incorreta a alternativa que fala em cópia.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q02",
+    "family": "generated-computing-q02",
+    "subject": "computing",
+    "topic": "windows",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Um servidor selecionou um arquivo no Explorador de Arquivos do Windows e deseja excluí-lo de forma definitiva, sem que ele seja armazenado na Lixeira. Qual ação produz esse resultado?",
+    "image": null,
+    "options": [
+      "Pressionar apenas a tecla Delete e esvaziar a área de trabalho.",
+      "Arrastar o arquivo para a Barra de Tarefas.",
+      "Renomear o arquivo com a extensão .tmp.",
+      "Pressionar Shift+Delete e confirmar a exclusão."
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Questão gerada: Shift+Delete, seguido da confirmação, exclui o arquivo permanentemente, sem passar pela Lixeira. Pressionar apenas Delete envia o arquivo à Lixeira, de onde ele ainda pode ser restaurado, e por isso essa alternativa está errada.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q03",
+    "family": "generated-computing-q03",
+    "subject": "computing",
+    "topic": "windows",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Um programa deixou de responder no computador de um servidor. Qual combinação de teclas abre diretamente o Gerenciador de Tarefas do Windows, permitindo finalizar o programa travado?",
+    "image": null,
+    "options": [
+      "Ctrl+Shift+Esc",
+      "Alt+F4",
+      "Windows+D",
+      "Ctrl+Alt+Tab"
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Questão gerada: Ctrl+Shift+Esc abre diretamente o Gerenciador de Tarefas, onde se pode selecionar o programa e usar \"Finalizar tarefa\". Alt+F4 apenas tenta fechar a janela ativa, o que costuma não funcionar com um programa travado.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q04",
+    "family": "generated-computing-q04",
+    "subject": "computing",
+    "topic": "word_processor",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Ao redigir um relatório extenso no Word ou no Writer, um servidor precisa que o título do documento apareça automaticamente na parte superior de todas as páginas. O recurso indicado para isso é:",
+    "image": null,
+    "options": [
+      "Nota de rodapé.",
+      "Marca d'água.",
+      "Cabeçalho.",
+      "Sumário automático."
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Questão gerada: o cabeçalho é a área da margem superior cujo conteúdo se repete em todas as páginas. A nota de rodapé, apontada como distrator, serve para comentários ou referências sobre um trecho específico e fica na parte inferior da página.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q05",
+    "family": "generated-computing-q05",
+    "subject": "computing",
+    "topic": "word_processor",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Uma secretaria precisa enviar a mesma carta a vários cidadãos, alterando automaticamente apenas o nome e o endereço de cada destinatário, a partir de uma lista de dados. Nos editores de texto Word e Writer, o recurso mais adequado é:",
+    "image": null,
+    "options": [
+      "Mala direta (mesclagem de correspondência).",
+      "Controle de alterações.",
+      "Referência cruzada.",
+      "Verificação ortográfica."
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Questão gerada: a mala direta combina um documento-modelo com uma fonte de dados e gera uma versão personalizada para cada registro. O controle de alterações apenas registra edições feitas por revisores e não insere dados de uma lista.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q06",
+    "family": "generated-computing-q06",
+    "subject": "computing",
+    "topic": "spreadsheet",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Em uma planilha do Excel ou do Calc, as células A1, A2 e A3 contêm, respectivamente, os valores 8, 12 e 20. Se a célula B1 receber a fórmula =MÁXIMO(A1:A3)-MÍNIMO(A1:A3), o valor exibido em B1 será:",
+    "image": null,
+    "options": [
+      "8",
+      "12",
+      "20",
+      "40"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Questão gerada: MÁXIMO(A1:A3) é 20 e MÍNIMO(A1:A3) é 8, e 20 - 8 = 12. O valor 40 resultaria da soma dos três números, o que não é o que a fórmula calcula.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q07",
+    "family": "generated-computing-q07",
+    "subject": "computing",
+    "topic": "spreadsheet",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Em uma planilha, a célula C2 contém a fórmula =B2*$F$1. Ao copiar essa célula e colar em C3, a fórmula resultante em C3 será:",
+    "image": null,
+    "options": [
+      "=B3*F2",
+      "=B2*$F$1",
+      "=B3*$F$2",
+      "=B3*$F$1"
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Questão gerada: ao copiar a fórmula uma linha abaixo, a referência relativa B2 passa a B3, enquanto a referência absoluta $F$1 permanece fixa. A alternativa que mantém B2 está errada porque a referência relativa se ajusta à nova posição.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q08",
+    "family": "generated-computing-q08",
+    "subject": "computing",
+    "topic": "spreadsheet",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Em uma planilha do Excel ou do Calc, as células A1 a A5 contêm os valores 3, 5, 6, 8 e 10. Qual será o resultado da fórmula =CONT.SE(A1:A5;\">5\")?",
+    "image": null,
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Questão gerada: CONT.SE conta as células que atendem ao critério. Apenas 6, 8 e 10 são maiores que 5, resultando em 3. O valor 4 estaria correto somente se o critério fosse \">=5\", pois o 5 também seria contado.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q09",
+    "family": "generated-computing-q09",
+    "subject": "computing",
+    "topic": "presentation",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Um servidor deseja que o logotipo da prefeitura apareça no mesmo local em todos os slides de uma apresentação, alterando-o uma única vez. No PowerPoint ou no Impress, o recurso indicado é:",
+    "image": null,
+    "options": [
+      "Transição de slides.",
+      "Anotações do apresentador.",
+      "Slide mestre.",
+      "Animação personalizada."
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Questão gerada: o slide mestre define elementos e formatações padrão aplicados a todos os slides. A transição, apontada como distrator, define apenas o efeito visual na passagem de um slide para o seguinte e não insere elementos fixos.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q10",
+    "family": "generated-computing-q10",
+    "subject": "computing",
+    "topic": "presentation",
+    "format": "statements",
+    "passage_id": null,
+    "stem": "Em relação aos recursos de softwares de apresentação como o PowerPoint e o Impress, analise as assertivas abaixo.\n\nI. Animações podem ser aplicadas a objetos de um slide, como textos e imagens.\nII. Transições definem o efeito visual exibido na passagem de um slide para o seguinte.\nIII. O modo de exibição de classificação de slides serve para editar, letra por letra, o texto de cada slide.\n\nQuais estão corretas?",
+    "image": null,
+    "options": [
+      "Apenas I.",
+      "Apenas II.",
+      "Apenas I e II.",
+      "I, II e III."
+    ],
+    "answer": 2,
+    "lock_options": true,
+    "explanation": "Questão gerada: as assertivas I e II descrevem corretamente animações e transições. A III é falsa, pois a classificação de slides é usada para visualizar miniaturas e reorganizar a ordem dos slides, e não para editar o texto em detalhe.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q11",
+    "family": "generated-computing-q11",
+    "subject": "computing",
+    "topic": "email",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Ao enviar um comunicado a vários cidadãos, uma servidora não quer que os destinatários vejam os endereços de e-mail uns dos outros. Em Outlook ou Gmail, o endereço de cada pessoa deve ser inserido no campo:",
+    "image": null,
+    "options": [
+      "Cco (cópia oculta).",
+      "Cc (com cópia).",
+      "Para.",
+      "Assunto."
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Questão gerada: os endereços inseridos em Cco não são exibidos aos demais destinatários. Os campos Para e Cc mostram todos os endereços a quem recebe a mensagem, por isso não atendem à necessidade descrita.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q12",
+    "family": "generated-computing-q12",
+    "subject": "computing",
+    "topic": "email",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Um servidor recebeu uma mensagem de e-mail e precisa enviá-la a um colega que não estava entre os destinatários originais, mantendo o conteúdo e os anexos. A função mais adequada é:",
+    "image": null,
+    "options": [
+      "Responder.",
+      "Responder a todos.",
+      "Arquivar.",
+      "Encaminhar."
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Questão gerada: Encaminhar envia a mensagem recebida, com seu conteúdo e anexos, a novos destinatários. Responder a todos apenas envia uma resposta ao remetente e aos demais participantes originais da conversa.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q13",
+    "family": "generated-computing-q13",
+    "subject": "computing",
+    "topic": "browsers",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Sobre a navegação em janela anônima (ou InPrivate) dos navegadores, é correto afirmar que:",
+    "image": null,
+    "options": [
+      "Ela impede que o provedor de internet saiba quais sites foram acessados.",
+      "Ao fechar a janela, o histórico de navegação daquela sessão não é salvo no dispositivo.",
+      "Ela protege o computador contra vírus baixados dos sites visitados.",
+      "Ela torna o usuário totalmente anônimo para os sites acessados."
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Questão gerada: na janela anônima, o histórico, os cookies e os dados de formulários da sessão não permanecem no dispositivo após o fechamento. Ela não oculta a navegação do provedor nem dos sites, por isso a afirmação sobre o provedor está errada.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q14",
+    "family": "generated-computing-q14",
+    "subject": "computing",
+    "topic": "browsers",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Nos navegadores de internet, os cookies são:",
+    "image": null,
+    "options": [
+      "Programas maliciosos que danificam os arquivos do sistema operacional.",
+      "Extensões que bloqueiam anúncios nas páginas visitadas.",
+      "Pequenos arquivos de dados armazenados pelo navegador a pedido dos sites, usados para lembrar informações como preferências e sessões de login.",
+      "Arquivos de imagem que ficam armazenados para acelerar o carregamento das páginas."
+    ],
+    "answer": 2,
+    "lock_options": false,
+    "explanation": "Questão gerada: cookies são pequenos arquivos de dados que os sites gravam no navegador para manter preferências ou sessões. Não são programas maliciosos. As imagens guardadas para acelerar o carregamento fazem parte do cache, outro recurso.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q15",
+    "family": "generated-computing-q15",
+    "subject": "computing",
+    "topic": "browsers",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Ao digitar o endereço www.exemplo.gov.br no navegador, qual serviço da internet converte esse nome de domínio no endereço IP do servidor correspondente?",
+    "image": null,
+    "options": [
+      "DHCP",
+      "FTP",
+      "SMTP",
+      "DNS"
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Questão gerada: o DNS (Sistema de Nomes de Domínio) traduz nomes de domínio em endereços IP. O DHCP, apontado como distrator, atribui automaticamente endereços IP aos dispositivos de uma rede, mas não resolve nomes de domínio.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q16",
+    "family": "generated-computing-q16",
+    "subject": "computing",
+    "topic": "digital_security",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Um servidor recebe um e-mail que se passa por seu banco, pedindo que ele clique em um link e informe a senha em uma página falsa, idêntica à do banco. Esse tipo de golpe é conhecido como:",
+    "image": null,
+    "options": [
+      "Phishing.",
+      "Ransomware.",
+      "Backup incremental.",
+      "Firewall."
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Questão gerada: o phishing usa mensagens falsas para induzir a vítima a fornecer dados confidenciais. O ransomware, apontado como distrator, é um código malicioso que bloqueia ou criptografa arquivos para exigir resgate, e não se baseia em páginas falsas.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q17",
+    "family": "generated-computing-q17",
+    "subject": "computing",
+    "topic": "digital_security",
+    "format": "statements",
+    "passage_id": null,
+    "stem": "Sobre o armazenamento de arquivos em nuvem, como OneDrive e Google Drive, analise as assertivas abaixo.\n\nI. Permite acessar os arquivos a partir de diferentes dispositivos, mediante conexão com a internet e autenticação.\nII. Dispensa, em qualquer circunstância, a realização de cópias de segurança dos arquivos importantes.\nIII. Possibilita compartilhar arquivos por meio de link, com a definição de permissões como apenas visualização ou edição.\n\nQuais estão corretas?",
+    "image": null,
+    "options": [
+      "Apenas I.",
+      "Apenas II.",
+      "Apenas I e III.",
+      "I, II e III."
+    ],
+    "answer": 2,
+    "lock_options": true,
+    "explanation": "Questão gerada: I e III descrevem funções típicas dos serviços de nuvem. A II é falsa, pois arquivos podem ser apagados, corrompidos ou sequestrados mesmo na nuvem, e a manutenção de cópias de segurança continua recomendada.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q18",
+    "family": "generated-computing-q18",
+    "subject": "computing",
+    "topic": "digital_security",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "A autenticação em dois fatores aumenta a segurança de uma conta porque:",
+    "image": null,
+    "options": [
+      "Substitui a senha por um endereço de e-mail alternativo.",
+      "Torna a conta imune a qualquer golpe de engenharia social.",
+      "Criptografa todos os arquivos armazenados no computador do usuário.",
+      "Exige, além da senha, uma segunda forma de verificação, como um código enviado ao celular."
+    ],
+    "answer": 3,
+    "lock_options": false,
+    "explanation": "Questão gerada: a autenticação em dois fatores combina a senha com um segundo elemento de verificação, dificultando o acesso indevido mesmo que a senha seja descoberta. Ela não torna a conta imune a golpes, pois o usuário ainda pode ser enganado a informar o código.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q19",
+    "family": "generated-computing-q19",
+    "subject": "computing",
+    "topic": "artificial_intelligence",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Ao utilizar uma ferramenta de inteligência artificial generativa para elaborar um texto de trabalho, qual é a conduta mais adequada?",
+    "image": null,
+    "options": [
+      "Conferir as informações em fontes confiáveis antes de utilizá-las, pois a ferramenta pode gerar respostas incorretas com aparência convincente.",
+      "Considerar sempre corretas as respostas, já que o sistema é treinado com grande volume de dados.",
+      "Inserir dados pessoais sigilosos de cidadãos para que a resposta seja mais precisa.",
+      "Copiar o resultado integralmente, sem revisão, para ganhar tempo."
+    ],
+    "answer": 0,
+    "lock_options": false,
+    "explanation": "Questão gerada: ferramentas generativas podem produzir informações falsas ou imprecisas, por isso é necessário verificar o conteúdo. Tratar as respostas como sempre corretas é errado, pois o grande volume de dados de treinamento não garante exatidão.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  },
+  {
+    "id": "generated-computing-q20",
+    "family": "generated-computing-q20",
+    "subject": "computing",
+    "topic": "artificial_intelligence",
+    "format": "multiple_choice",
+    "passage_id": null,
+    "stem": "Na área de inteligência artificial, o aprendizado de máquina (machine learning) é caracterizado por:",
+    "image": null,
+    "options": [
+      "Sistemas que executam apenas regras fixas, escritas manualmente pelo programador para cada situação possível.",
+      "Técnicas em que os sistemas identificam padrões a partir de dados e melhoram seu desempenho sem que cada regra seja programada explicitamente.",
+      "Um tipo de hardware destinado exclusivamente à impressão de documentos.",
+      "Um protocolo de rede utilizado para o envio de mensagens de e-mail."
+    ],
+    "answer": 1,
+    "lock_options": false,
+    "explanation": "Questão gerada: no aprendizado de máquina, os algoritmos aprendem padrões a partir de dados. A alternativa que descreve regras fixas escritas manualmente corresponde à programação tradicional, e não ao aprendizado de máquina.",
+    "references": [],
+    "source": {
+      "type": "generated"
+    },
+    "status": "draft",
+    "updated_at": "2026-12-10"
+  }
+]
